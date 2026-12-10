@@ -1,0 +1,8 @@
+model,kind,test_log_likelihood,gain_over_constant_rate_nats,source_in_dissertation
+Constant rate (Poisson),interpretable,-340747,0,"Table 7.7, p.96"
+Two-state,interpretable,-197950,142797,"Table 7.7, p.96"
+Two-state + drivers,interpretable,-196280,144467,"Table 7.7, p.96"
+Self-exciting (Hawkes),interpretable,-186192,154555,"Table 7.7, p.96"
+GRU,neural,-178436,162311,"Hawkes + 7,756, p.96"
+Transformer,neural,-173545,167202,"Hawkes + 12,647, p.96"
+LSTM,neural,-170593,170154,"Poisson + 170,154, p.95"

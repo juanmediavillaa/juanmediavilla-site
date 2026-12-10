@@ -72,13 +72,10 @@ part of the story rather than an imposition on it.
 
 ## What I would actually change
 
-Honestly, less than the length of this write-up suggests. I already knew the derivatives and the
+I already knew the derivatives and the
 convergence trading, so it taught me a story rather than mechanics — a better picture of something
 I could already describe. The thing that survives as a change is the ordering: governance above
 model above leverage, and a standing suspicion of any risk number that comes out suspiciously low.
-
-The other honest note is that diversification is not safety when the things I hold are heavily
-correlated, which has been true of me more than once.
 
 ## Who it is for
 
@@ -87,5 +84,4 @@ read with a few genuinely valuable lessons to extract if you invest at all and w
 spectacular success that turned into a spectacular failure. Not worth the time for someone who does
 not care about markets.
 
-I have it below *The Man Who Solved the Market*, though I should be honest that my memory of that
-one is now faint enough that the comparison is doing less work than it looks like it is.
+I have it below *The Man Who Solved the Market*.

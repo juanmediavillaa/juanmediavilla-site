@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Building — Juan Mediavilla</title>
+<meta name="description" content="What I’m building: Omina, agent-research-protocol, AI forecasters, my dissertation, Daybook and a data pipeline.">
+<link rel="canonical" href="https://juanmediavilla.com/building/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juanmediavilla.com/building/">
+<meta property="og:title" content="Building — Juan Mediavilla">
+<meta property="og:description" content="What I’m building: Omina, agent-research-protocol, AI forecasters, my dissertation, Daybook and a data pipeline.">
+<meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
+<link rel="stylesheet" href="../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../index.html">Home</a>
+    <a href="../building/index.html" aria-current="page">Building</a>
+    <a href="../reading/index.html">Reading</a>
+    <a href="../thinking/index.html">Thinking</a>
+    <a href="../about/index.html">About</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="head">
+  <div class="wrap">
+    <h1>Building</h1>
+    <p class="standfirst">What each thing is, why I made it and where it stands.</p>
+  </div>
+</header>
+
+<section class="sec" id="omina">
+  <div class="wrap"><div class="row">
+    <p class="label">Game</p>
+    <div class="piece">
+      <div>
+        <h2><img class="logo logo--mark" src="../assets/omina-mark.svg?v=8b3d1eec" alt="" width="24" height="24"><a href="https://omina.uk">Omina</a></h2>
+        <p>A free UK forecasting game I built (with AI agents) and run, played for points. Open to UK residents 18+. I like prediction markets and wanted a UK-friendly one.</p>
+        <p>In a prediction market you buy Yes or No on a question, and the price reflects what the other players think the chances are. Omina started with the house setting the odds. Now it never takes a side: every price comes from a member’s order. The season score averages your results as if you had made five extra calls that scored zero, so a lucky streak can’t top the table.</p>
+        <p>It’s live. I’m rebuilding it into private leagues run by AI. <a href="../projects/omina/index.html">Read the project&nbsp;→</a></p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="agent-research-protocol">
+  <div class="wrap"><div class="row">
+    <p class="label">Open source</p>
+    <div class="piece piece--fig">
+      <div>
+        <h2>agent-research-protocol</h2>
+        <p>A pattern for running research through AI agents. One agent directs, one does the work, and a read-only one reviews it. The reviewer never saw the work being made, so it has no stake in how it turned out. The aim is that what gets claimed is what got checked.</p>
+        <p>It’s public. I ran an earlier version through seven projects and counted what caught the errors. Three of the seven catches that changed a result came from a reader with no stake. Agents grading their own work caught none.</p>
+        <div class="repo">
+          <p class="repo__name"><svg class="gh-mark" viewBox="0 0 98 96" aria-hidden="true" focusable="false"><path fill="currentColor" d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z"/></svg><a href="https://github.com/juanmediavillaa/agent-research-protocol">agent-research-protocol</a></p>
+          <p>A pattern for running research through AI agents.</p>
+          <p class="repo__meta">Public, MIT licence, Shell</p>
+        </div>
+        <p class="more"><a href="../projects/agent-research-programme/index.html">Read the project&nbsp;→</a></p>
+      </div>
+      <figure>
+<!-- DIAGRAM:dia-catches -->
+<svg width="100%" style="height:160px" role="img" aria-labelledby="dt-dia-catches dd-dia-catches" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-catches">Who caught the seven errors</title>
+  <desc id="dd-dia-catches">Of seven catches that changed a result, three came from a reader with no stake in the work, two from me, one from the worker running its own scan again, and one from someone holding the answer key.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <circle cx="8" cy="20" r="6" class="ff"/>
+  <circle cx="28" cy="20" r="6" class="ff"/>
+  <circle cx="48" cy="20" r="6" class="ff"/>
+  <text x="74" y="25" class="ft" text-anchor="start">A reader with no stake</text>
+  <circle cx="8" cy="60" r="6" class="fg"/>
+  <circle cx="28" cy="60" r="6" class="fg"/>
+  <text x="74" y="65" class="ft" text-anchor="start">Me, reading the output</text>
+  <circle cx="8" cy="100" r="6" class="fg"/>
+  <text x="74" y="105" class="ft" text-anchor="start">The worker, checking again</text>
+  <circle cx="8" cy="140" r="6" class="fg"/>
+  <text x="74" y="145" class="ft" text-anchor="start">Someone with the answer key</text>
+</svg>
+<!-- /DIAGRAM:dia-catches -->
+        <figcaption>The seven catches that changed a result, by who made them.</figcaption>
+      </figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="forecasters">
+  <div class="wrap"><div class="row">
+    <p class="label">Research</p>
+    <div class="piece piece--fig">
+      <div>
+        <h2>AI forecasters that can’t see the price</h2>
+        <p>Every night, AI forecasters make their calls on prediction-market questions without seeing the market price. I want to find out if they can beat it. As I put it: “The alpha lives outside the market; the market is where it is extracted.” Alpha is an edge: being right where the price is wrong.</p>
+        <p>Keeping the price out is harder than it sounds. Even with 39 betting sites blocked, 12% of AI search passes still read a quoted price, so I audit every search trail.</p>
+        <p>Running. No scores yet. The analysis plan gets fixed before anything is scored. <a href="../projects/ai-forecasters/index.html">Read the project&nbsp;→</a></p>
+      </div>
+      <figure>
+<!-- DIAGRAM:dia-home-forecast -->
+<svg width="100%" style="height:228px" role="img" aria-labelledby="dt-dia-home-forecast dd-dia-home-forecast" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-home-forecast">AI forecasters kept apart from the market price</title>
+  <desc id="dd-dia-home-forecast">Each question has an AI forecast and a market price. A dashed line keeps them apart: the forecasters never see the price. The two are then scored against each other.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="27%" y="1" width="46%" height="40" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Question</text>
+  <line x1="50%" y1="41" x2="50%" y2="60" class="fl"/>
+  <line x1="21%" y1="60" x2="79%" y2="60" class="fl"/>
+  <line x1="21%" y1="60" x2="21%" y2="83" class="fl" marker-end="url(#fh)"/>
+  <line x1="79%" y1="60" x2="79%" y2="83" class="fl" marker-end="url(#fh)"/>
+  <rect x="0.3%" y="85" width="41.4%" height="58" class="fb"/>
+  <text x="21%" y="110" class="ft" text-anchor="middle">AI forecasters</text>
+  <text x="21%" y="130" class="fs" text-anchor="middle">every night</text>
+  <rect x="58.3%" y="85" width="41.4%" height="58" class="fb"/>
+  <text x="79%" y="110" class="ft" text-anchor="middle">Market price</text>
+  <text x="79%" y="130" class="fs" text-anchor="middle">out of sight</text>
+  <line x1="50%" y1="74" x2="50%" y2="154" class="fa fd"/>
+  <line x1="21%" y1="143" x2="21%" y2="168" class="fl"/>
+  <line x1="79%" y1="143" x2="79%" y2="168" class="fl"/>
+  <line x1="21%" y1="168" x2="79%" y2="168" class="fl"/>
+  <line x1="50%" y1="168" x2="50%" y2="185" class="fl" marker-end="url(#fh)"/>
+  <rect x="27%" y="187" width="46%" height="40" class="fb"/>
+  <text x="50%" y="212" class="ft" text-anchor="middle">Score</text>
+</svg>
+<!-- /DIAGRAM:dia-home-forecast -->
+        <figcaption>The dashed line is the rule. The forecasters never see the price.</figcaption>
+      </figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="dissertation">
+  <div class="wrap"><div class="row">
+    <p class="label">Research</p>
+    <div class="piece piece--fig">
+      <div>
+        <h2>Machine Learning for the Timing of Prediction-Market Repricing</h2>
+        <p>My MSc dissertation at UCL, finished in 2026. It asks when prediction-market prices move and how that activity bunches up in time, not whether the prices are right.</p>
+        <p>Prices move in bursts: a market sits almost still, then reprices again and again. Models with three to six settings you can read closed 90.8% of the gap to the best neural network, on markets they had never seen. The network still wins, but it can’t tell you why. <a href="../research/msc/index.html">Read the project&nbsp;→</a></p>
+      </div>
+      <figure>
+<!-- DIAGRAM:dia-home-rates -->
+<svg width="100%" style="height:188px" role="img" aria-labelledby="dt-dia-home-rates dd-dia-home-rates" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-home-rates">How often prices move in quiet and busy spells</title>
+  <desc id="dd-dia-home-rates">A dot plot on a log scale, from the dissertation (p. 78). In a quiet spell prices move about 0.04 times a minute. A busy spell is 27 times faster.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <line x1="0.2%" y1="6" x2="0.2%" y2="138" class="fl fd"/>
+  <text x="0.2%" y="157" class="fs" text-anchor="start">0.01</text>
+  <line x1="40.37%" y1="6" x2="40.37%" y2="138" class="fl fd"/>
+  <text x="40.37%" y="157" class="fs" text-anchor="middle">0.1</text>
+  <line x1="80.74%" y1="6" x2="80.74%" y2="138" class="fl fd"/>
+  <text x="80.74%" y="157" class="fs" text-anchor="middle">1</text>
+  <circle cx="24.3%" cy="46" r="6" class="fg"/>
+  <text x="24.3%" y="30" class="ft fh" text-anchor="middle">Quiet, about 0.04</text>
+  <circle cx="82.09%" cy="112" r="6" class="ff"/>
+  <text x="82.09%" y="96" class="ft fh" text-anchor="end">Busy, 27 times faster</text>
+  <text x="0" y="180" class="fs" text-anchor="start">price moves per minute, log scale</text>
+</svg>
+<!-- /DIAGRAM:dia-home-rates -->
+        <figcaption>In a busy spell prices move 27 times as often as in a quiet one, about once a minute against about 0.04. From the dissertation, p.&nbsp;78.</figcaption>
+      </figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="daybook">
+  <div class="wrap"><div class="row">
+    <p class="label">Tool</p>
+    <div class="piece">
+      <div>
+        <h2>Daybook</h2>
+        <p>A dashboard I made for myself: habits, a reading library, a study roadmap, forecasts and time tracking.</p>
+        <p>I built Daybook so I’d have a system engineered around my own needs: how I learn (I have Claude research the evidence on how best to study whatever I’m studying) and everything I care about tracking. It’s built for my life, not for a general idea of what an app like this should have.</p>
+        <p>It’s private. Open-sourcing it is an idea for later.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="data-pipeline">
+  <div class="wrap"><div class="row">
+    <p class="label">Data</p>
+    <div class="piece piece--fig">
+      <div>
+        <h2>Prediction-market research system</h2>
+        <p>Streaming collectors that record every order-book change for the 250 most active markets on Polymarket. I log every gap in the feed instead of filling it in. I built it to test trading strategies against a random baseline. I tested four, and none of them beat it.</p>
+        <p>It also ran the preliminary study for my dissertation. Prices beat a simple rule at every lead time I tested (how far ahead of the outcome the price is read). Of five families of trading strategy, four found real patterns that trading costs absorbed, and the fifth didn’t survive the correction for running many tests.</p>
+        <p>It’s being shut down, with the data archived. <a href="../projects/prediction-market/index.html">Read the project&nbsp;→</a></p>
+      </div>
+      <figure>
+<!-- DIAGRAM:dia-collect -->
+<svg width="100%" style="height:244px" role="img" aria-labelledby="dt-dia-collect dd-dia-collect" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-collect">The data pipeline</title>
+  <desc id="dd-dia-collect">Streaming collectors record every order-book change for the 250 most active markets. Every gap is logged and masked rather than filled, and the audited result is a set of nested panels of 105, 206 and 318 markets.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="14%" y="1" width="72%" height="58" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Streaming collectors</text>
+  <text x="50%" y="46" class="fs" text-anchor="middle">250 markets, every book change</text>
+  <line x1="50%" y1="59" x2="50%" y2="91" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="93" width="72%" height="58" class="fb fa"/>
+  <text x="50%" y="118" class="ft" text-anchor="middle">Gap audit</text>
+  <text x="50%" y="138" class="fs" text-anchor="middle">every gap logged, never filled</text>
+  <line x1="50%" y1="151" x2="50%" y2="183" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="185" width="72%" height="58" class="fb"/>
+  <text x="50%" y="210" class="ft" text-anchor="middle">Panels</text>
+  <text x="50%" y="230" class="fs" text-anchor="middle">105 → 206 → 318 markets</text>
+</svg>
+<!-- /DIAGRAM:dia-collect -->
+        <figcaption>Gaps are logged and masked, so a quiet market still counts as evidence.</figcaption>
+      </figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="case-studies">
+  <div class="wrap"><div class="row">
+    <p class="label">Shorter case studies</p>
+    <div class="piece">
+      <div>
+        <h2>Four more, each on its own page</h2>
+        <ul class="plain">
+          <li><a href="../research/bsc/index.html">BSc thesis: self-supervised activity recognition</a>. Six models scored 0.880 to 0.843, and a Friedman test, which checks whether several models really differ, could not tell them apart (p = 0.296).</li>
+          <li><a href="../projects/fund-terminal/index.html">Fund-accounting terminal</a>. It won’t write a fund value while any price is missing.</li>
+          <li><a href="../projects/wallet-intelligence/index.html">Wallet-intelligence engine</a>. It uses its strongest label only when three separate lines of evidence agree.</li>
+          <li><a href="../projects/data-portal/index.html">Market-data portal</a>. A build gate keeps internal working material out of the public output.</li>
+        </ul>
+        <p class="more"><a href="../research/index.html">Research</a> · <a href="../projects/index.html">all projects in one list</a></p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../cv/index.html">CV</a></li>
+        <li><a href="../research/index.html">Research</a></li>
+        <li><a href="../projects/index.html">Case studies</a></li>
+        <li><a href="../how-i-work/index.html">How I work</a></li>
+        <li><a href="../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

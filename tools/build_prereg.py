@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the pre-registration page from the committed research documents.
+"""Build the working-files page (research/thesis/pre-registration/) from the committed research documents.
 
 Reproduces research/thesis/pre-registration/index.html verbatim from the SPEC,
-REPORT and CAVEATS of each pre-registered study, with one transformation: venue
+REPORT and CAVEATS of each study, with one transformation: venue
 market identifiers are replaced by stable pseudonyms.
 
 That redaction is not cosmetic. An 8-hex prefix of a market's condition id is
@@ -22,6 +22,8 @@ import re
 import sys
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SITE / "tools"))
+from sitegen import ICON, footer, nav, ver  # noqa: E402
 RESULTS = pathlib.Path("/mnt/c/Users/jmedi/Documents/poly-research/results")
 OUT = SITE / "research/thesis/pre-registration/index.html"
 
@@ -35,12 +37,12 @@ DOCUMENTS = ("SPEC.md", "REPORT.md", "CAVEATS.md")
 MARKET_ID = re.compile(r"0x[0-9a-fA-F]{6,}")
 
 HEAD_COMMENT = """<!--
-  PUBLISHED. Held back until the MSc thesis was submitted, then published by the
-  three steps this comment used to list: the robots meta is gone, the page is in
-  sitemap.xml, and it is linked from research/index.html and
-  research/thesis/index.html.
+  UNLISTED. Public, but kept out of search and out of sitemap.xml (robots
+  noindex), and linked from one place only: the "working files" link on the
+  MSc dissertation page (research/msc/). These are working files, not the
+  dissertation.
 
-  Why it was worth holding: a pre-registered SPEC next to the report that fails
+  Why it was worth holding: a frozen SPEC next to the report that fails
   its own primary test is the strongest evidence of method on this site, because
   it is the one claim that cannot be constructed retroactively - the commit
   ordering proves it. Publishing it early would have spent that for nothing.
@@ -48,7 +50,7 @@ HEAD_COMMENT = """<!--
   REDACTION: venue market identifiers in the source documents are replaced with
   stable pseudonyms ("market A", "market B", ...) by tools/build_prereg.py. Do not
   paste the raw documents in; regenerate with that script. That redaction is the
-  reason this page can be public at all - see CONTENT-RULES.md 7.
+  reason this page can be public at all - see CONTENT-RULES.md 6.
 -->"""
 
 
@@ -71,7 +73,8 @@ def main() -> int:
             if not path.exists():
                 print(f"  ! missing {path}", file=sys.stderr)
                 continue
-            blocks.append(f'    <h3>{doc}</h3>\n    <pre class="code">'
+            blocks.append(f'    <h3>{doc}</h3>\n    <pre class="code" tabindex="0" '
+                          f'role="region" aria-label="{title}: {doc}">'
                           f"{html.escape(scrub(path.read_text(encoding='utf-8')))}</pre>")
         sections.append(
             f'  <section class="section">\n'
@@ -87,37 +90,32 @@ def main() -> int:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pre-registered specifications and reports — Juan Mediavilla</title>
-<link rel="stylesheet" href="../../../style.css">
-<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light">
+<title>Working files for two exploratory studies — Juan Mediavilla</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../style.css{ver('style.css')}">
+<link rel="icon" href="{ICON}">
 </head>
 {HEAD_COMMENT}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" aria-label="Primary">
-  <div class="wrap">
-    <a class="nav__home" href="../../../index.html">Juan Mediavilla</a>
-    <a href="../../../projects/index.html">Projects</a>
-    <a href="../../index.html">Research</a>
-    <a href="../../../notes/index.html">Notes</a>
-    <a href="../../../how-i-work/index.html">How I Work</a>
-    <a href="../../../about/index.html">About</a>
-  </div>
-</nav>
+{nav("../../../", "research/thesis/pre-registration/index.html")}
 
 <main id="main">
   <header class="head">
     <div class="wrap">
-      <h1>Pre-registered specifications and reports</h1>
+      <h1>Working files for two exploratory studies</h1>
       <p class="standfirst">
-        The committed specifications for two MSc thesis studies, reproduced verbatim, each next to
-        the report of what the study actually returned and the caveats carried with it.
+        The specification, report and caveats files for two exploratory studies from my MSc
+        research, reproduced verbatim from the research repository.
       </p>
       <p class="meta">
-        <b>Held back until the thesis was submitted, and published unchanged.</b> Each
-        specification was committed before the study it governs was run, which is what makes the
-        ordering evidence rather than assertion. Venue market identifiers are replaced with stable
+        <b>These are working files, not the dissertation.</b> Each specification was committed
+        before the study it governs was run. Where these files differ from the final
+        <a href="../../msc/index.html">dissertation</a>, the dissertation is the record: it calls
+        this practice specification freezing rather than pre-registration, and some numbers and
+        framings here did not carry into it. Venue market identifiers are replaced with stable
         pseudonyms; nothing else is altered.
       </p>
     </div>
@@ -127,9 +125,8 @@ def main() -> int:
   </div>
 </main>
 
-<footer class="foot">
-  <div class="wrap"><p>Juan Mediavilla · London</p></div>
-</footer>
+{footer("../../../")}
+
 </body>
 </html>
 """

@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Market-data portal — Juan Mediavilla</title>
-<meta name="description" content="A seven-stream market-data archive turned into a documented, DOI-versioned dataset, with provenance enforced by the build — including killing its own original selling point.">
+<meta name="description" content="A documented, versioned dataset site built from my prediction-market archive, with a build gate that stops internal material reaching the public output.">
 <link rel="canonical" href="https://juanmediavilla.com/projects/data-portal/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://juanmediavilla.com/projects/data-portal/">
 <meta property="og:title" content="Market-data portal — Juan Mediavilla">
-<meta property="og:description" content="A seven-stream market-data archive turned into a documented, DOI-versioned dataset, with provenance enforced by the build — including killing its own original selling point.">
+<meta property="og:description" content="A documented, versioned dataset site built from my prediction-market archive, with a build gate that stops internal material reaching the public output.">
 <meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../../index.html">Juan Mediavilla</a>
-    <a href="../../projects/index.html" aria-current="page">Projects</a>
-    <a href="../../research/index.html">Research</a>
-    <a href="../../notes/index.html">Notes</a>
-    <a href="../../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../../index.html">Home</a>
+    <a href="../../building/index.html" aria-current="true">Building</a>
+    <a href="../../reading/index.html">Reading</a>
+    <a href="../../thinking/index.html">Thinking</a>
     <a href="../../about/index.html">About</a>
-    <span data-theme-slot></span>
   </div>
 </nav>
 
@@ -38,101 +38,49 @@
   <div class="wrap">
     <p class="eyebrow">Product engineering</p>
     <h1>Market-data portal</h1>
-    <p class="standfirst">Productised a seven-stream, ~1.05 TB archive into a documented, DOI-versioned dataset with a
-      costed delivery architecture — and engineered provenance enforcement into the build.</p>
-    <p class="case__meta">Phase 1 complete, shipped July 2026 · not launched</p>
-    <ul class="keyfacts">
-      <li><b>7</b><span>documented data streams</span></li>
-      <li><b>~1.05 TB</b><span>archive behind it, Aug 2026</span></li>
-      <li><b>12.8 GiB</b><span>recorded peak intake per day</span></li>
-      <li><b>Phase 1</b><span>complete Jul 2026, not launched</span></li>
-    </ul>
+    <p class="standfirst">I turned the research archive into a documented dataset someone else could use, and made the build enforce where every claim comes from.</p>
+    <p class="case__meta">Phase 1 complete, July 2026 · Astro, static, zero JavaScript</p>
   </div>
 </header>
 
-<article class="section">
+<article class="essay essay--project">
   <div class="wrap">
-<div class="rail">
-  <div class="rail__label"><p class="eyebrow">The build</p></div>
-  <div class="rail__body">
-<div class="plain">
-      <p>
-        Running the collection pipeline produces a large archive of market history as a by-product.
-        This was the attempt to turn that into something someone else could use — a small website
-        documenting what the data contains, precisely enough that a buyer could write code against
-        it before paying for anything. It is presented here as an engineering case study; nothing is
-        offered for sale and there is no purchase path.
-      </p>
-      <p>
-        The engineering worth describing is about preventing my own mistakes. Every factual claim on
-        the site lives in a single file, so claims can be audited in one place instead of being
-        scattered through templates. A check runs at build time and stops the build outright if
-        internal working material reaches the public output — added after two such leaks got through
-        an earlier check that ran too late in the process. And the tool that produces sample data
-        raises an error on every path I had not finished, specifically so it cannot emit a
-        realistic-looking sample that is actually made up.
-      </p>
-      <p>
-        The other thing worth reporting is that I killed the product's original selling point.
-        It claimed coverage that competitors turned out to advertise too, so the claim came off the
-        site rather than staying up unverified.
-      </p>
+    <div class="essay__body">
+<p>Running the collectors leaves a large archive of market history, ~1.05 TB as of August 2026. I wanted to know two things. Could I document it precisely enough that a buyer could write code against it before paying? And could that documentation be made impossible to get wrong by accident? Here it is an engineering case study. Nothing is for sale, and there is no purchase path.</p>
+<p>The answer was to make the build itself the checker. Every factual claim on the site lives in one data file, unknown fields are flagged instead of invented, and a gate fails the build if internal working material would reach the public site. The core dataset is checkable too: its 206 markets and 408,414 price moves are machine-verifiable by anyone with the files.</p>
+<h2 id="why">Why it works</h2>
+<p>The gate proofreads the copy that comes off the press, not the manuscript. It reads the finished output, so it sees exactly what would go live, and any match with private working material stops the build.</p>
+<p>The rest follows the same rule of never guessing. A form that says “not known” is more useful than one filled in with a plausible guess, so unknown fields are flagged. The sample-extraction tool raises an error on every path not yet finished (eight of them), so it can’t emit a realistic-looking made-up sample; the trade-off is an honest error where a sample would otherwise be.</p>
+<h2 id="detail">How it’s built</h2>
+<p>The site documents 7 data streams, with a recorded peak intake of 12.8 GiB a day (a GiB, or gibibyte, is just over a billion bytes). Because every claim sits in one data file, the whole site can be audited in one place.</p>
+<p class="entry__stack">Astro with static output (every page built ahead of time, no server), self-hosted fonts, zero JavaScript by default; no backend, database, accounts or payments, by design; a custom Node build gate.</p>
+<h2 id="scope">Scope</h2>
+<p>Phase 1, July 2026: the documentation site and its build gate.</p>
+<h3>Links</h3>
+<ul><li><a href="../../projects/prediction-market/index.html">The research system</a> that produced the archive.</li><li><a href="../../how-i-work/index.html">How I work</a>: the same provenance habit applied to agents.</li></ul>
     </div>
-
-    <details>
-      <summary>The technical version</summary>
-      <div class="inner">
-        <p>
-          A static, zero-JavaScript site documenting a seven-stream order-book archive of roughly
-          <span class="num">1.05 TB</span> as of August 2026, growing about <span class="num">12.8 GiB</span> a day. That total is self-reported from cloud storage rather than derived from a committed file, so it is dated; the curated tier beneath it (206 markets, 408,414 repricing events) is machine-verifiable and unchanged.
-        </p>
-        <div class="finding">
-          <p class="finding__sign">Provenance enforced in code</p>
-          <p>
-            Every factual claim on the site is confined to a single data file, so claims are
-            auditable in one place. Unknown dataset fields are flagged rather than invented. The
-            sample-extraction tool <strong>raises on every unimplemented path</strong>, so it cannot
-            emit a plausible-looking fabricated sample. A custom build gate <strong>fails the
-            build</strong> if internal material reaches public output — added after two real leaks
-            got past an earlier exclusion that worked at the rendering layer rather than the build
-            layer.
-          </p>
-          <p class="method">
-            <b>More on this</b> — the same discipline applied to agent work, on
-            <a href="../../how-i-work/index.html">how I work</a>.
-          </p>
-        </div>
-        <div class="finding">
-          <p class="finding__sign">Killed differentiator</p>
-          <p>
-            The product's original headline claim, continuous coverage through resolution, was
-            researched, found indefensible once competitors were shown to advertise the same
-            coverage, and <strong>removed from the site</strong> rather than kept as an unverified
-            boast. It was replaced with a structurally verifiable claim instead. A separate draft
-            claim, that no third party redistributed the feed, was checked, found
-            <strong>false</strong>, and corrected.
-          </p>
-        </div>
-        <p class="entry__stack">
-          Astro with static output, self-hosted fonts, zero JavaScript by default; no backend,
-          database, authentication or payments by design. Custom Node build gate.
-        </p>
-      </div>
-    </details>
-  </div>
-</div>
   </div>
 </article>
 
-<div class="wrap"><nav class="pager" aria-label="More work"><p><span>Previous</span><a href="../../projects/fund-terminal/index.html">← Fund-accounting terminal</a></p><p><span>Next</span><a href="../../projects/agent-research-programme/index.html">Measuring an agent orchestration pattern →</a></p></nav></div>
+<div class="wrap"><nav class="pager" aria-label="More projects"><p><span>Previous</span><a href="../../projects/fund-terminal/index.html">← Fund-accounting terminal</a></p><p><span>Next</span><a href="../../research/bsc/index.html">BSc thesis →</a></p></nav></div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../../index.html">Home</a> · <a href="../../projects/index.html">Projects</a> · <a href="../../research/index.html">Research</a> · <a href="../../notes/index.html">Notes</a> · <a href="../../how-i-work/index.html">How I Work</a> · <a href="../../about/index.html">About</a> · <a href="../../cv/index.html">CV</a> · <a href="../../glossary/index.html">Glossary</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../../cv/index.html">CV</a></li>
+        <li><a href="../../research/index.html">Research</a></li>
+        <li><a href="../../projects/index.html">Case studies</a></li>
+        <li><a href="../../how-i-work/index.html">How I work</a></li>
+        <li><a href="../../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-
-<script src="../../app.js"></script>
 </body>
 </html>

@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://juanmediavilla.com/</loc></url>
+  <url><loc>https://juanmediavilla.com/building/</loc></url>
+  <url><loc>https://juanmediavilla.com/reading/</loc></url>
+  <url><loc>https://juanmediavilla.com/reading/poor-charlies-almanack/</loc></url>
+  <url><loc>https://juanmediavilla.com/reading/superforecasting/</loc></url>
+  <url><loc>https://juanmediavilla.com/reading/mans-search-for-meaning/</loc></url>
+  <url><loc>https://juanmediavilla.com/reading/when-genius-failed/</loc></url>
+  <url><loc>https://juanmediavilla.com/thinking/</loc></url>
+  <url><loc>https://juanmediavilla.com/thinking/corruption-spain-system/</loc></url>
+  <url><loc>https://juanmediavilla.com/about/</loc></url>
   <url><loc>https://juanmediavilla.com/projects/</loc></url>
+  <url><loc>https://juanmediavilla.com/projects/omina/</loc></url>
+  <url><loc>https://juanmediavilla.com/projects/ai-forecasters/</loc></url>
   <url><loc>https://juanmediavilla.com/projects/prediction-market/</loc></url>
   <url><loc>https://juanmediavilla.com/projects/wallet-intelligence/</loc></url>
   <url><loc>https://juanmediavilla.com/projects/fund-terminal/</loc></url>
@@ -11,9 +22,7 @@
   <url><loc>https://juanmediavilla.com/research/msc/</loc></url>
   <url><loc>https://juanmediavilla.com/research/bsc/</loc></url>
   <url><loc>https://juanmediavilla.com/research/thesis/</loc></url>
-  <url><loc>https://juanmediavilla.com/research/thesis/pre-registration/</loc></url>
   <url><loc>https://juanmediavilla.com/how-i-work/</loc></url>
-  <url><loc>https://juanmediavilla.com/about/</loc></url>
   <url><loc>https://juanmediavilla.com/cv/</loc></url>
   <url><loc>https://juanmediavilla.com/glossary/</loc></url>
 </urlset>

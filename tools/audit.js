@@ -22,29 +22,21 @@ const path = require("path");
 const PORT = 9222;
 const SITE = path.resolve(__dirname, "..");
 const WIN = process.argv[2]; // windows-style site root with forward slashes
-const PAGES = [
-  "index.html", "projects/index.html",
-  "projects/prediction-market/index.html", "projects/wallet-intelligence/index.html",
-  "projects/fund-terminal/index.html", "projects/data-portal/index.html",
-  "projects/agent-research-programme/index.html",
-  "research/index.html", "research/msc/index.html", "research/bsc/index.html",
-  "research/thesis/index.html", "how-i-work/index.html", "about/index.html",
-  "cv/index.html", "glossary/index.html",
-  // /notes is generated, and is not in the sitemap. The audit only checks pages
-  // it is told about, so every generated page is registered here.
-  "notes/index.html", "notes/investing/index.html", "notes/books/index.html",
-  "notes/investing/meta-platforms/index.html", "notes/investing/duolingo/index.html",
-  "notes/investing/alphabet/index.html", "notes/investing/reddit/index.html",
-  "notes/investing/robinhood-markets/index.html",
-  "notes/investing/hims-and-hers-health/index.html",
-  "notes/books/when-genius-failed/index.html",
-  "notes/books/mans-search-for-meaning/index.html",
-  // Both carry figures, so both need the chart-label check below.
-  "notes/investing/amazon/index.html", "notes/investing/micron-technology/index.html",
-  "notes/investing/fair-isaac/index.html", "notes/investing/hinge-health/index.html",
-];
-// Home + five sections. Defined in tools/sitegen.py NAV; change both together.
-const NAV_LINKS = 6;
+// Every page in the repository, found rather than listed, so a new page cannot be
+// missed. Moved-page files are skipped: they hold one link and no layout. 404.html
+// is skipped because its absolute links do not resolve from file://.
+const PAGES = [];
+(function walk(dir) {
+  for (const e of fs.readdirSync(path.join(SITE, dir), { withFileTypes: true })) {
+    if (e.name.startsWith(".") || e.name === "node_modules" || e.name === "preview-screens") continue;
+    const rel = dir ? `${dir}/${e.name}` : e.name;
+    if (e.isDirectory()) walk(rel);
+    else if (e.name === "index.html" &&
+      !fs.readFileSync(path.join(SITE, rel), "utf8").includes('http-equiv="refresh"')) PAGES.push(rel);
+  }
+})("");
+// The menu in tools/sitegen.py: Home, Building, Reading, Thinking, About.
+const NAV_LINKS = 5;
 const WIDTHS = [320, 390, 768, 1440];
 const MIN_FONT_PX = 12;
 
@@ -205,7 +197,10 @@ const LAYOUT = (W, minFont) => `(() => {
 
   const uniq = (a, k) => { const s = new Set(), o = [];
     for (const x of a) { const key = k(x); if (!s.has(key)) { s.add(key); o.push(x); } } return o; };
+  const links = [...document.querySelectorAll('nav.nav .wrap > a')].map(a => a.getBoundingClientRect());
   return JSON.stringify({
+    menuRows: new Set(links.map(r => Math.round(r.top))).size,
+    menuGap: Math.min(...links.slice(1).map((r, i) => r.left - links[i].right)),
     docScroll: de.scrollWidth, device: DEVICE,
     pageOverflow: de.scrollWidth > DEVICE + 1 || window.innerWidth > DEVICE + 1,
     wide: uniq(wide, x => x.tag + x.cls + x.why).slice(0, 8),
@@ -296,10 +291,10 @@ const STRUCT = `(() => {
   const load = async (rel, w, opts = {}) => {
     await cdp.send("Emulation.setDeviceMetricsOverride",
       { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 700, screenWidth: w });
-    if (opts.theme) {
-      await cdp.send("Emulation.setEmulatedMedia",
-        { features: [{ name: "prefers-color-scheme", value: opts.theme }] });
-    }
+    // The site is light-only. Pages are loaded with the OS set to dark, so any
+    // leftover dark-mode rule would show up here as a contrast failure.
+    await cdp.send("Emulation.setEmulatedMedia",
+      { features: [{ name: "prefers-color-scheme", value: "dark" }] });
     await cdp.send("Emulation.setScriptExecutionDisabled", { value: !!opts.noJs });
     const loaded = cdp.once("Page.loadEventFired");
     await cdp.send("Page.navigate", { url: `file:///${WIN}/${rel}` });
@@ -325,6 +320,11 @@ const STRUCT = `(() => {
         r.tiny.forEach((x) => console.log(
           `      tiny  ${x.px}px  ${x.tag}.${x.cls}  "${x.text}"`));
       }
+      if (r.menuRows !== 1 || r.menuGap < 6) {
+        fails++;
+        console.log(`  ${String(w).padEnd(5)} ${rel}
+      menu rows=${r.menuRows} smallest gap=${r.menuGap}px`);
+      }
       (r.scrollRegions || []).forEach((s) => {
         if (!s.labelled || !s.focusable) {
           fails++;
@@ -336,20 +336,23 @@ const STRUCT = `(() => {
   }
   if (!fails) console.log("  clean at 320, 390, 768 and 1440");
 
-  /* ---- contrast in both themes ---- */
-  console.log("\n=== CONTRAST (computed, both themes) ===");
+  /* ---- contrast, and that the page stays light ---- */
+  console.log("\n=== CONTRAST (computed; light only, with the OS set to dark) ===");
   let cfail = 0;
-  for (const theme of ["light", "dark"]) {
-    for (const rel of PAGES) {
-      await load(rel, 1280, { theme });
-      const rows = await evalIn(CONTRAST);
-      rows.forEach((x) => {
-        cfail++; fails++;
-        console.log(`  ${theme} ${rel}: ${x.ratio}:1 (need ${x.need}) ${x.tag}.${x.cls} "${x.text}"`);
-      });
+  for (const rel of PAGES) {
+    await load(rel, 1280);
+    const rows = await evalIn(CONTRAST);
+    rows.forEach((x) => {
+      cfail++; fails++;
+      console.log(`  ${rel}: ${x.ratio}:1 (need ${x.need}) ${x.tag}.${x.cls} "${x.text}"`);
+    });
+    const bg = await evalIn("JSON.stringify(getComputedStyle(document.body).backgroundColor)");
+    if (bg !== "rgb(248, 246, 241)") {
+      cfail++; fails++;
+      console.log(`  ${rel}: NOT LIGHT, body background ${bg}`);
     }
   }
-  if (!cfail) console.log("  0 failing text/background pairs");
+  if (!cfail) console.log("  0 failing text/background pairs; every page light");
 
   /* ---- structure, and the no-JS pass ---- */
   console.log("\n=== STRUCTURE + NO-JS ===");
@@ -378,12 +381,7 @@ const STRUCT = `(() => {
   console.log("\n=== CHART LABELS (measured overlap) ===");
   let lfail = 0;
   for (const w of [320, 1440]) {
-    // Every page, not an allow-list of two path fragments. The filter here used to
-    // be `/investing/` or `/research/`, which silently skipped every other page
-    // carrying a chart — including /how-i-work and /projects/agent-research-programme,
-    // whose slug contains "research" but not "/research/". The probe returns nothing
-    // for a page with no `figure svg`, so checking all of them costs a page load and
-    // removes the class of blind spot rather than one instance of it.
+    // Every page: the probe returns nothing for a page with no chart on it.
     for (const rel of PAGES) {
       await load(rel, w);
       for (const hit of await evalIn(CHART_TEXT)) {

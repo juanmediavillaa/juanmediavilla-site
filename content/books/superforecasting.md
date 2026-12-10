@@ -27,7 +27,7 @@ what makes you wrong.
 
 **You cannot improve what you do not score.** The Brier score measures how far your probabilities
 were from what actually happened: zero is perfect, and every confident miss is punished. Two things
-follow from it that I had not properly thought through. A forecast has to be precise enough to be
+follow from it. A forecast has to be precise enough to be
 scored. "A serious possibility" or "could well happen" can never be wrong, which is exactly why it is
 useless. And calibration and resolution are separate skills: being right on average about how often
 your 70% calls come true, and being willing to move away from 50% at all. I was already debating a
@@ -36,8 +36,8 @@ Brier score for my own forecasts, and the book settled it.
 **Break the question down until the pieces can be estimated.** This is the Fermi method, named after
 the physicist who liked to ask his students how many piano tuners there were in Chicago. A question
 nobody can answer directly turns into a chain of smaller ones that can be answered roughly, and the
-errors in each tend to cancel rather than compound. It was the idea I remembered least clearly, but
-the principle is simple: never stare at the big question when you can decompose it, and keep asking
+errors in each tend to cancel rather than compound. The
+principle is simple: never stare at the big question when you can decompose it, and keep asking
 related questions until the estimate is built from parts rather than pulled out of the air.
 
 **Outside view first, then inside view.** Start with the base rate, meaning how often things like this
@@ -57,7 +57,7 @@ cosmetic: rounding their forecasts to the nearest ten points made them measurabl
 had assumed that fine-grained probabilities were false precision. For the people who have earned
 it through practice, they are information.
 
-**Perpetual beta.** I remembered this one as being about humility. It is closer to treating every
+**Perpetual beta.** Treat every
 belief as a draft: a hypothesis you keep testing, with a commitment to finding out where you went
 wrong and getting better. That includes post-mortems on the forecasts that turned out right,
 because an outcome that went your way can hide a process that was wrong and got lucky. Tetlock found
@@ -107,10 +107,9 @@ be repetitive in places, circling back to the same points more times than it nee
 
 ## What I would actually change
 
-Track my calls and score them. Funnily enough, I had already started doing this publicly on this
-site before reading the book, with dated [theses for the positions I hold](../../investing/index.html),
-so the book reinforced a habit rather than creating one. What it adds is the method: probabilities
-precise enough to be scored, a Brier score kept over time, small and frequent updates rather than
+Track my calls and score them. Funnily enough, I had already started writing dated theses for my
+own investments before reading the book, so the book reinforced a habit rather than creating one.
+What it adds is the method: probabilities precise enough to be scored, a Brier score kept over time, small and frequent updates rather than
 occasional lurches, and considerably more effort in the analysis itself. That means the question
 decomposed and the view of someone who disagrees with me actively sought out before I commit.
 

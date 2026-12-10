@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the explainer diagrams as inline SVG.
 
-Hand-authored, themeable, and small enough to inline (which is what lets them
+Hand-authored, coloured by the page's tokens, and small enough to inline (which is what lets them
 carry <title> hover readouts). Written to figures/dia-*.svg and injected into the
 pages between <!-- DIAGRAM:name --> markers, the same contract make_figures.py uses.
 
@@ -11,6 +11,7 @@ Standard library only. Run:  python3 tools/make_diagrams.py [--check]
 from __future__ import annotations
 
 import argparse
+import math
 import pathlib
 import re
 import sys
@@ -20,19 +21,18 @@ SITE = pathlib.Path(__file__).resolve().parent.parent
 W = 660
 
 STYLE = (
-    # Inline SVG inherits the page tokens deliberately: a self-contained palette
-    # can only see prefers-color-scheme and would ignore the manual theme toggle.
+    # Inline SVG inherits the page tokens deliberately, so a token change in
+    # style.css reaches every diagram.
     ".bx{fill:var(--surface);stroke:var(--line);stroke-width:1}"
     ".bx1{stroke:var(--c1);stroke-width:1.5}"
     ".bx2{stroke:var(--c2);stroke-width:1.5}"
     ".bx3{stroke:var(--c3);stroke-width:1.5}"
     ".t{font:13px var(--sans);fill:var(--ink)}"
-    ".ts{font:12px var(--mono);fill:var(--ink-2)}"
-    ".tm{font:12px var(--mono);fill:var(--ink-2)}"
+    ".ts{font:12px var(--sans);fill:var(--ink-2)}"
+    ".tm{font:12px var(--sans);fill:var(--ink-2)}"
     ".ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}"
     ".ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}"
     ".dash{stroke-dasharray:4 3}"
-    ".pulse{opacity:0}"
 )
 
 
@@ -98,7 +98,7 @@ def d_pipeline() -> tuple[str, Dia]:
     d.arrow(422, 80, 450, 52, "ar2")
     d.arrow(422, 96, 450, 118)
     d.label(8, 196, "every gap logged and masked — never interpolated", cls="tm")
-    d.label(8, 212, "offloaded to a ~1.05 TB archive (self-reported, Aug 2026)", cls="tm")
+    d.label(8, 212, "offloaded to a ~1.05 TB archive (Aug 2026)", cls="tm")
     return "dia-pipeline", d
 
 
@@ -126,7 +126,7 @@ def d_two_state() -> tuple[str, Dia]:
 
 def d_tiers() -> tuple[str, Dia]:
     d = Dia(250, "The three-tier wallet engine",
-            "Three independent checks run on each wallet. Only when all three agree is a wallet "
+            "Three separate checks run on each wallet. Only when all three agree is a wallet "
             "labelled an insider; if on-chain tracing is unavailable the classification is capped "
             "rather than guessed.")
     for i, (t, sub, cls) in enumerate((
@@ -231,13 +231,13 @@ def d_orchestrator() -> tuple[str, Dia]:
         d.box(x, 116, 140, 48, label, sub, cls="bx1", tip=f"{label}: {sub}")
         d.arrow(330, 62, x + 70, 112, "ar1")
         d.arrow(x + 70, 166, 330, 208, "ar2")
-    d.add('<g class="pulse"><circle cx="330" cy="62" r="4" fill="var(--c1)"/></g>')
     d.box(240, 210, 180, 42, "barrier", "only where earned", cls="bx2",
           tip="a barrier is used only when a stage genuinely needs every prior result at once")
     d.arrow(330, 254, 330, 274, "ar2")
     d.box(240, 274, 180, 22, "human gate → merge", cls="bx2",
           tip="anything irreversible or public stops here")
-    d.label(20, 196, "results return as conclusions, not file dumps", cls="tm")
+    d.label(20, 228, "results return as conclusions,", cls="tm")
+    d.label(20, 244, "not file dumps", cls="tm")
     return "dia-orchestrator", d
 
 
@@ -260,7 +260,7 @@ def d_dispatch() -> tuple[str, Dia]:
 
 
 def d_context() -> tuple[str, Dia]:
-    d = Dia(240, "Context budget over a session",
+    d = Dia(252, "Context budget over a session",
             "Conceptual, not measured. An orchestrator that reads everything itself fills its "
             "context and degrades; one that delegates reading and receives summaries stays sharp "
             "for far longer.")
@@ -276,8 +276,8 @@ def d_context() -> tuple[str, Dia]:
     d.label(x0 - 6, y0 + 6, "full", cls="ts", anchor="end")
     d.label(x0 - 6, y1, "empty", cls="ts", anchor="end")
     d.label((x0 + x1) / 2, y1 + 20, "session length →", cls="ts", anchor="middle")
-    d.label(8, 214, "CONCEPTUAL — the shape of the problem, not measured data", cls="t")
-    d.label(8, 230, "the failure mode is gradual and invisible, so it is designed against up front",
+    d.label(8, 228, "CONCEPTUAL — the shape of the problem, not measured data", cls="t")
+    d.label(8, 245, "the failure mode is gradual and invisible, so it is designed against up front",
             cls="tm")
     return "dia-context", d
 
@@ -299,14 +299,250 @@ def d_permissions() -> tuple[str, Dia]:
         for (c, x), v in zip(cols, vals):
             d.label(x, y + 17, v, cls="t" if v == "yes" else "ts", anchor="middle")
     d.add('<rect x="470" y="38" width="60" height="140" rx="6" class="bx bx2 dash"/>')
-    d.label(8, 200, "push · deploy · delete · publish → always a human gate", cls="tm")
-    d.label(8, 218, "this site was built across five rounds on a branch never pushed unreviewed",
-            cls="tm")
+    d.label(8, 200, "the rule: push · deploy · delete · publish → a human gate", cls="tm")
+    d.label(8, 218, "for this site: nothing goes live without my review", cls="tm")
     return "dia-permissions", d
 
 
+# ---- homepage figures -------------------------------------------------------
+# These stretch instead of scaling: x positions are percentages and y positions
+# are pixels, so the lettering is the same size on a phone and on a desktop.
+
+FLUID_STYLE = (
+    ".fb{fill:none;stroke:var(--fig-line);stroke-width:1}"
+    ".fl{stroke:var(--fig-line);stroke-width:1}"
+    ".fa{stroke:var(--accent);stroke-width:1.5}"
+    ".fd{stroke-dasharray:3 4}"
+    ".ff{fill:var(--accent)}.fg{fill:var(--fig-line)}"
+    ".ft{font:15px var(--sans);fill:var(--ink)}"
+    ".fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}"
+    ".fs{font:12px var(--mono);fill:var(--ink-3)}"
+)
+
+
+class Fluid(Dia):
+    def node(self, x, y, w, label, sub="", cls="fb") -> None:
+        """A box; x and w in percent, y in pixels. 40px tall, or 58 with a second line."""
+        h = 58 if sub else 40
+        self.add(f'<rect x="{x}%" y="{y}" width="{w}%" height="{h}" class="{cls}"/>')
+        self.label(f"{x + w / 2:g}%", y + 25, label, "ft", "middle")
+        if sub:
+            self.label(f"{x + w / 2:g}%", y + 45, sub, "fs", "middle")
+
+    def rule(self, x1, y1, x2, y2, cls="fl", head=False) -> None:
+        end = ' marker-end="url(#fh)"' if head else ""
+        self.add(f'<line x1="{x1}%" y1="{y1}" x2="{x2}%" y2="{y2}" class="{cls}"{end}/>')
+
+    def render(self, slug: str) -> str:
+        head = ('  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" '
+                'markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">'
+                '<path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>\n')
+        return (f'<svg width="100%" style="height:{self.h}px" role="img" '
+                f'aria-labelledby="dt-{slug} dd-{slug}" xmlns="http://www.w3.org/2000/svg">\n'
+                f'  <title id="dt-{slug}">{esc(self.title)}</title>\n'
+                f'  <desc id="dd-{slug}">{esc(self.desc)}</desc>\n{head}'
+                f"  <style>{FLUID_STYLE}</style>\n" + "\n".join(self.p) + "\n</svg>")
+
+
+def d_home_protocol() -> tuple[str, Dia]:
+    d = Fluid(161, "The three roles in agent-research-protocol",
+              "An orchestrator directs a worker and a reviewer. The worker's output goes to the "
+              "reviewer, which is read-only.")
+    d.node(27, 1, 46, "Orchestrator")
+    d.rule(50, 41, 50, 68)
+    d.rule(21, 68, 79, 68)
+    d.rule(21, 68, 21, 99, head=True)
+    d.rule(79, 68, 79, 99, head=True)
+    d.node(0.3, 101, 41.4, "Worker", "does the work")
+    d.node(58.3, 101, 41.4, "Reviewer", "read-only", "fb fa")
+    d.rule(41.7, 130, 57.8, 130, head=True)
+    return "dia-home-protocol", d
+
+
+def d_home_forecast() -> tuple[str, Dia]:
+    d = Fluid(228, "AI forecasters kept apart from the market price",
+              "Each question has an AI forecast and a market price. A dashed line keeps them apart: "
+              "the forecasters never see the price. The two are then scored against each other.")
+    d.node(27, 1, 46, "Question")
+    d.rule(50, 41, 50, 60)
+    d.rule(21, 60, 79, 60)
+    d.rule(21, 60, 21, 83, head=True)
+    d.rule(79, 60, 79, 83, head=True)
+    d.node(0.3, 85, 41.4, "AI forecasters", "every night")
+    d.node(58.3, 85, 41.4, "Market price", "out of sight")
+    d.rule(50, 74, 50, 154, "fa fd")
+    d.rule(21, 143, 21, 168)
+    d.rule(79, 143, 79, 168)
+    d.rule(21, 168, 79, 168)
+    d.rule(50, 168, 50, 185, head=True)
+    d.node(27, 187, 46, "Score")
+    return "dia-home-forecast", d
+
+
+def d_home_rates() -> tuple[str, Dia]:
+    """The dissertation's quiet and busy rates, exactly as it reports them.
+
+    Section 6.6, p.78: a near-silent quiet state at about 0.04 price moves a minute
+    and a busy state 27 times faster. The dissertation gives no interval for these
+    two population values, so the chart draws none. A log scale, because the two
+    rates are 27 times apart: on a linear one the quiet value is a dot on the axis.
+    """
+    q = 0.04                 # p.78: "~0.04 events/min"
+    ratio = 27               # p.78: "a hot state 27x faster"
+    b = q * ratio
+    lo, hi = math.log10(0.01), math.log10(3)
+    pct = lambda v: round((math.log10(v) - lo) / (hi - lo) * 100, 2)
+    d = Fluid(188, "How often prices move in quiet and busy spells",
+              f"A dot plot on a log scale, from the dissertation (p. 78). In a quiet spell prices "
+              f"move about {q:.2f} times a minute. A busy spell is {ratio} times faster.")
+    for t in (0.01, 0.1, 1):
+        x = max(pct(t), 0.2)
+        d.rule(x, 6, x, 138, "fl fd")
+        d.label(f"{x:g}%", 157, f"{t:g}", "fs", "middle" if t > 0.01 else "start")
+    # the busy label ends at its dot: centred, it would run off a 320px screen
+    for y, name, v, cls, anchor in ((46, f"Quiet, about {q:.2f}", q, "fg", "middle"),
+                                    (112, f"Busy, {ratio} times faster", b, "ff", "end")):
+        d.add(f'<circle cx="{pct(v)}%" cy="{y}" r="6" class="{cls}"/>')
+        d.label(f"{pct(v)}%", y - 16, name, "ft fh", anchor)
+    d.label("0", 180, "price moves per minute, log scale", "fs")
+    return "dia-home-rates", d
+
+
+# ---- /building ---------------------------------------------------------------
+
+def d_catches() -> tuple[str, Dia]:
+    """Where the seven catches came from. The split is in the case study's text."""
+    rows = [(3, "A reader with no stake"), (2, "Me, reading the output"),
+            (1, "The worker, checking again"), (1, "Someone with the answer key")]
+    d = Fluid(len(rows) * 40, "Who caught the seven errors",
+              "Of seven catches that changed a result, three came from a reader with no stake in "
+              "the work, two from me, one from the worker running its own scan again, and one from "
+              "someone holding the answer key.")
+    for i, (n, who) in enumerate(rows):
+        y = 20 + i * 40
+        for k in range(n):
+            d.add(f'<circle cx="{8 + k * 20}" cy="{y}" r="6" class="{"ff" if i == 0 else "fg"}"/>')
+        d.label("74", y + 5, who, "ft")
+    return "dia-catches", d
+
+
+def d_collect() -> tuple[str, Dia]:
+    return chain("dia-collect", "The data pipeline",
+                 "Streaming collectors record every order-book change for the 250 most active markets. "
+                 "Every gap is logged and masked rather than filled, and the audited result is a set of "
+                 "nested panels of 105, 206 and 318 markets.", [
+        ("Streaming collectors", "250 markets, every book change", False, ""),
+        ("Gap audit", "every gap logged, never filled", True, ""),
+        ("Panels", "105 → 206 → 318 markets", False, ""),
+    ])
+
+
+# ---- project pages -------------------------------------------------------------
+# One vertical chain per project: boxes top to bottom, an arrow between each, and
+# an optional note beside an arrow. Fluid, so it fits a phone without scrolling.
+
+def chain(slug: str, title: str, desc: str, steps: list[tuple]) -> tuple[str, Dia]:
+    """steps: (label, sub, accent, note). `note` sits beside the arrow INTO the box;
+    a note starting with "~" draws that arrow dashed (a gate, not a hand-off)."""
+    gap, y, rows = 34, 1, []
+    for label, sub, accent, note in steps:
+        rows.append((y, label, sub, accent, note))
+        y += (58 if sub else 40) + gap
+    d = Fluid(y - gap + 1, title, desc)
+    for i, (y, label, sub, accent, note) in enumerate(rows):
+        if i:
+            top = rows[i - 1][0] + (58 if rows[i - 1][2] else 40)
+            dashed = bool(note) and note.startswith("~")
+            d.rule(50, top, 50, y - 2, "fa fd" if dashed else "fl", head=not dashed)
+            if note:
+                d.label("53%", (top + y) / 2 + 4, note.lstrip("~"), "fs")
+        d.node(14, y, 72, label, sub, "fb fa" if accent else "fb")
+    return slug, d
+
+
+def d_aifc() -> tuple[str, Dia]:
+    return chain("dia-aifc", "How the AI forecasters run each night",
+                 "Open Polymarket markets are screened into a cohort 32 to 60 days from closing. "
+                 "A search guard blocks 39 betting and prediction-market sites. Ten independent AI "
+                 "passes search the web without the price, are averaged and calibrated, and the "
+                 "forecast is saved with the price before the outcome exists. Scoring waits for the "
+                 "frozen analysis plan.", [
+        ("Open markets", "Polymarket, read daily", False, ""),
+        ("Cohort", "32–60 days to close, sampled", False, "enrol"),
+        ("Search guard", "39 betting sites blocked", True, "nightly"),
+        ("10 AI passes", "web search, never the price", False, ""),
+        ("Average, then calibrate", "mean, fixed Platt", False, ""),
+        ("Saved record", "before the outcome exists", False, ""),
+        ("Score against the price", "Brier, net of costs", False, "~plan frozen first"),
+    ])
+
+
+def d_omina() -> tuple[str, Dia]:
+    return chain("dia-omina", "How a call moves through Omina",
+                 "A member places an order. Orders are matched by price, "
+                 "then time, between members only. The points for a buy are held in escrow, every "
+                 "movement of points is written to a hash-chained ledger, and markets settle from a "
+                 "named source.", [
+        ("Member", "1,000 pts each season", False, ""),
+        ("Order book", "price, then time; members only", False, "order"),
+        ("Escrow", "points set aside for the order", False, "match"),
+        ("Points ledger", "hash-chained, closed list", True, ""),
+        ("Settlement", "1 pt per right share", False, "resolve"),
+    ])
+
+
+
+def d_msc() -> tuple[str, Dia]:
+    return chain("dia-msc", "From the order-book feed to a held-out score",
+                 "Every order-book change for the 250 most active markets is recorded. Gaps are logged and "
+                 "masked, price moves are counted per minute across 318 markets, a ladder of models is "
+                 "fitted, and each is scored on markets it did not see, with specifications committed "
+                 "before results.", [
+        ("Order-book stream", "250 markets, ms timestamps", False, ""),
+        ("Gap audit", "logged and masked", True, ""),
+        ("Price moves per minute", "318 markets, 4.03M bins", False, ""),
+        ("Model ladder", "constant rate up to neural", False, ""),
+        ("Held-out score", "log score in nats, by market", False, "~spec committed first"),
+    ])
+
+
+def d_pmrs() -> tuple[str, Dia]:
+    return chain("dia-pmrs", "The research system, from venue to test",
+                 "A selector picks the 250 most active markets every 30 minutes. Streaming collectors in "
+                 "three shards record every book change, logging every gap. Daily Parquet files are "
+                 "mirrored to verified cloud storage, the book is rebuilt with only two-sided quotes kept, "
+                 "and gap-masked panels feed models and cost-aware tests whose specifications were "
+                 "committed first.", [
+        ("Market selector", "top 250, every 30 min", False, ""),
+        ("Streaming collectors", "3 shards: 200 / 200 / 100", False, "market list"),
+        ("Gap audit", "shard, reason, start, end", True, ""),
+        ("Daily Parquet files", "~2.4 GB of changes a day", False, ""),
+        ("Verified cloud copy", "size + MD5 checked first", False, ""),
+        ("Book replay", "two-sided quotes only", False, ""),
+        ("Masked panels", "gaps excluded, never filled", False, ""),
+        ("Models and tests", "costs, bootstrap, BH", False, "~spec committed first"),
+    ])
+
+
+def d_arp() -> tuple[str, Dia]:
+    return chain("dia-arp", "One piece of work under the protocol",
+                 "The operator writes a contract in which every criterion starts as a fail. The "
+                 "orchestrator dispatches a seven-field brief to a worker, which runs it exactly or stops. "
+                 "A read-only evaluator grades the artifact against the contract, a script refuses any "
+                 "pass without evidence or graded by the doer, and a separate session reads the work "
+                 "before anything irreversible.", [
+        ("Contract", "every criterion starts FAIL", False, ""),
+        ("Orchestrator", "plans, dispatches, never does", False, ""),
+        ("Worker", "runs the brief or stops", False, "7-field brief"),
+        ("Evaluator", "read-only, fresh context", True, "artifact + contract"),
+        ("criteria-check.sh", "refuses self-graded passes", False, ""),
+        ("Outside reader", "separate session, never fixes", False, "~before it leaves"),
+    ])
+
 DIAGRAMS = [d_pipeline, d_two_state, d_tiers, d_mark, d_nav, d_ssl,
-            d_orchestrator, d_dispatch, d_context, d_permissions]
+            d_orchestrator, d_dispatch, d_context, d_permissions,
+            d_home_protocol, d_home_forecast, d_home_rates, d_catches, d_collect,
+            d_aifc, d_omina, d_msc, d_pmrs, d_arp]
 
 
 def build() -> dict[str, str]:
@@ -321,7 +557,11 @@ def build() -> dict[str, str]:
         path = SITE / "figures" / f"{slug}.svg"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(markup + "\n", encoding='utf-8', newline='\n')
-        out[slug] = markup
+        # These are drawn 660 wide, so on a phone they scroll instead of shrinking
+        # their lettering. The fluid ones fit any width as they are.
+        out[slug] = markup if isinstance(d, Fluid) else (
+            f'<div class="scroll" role="region" aria-label="{esc(d.title)}" tabindex="0">'
+            f'{markup}</div>')
         print(f"  built {slug} ({len(markup):,} bytes)")
     return out
 

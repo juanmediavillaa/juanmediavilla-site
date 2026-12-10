@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 150" role="img" aria-labelledby="t-fig-absorption d-fig-absorption" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <title id="t-fig-absorption">Activity at the end of a market, against its start</title>
+  <desc id="d-fig-absorption">On 318 markets, the 254 whose price had reached an extreme ended about as active as before (ratio 1.35). The 64 whose price never did ended about three times as active (3.02).</desc>
+  <style>.lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}.lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#1B1D22)}.axis{stroke:var(--line,#DEDACF);stroke-width:1}.rule{stroke:var(--muted,#85868A);stroke-width:1;stroke-dasharray:3 3}.bar{fill:var(--c1,#2F5496)}.bar-2{fill:var(--c3,#9A4058)}.ser{fill:none;stroke:var(--c1,#2F5496);stroke-width:2}.ser-2{fill:none;stroke:var(--c2,#B07A1E);stroke-width:1.5;stroke-dasharray:5 3}.dot{fill:var(--c1,#2F5496)}.dot-2{fill:var(--ink-2)}.cell{fill:var(--c1,#2F5496)}.cv{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.cv.hi{fill:#fff}</style>
+  <line x1="301.1" y1="16" x2="301.1" y2="92" class="rule"/>
+  <text x="301.1" y="12" class="lbl" text-anchor="middle">no change</text>
+  <text x="0" y="40" class="lbl-i" text-anchor="start">Price reached an extreme</text>
+  <text x="0" y="54" class="lbl" text-anchor="start">254 markets</text>
+  <rect x="196" y="33" width="141.94" height="18" class="bar"><title>Price reached an extreme: 1.35 times early activity</title></rect>
+  <text x="345.9" y="46" class="lbl-i" text-anchor="start">1.35×</text>
+  <text x="0" y="80" class="lbl-i" text-anchor="start">Never reached one</text>
+  <text x="0" y="94" class="lbl" text-anchor="start">64 markets</text>
+  <rect x="196" y="73" width="317.53" height="18" class="bar-2"><title>Never reached one: 3.02 times early activity</title></rect>
+  <text x="521.5" y="86" class="lbl-i" text-anchor="start">3.02×</text>
+  <line x1="196" y1="112" x2="564" y2="112" class="axis"/>
+  <text x="196" y="127" class="lbl" text-anchor="middle">0×</text>
+  <text x="301.1" y="127" class="lbl" text-anchor="middle">1×</text>
+  <text x="406.3" y="127" class="lbl" text-anchor="middle">2×</text>
+  <text x="511.4" y="127" class="lbl" text-anchor="middle">3×</text>
+  <text x="380" y="142" class="lbl" text-anchor="middle">late activity as a multiple of early activity (median)</text>
+</svg>

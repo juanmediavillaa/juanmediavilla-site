@@ -1,0 +1,17 @@
+<svg width="100%" style="height:244px" role="img" aria-labelledby="dt-dia-collect dd-dia-collect" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-collect">The data pipeline</title>
+  <desc id="dd-dia-collect">Streaming collectors record every order-book change for the 250 most active markets. Every gap is logged and masked rather than filled, and the audited result is a set of nested panels of 105, 206 and 318 markets.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="14%" y="1" width="72%" height="58" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Streaming collectors</text>
+  <text x="50%" y="46" class="fs" text-anchor="middle">250 markets, every book change</text>
+  <line x1="50%" y1="59" x2="50%" y2="91" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="93" width="72%" height="58" class="fb fa"/>
+  <text x="50%" y="118" class="ft" text-anchor="middle">Gap audit</text>
+  <text x="50%" y="138" class="fs" text-anchor="middle">every gap logged, never filled</text>
+  <line x1="50%" y1="151" x2="50%" y2="183" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="185" width="72%" height="58" class="fb"/>
+  <text x="50%" y="210" class="ft" text-anchor="middle">Panels</text>
+  <text x="50%" y="230" class="fs" text-anchor="middle">105 → 206 → 318 markets</text>
+</svg>

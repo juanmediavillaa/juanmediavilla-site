@@ -1,0 +1,32 @@
+<svg width="100%" style="height:520px" role="img" aria-labelledby="dt-dia-arp dd-dia-arp" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-arp">One piece of work under the protocol</title>
+  <desc id="dd-dia-arp">The operator writes a contract in which every criterion starts as a fail. The orchestrator dispatches a seven-field brief to a worker, which runs it exactly or stops. A read-only evaluator grades the artifact against the contract, a script refuses any pass without evidence or graded by the doer, and a separate session reads the work before anything irreversible.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="14%" y="1" width="72%" height="58" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Contract</text>
+  <text x="50%" y="46" class="fs" text-anchor="middle">every criterion starts FAIL</text>
+  <line x1="50%" y1="59" x2="50%" y2="91" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="93" width="72%" height="58" class="fb"/>
+  <text x="50%" y="118" class="ft" text-anchor="middle">Orchestrator</text>
+  <text x="50%" y="138" class="fs" text-anchor="middle">plans, dispatches, never does</text>
+  <line x1="50%" y1="151" x2="50%" y2="183" class="fl" marker-end="url(#fh)"/>
+  <text x="53%" y="172.0" class="fs" text-anchor="start">7-field brief</text>
+  <rect x="14%" y="185" width="72%" height="58" class="fb"/>
+  <text x="50%" y="210" class="ft" text-anchor="middle">Worker</text>
+  <text x="50%" y="230" class="fs" text-anchor="middle">runs the brief or stops</text>
+  <line x1="50%" y1="243" x2="50%" y2="275" class="fl" marker-end="url(#fh)"/>
+  <text x="53%" y="264.0" class="fs" text-anchor="start">artifact + contract</text>
+  <rect x="14%" y="277" width="72%" height="58" class="fb fa"/>
+  <text x="50%" y="302" class="ft" text-anchor="middle">Evaluator</text>
+  <text x="50%" y="322" class="fs" text-anchor="middle">read-only, fresh context</text>
+  <line x1="50%" y1="335" x2="50%" y2="367" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="369" width="72%" height="58" class="fb"/>
+  <text x="50%" y="394" class="ft" text-anchor="middle">criteria-check.sh</text>
+  <text x="50%" y="414" class="fs" text-anchor="middle">refuses self-graded passes</text>
+  <line x1="50%" y1="427" x2="50%" y2="459" class="fa fd"/>
+  <text x="53%" y="448.0" class="fs" text-anchor="start">before it leaves</text>
+  <rect x="14%" y="461" width="72%" height="58" class="fb"/>
+  <text x="50%" y="486" class="ft" text-anchor="middle">Outside reader</text>
+  <text x="50%" y="506" class="fs" text-anchor="middle">separate session, never fixes</text>
+</svg>

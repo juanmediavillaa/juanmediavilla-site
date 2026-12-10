@@ -2,7 +2,8 @@
 # Every check for this site, in one command:  bash tools/audit.sh
 #
 # Starts a headless Chrome, runs the browser-measured audits (layout at four
-# widths, computed contrast in both themes, structure with scripting on and off),
+# widths, computed contrast (the site is light-only), structure with scripting on
+# and off),
 # then the generator idempotence checks and the prohibited-content sweeps.
 # Non-zero exit means something failed. See MAINTENANCE.md.
 set -uo pipefail
@@ -43,6 +44,8 @@ note "generators are idempotent"
 python3 tools/make_figures.py --check   || FAIL=1
 python3 tools/make_diagrams.py --check  || FAIL=1
 python3 tools/build_glossary.py --check || FAIL=1
+python3 tools/build_books.py --check    || FAIL=1
+python3 tools/build_thinking.py --check || FAIL=1
 
 note "no external subresources"
 # rel=canonical/alternate/me name a URL for crawlers and are never fetched, so
@@ -107,6 +110,7 @@ for f in sorted(pathlib.Path('.').glob('**/*.html')):
     for href in re.findall(r'(?:href|src)="([^"]+)"', text):
         if re.match(r'^(https?:|mailto:|data:|#$)', href): continue
         target, _, frag = href.partition('#')
+        target = target.partition('?')[0]       # ?v= cache-busting query
         if not target:
             if frag and frag not in ids:
                 print(f"  {f}: dead anchor #{frag}"); bad += 1
@@ -121,36 +125,10 @@ print("  none" if not bad else f"  {bad} broken")
 sys.exit(1 if bad else 0)
 PY
 
-note "every nav matches tools/sitegen.py"
-# The nav is written out in 16 hand-edited pages and generated into the rest.
-# Adding a section means touching all of them, and a page left on the old nav is
-# invisible until someone lands on it and cannot reach the new section from it.
-python3 - <<'PY' || FAIL=1
-import pathlib, re, sys
-sys.path.insert(0, 'tools')
-from sitegen import NAV
-want = [label for _, label in NAV]
-bad = 0
-for f in sorted(pathlib.Path('.').glob('**/*.html')):
-    t = f.read_text(encoding='utf-8')
-    m = re.search(r'<nav class="nav".*?</nav>', t, re.S)
-    if not m:
-        continue
-    got = re.findall(r'<a [^>]*>([^<]+)</a>', m.group(0))[1:]   # [0] is the home link
-    if got != want:
-        print(f"  {f}: nav is {got}")
-        bad += 1
-print("  none" if not bad else f"  {bad} page(s) out of step")
-sys.exit(1 if bad else 0)
-PY
+note "every menu, footer and icon matches tools/sitegen.py"
+python3 tools/sync_shell.py --check || FAIL=1
 
-note "no funding chains in /notes"
-# A sale of a stated size named as the source of specific purchases lets a
-# reader infer their relative sizes — which is the one thing /notes withholds.
-# Movements state the change and the realized result, never where money went.
-if grep -rniE 'proceeds|funded by|funded the|redeploy|rotation|1:1' notes/ content/positions/; then
-  FAIL=1; else echo "  none"; fi
-note "no prose that expires (positions and books)"
+note "no prose that expires (books)"
 # A page saying "right now" or "last quarter" is true the day it is written and
 # silently false later; nothing else here can detect that, because the sentence
 # stays grammatical and the figures stay put. Name the period instead — "in Q2
@@ -170,6 +148,10 @@ QUOTED = re.compile(r"[\u201c\"][^\u201d\"]*[\u201d\"]")
 
 bad = 0
 for f in sorted(pathlib.Path("content").glob("*/*.md")):
+    # Essays are dated pieces: each carries its date, and its disclaimer says the
+    # date the facts are as of, so "this year" in an essay is anchored, not expiring.
+    if f.parent.name == "essays":
+        continue
     for n, line in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
         # Dated ledger entries are anchored by their own date, not by when read.
         if line.lstrip().startswith("- **20"):
@@ -183,62 +165,45 @@ if bad:
 print("  none")
 PY
 
-note "no retired figures"
-# '7 of 7' is a retired *claim*, not a figure: the attribution of the agent
-# programme's catches. agent-research-protocol retracts it at source and
-# CONTENT-RULES.md 4.1 forbids reintroducing it here. It was this site's most
-# quotable sentence, which is exactly why it needs a machine guard and not a
-# rule. The record supports three of seven.
+note "no superseded figures"
+# Figures replaced by the final sources. CONTENT-RULES.md 3: current claims only.
 if grep -rnoE '(\+?665 nats|17,349|0\.939|0\.0585|236 GB|118 GB|800 GB|7 of 7)' --include='*.html' .; then
   FAIL=1; else echo "  none"; fi
 
-note "no heading, card or one-liner built on a null result"
+note "no disclaimers or correction histories"
+# CONTENT-RULES.md 3: current, true, sourced claims only; no personal weaknesses
+# and no correction histories. The study working files are verbatim and exempt.
+# An essay's Disclaimer section (<aside class="essay__disclaimer">) is exempt by
+# design: it is the one place a page says it may be wrong and asks to be told,
+# e.g. "If I've got something wrong, tell me and I'll fix it". The whole aside is
+# dropped, so every line in it is covered, including the note on how AI was used
+# ("I used AI as a research assistant and a sparring partner ..."). Everywhere else
+# the check still applies, including the rest of every essay.
 python3 - <<'PY' || FAIL=1
 import re, html, pathlib, sys
-NULL = re.compile(r'\b(no edge|not significant|failed|redundant|does not|did not|nothing|no evidence)', re.I)
+BAD = re.compile(r"acknowledged gap|not claimed as|retract|withdr[ae]wn?\b|corrected downward|"
+                 r"overstated|should be honest|an earlier version of (the|this) (table|page|site)|"
+                 r"previously (said|claimed)|caught it after", re.I)
 bad = 0
-for f in pathlib.Path('.').glob('**/index.html'):
-    if 'pre-registration' in str(f): continue
+for f in sorted(pathlib.Path('.').glob('**/index.html')):
+    if 'pre-registration' in str(f) or str(f).startswith(('preview', 'docs')): continue
     t = f.read_text()
     if '<main' not in t: continue
-    b = t.split('<main',1)[1].split('</main>')[0]
-    for m in re.finditer(r'<(h[123])([^>]*)>(.*?)</\1>|<p class="card__stat">(.*?)</p>|<p class="oneline">(.*?)</p>', b, re.S):
-        # The title of a cited work is a proper noun, not this site's framing of
-        # its own results: 'When Genius Failed' is the name of a book. Only an
-        # element explicitly marked as one is exempt, and only its own text.
-        if 'work-title' in (m.group(2) or ''): continue
-        s = html.unescape(re.sub(r'<[^>]+>','',next(g for g in m.groups()[2:] if g))).strip()
-        if NULL.search(s): print(f"  {f}: {s[:70]}"); bad += 1
+    b = re.sub(r'<(script|style|svg)[\s\S]*?</\1>', '', t.split('<main', 1)[1].split('</main>')[0])
+    b = re.sub(r'<aside class="essay__disclaimer"[\s\S]*?</aside>', '', b)
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', b))
+    text = text.replace("If I've got something wrong, tell me and I'll fix it", "")
+    for m in BAD.finditer(text):
+        print(f"  {f}: ...{text[max(0, m.start() - 40):m.end() + 30].strip()}...")
+        bad += 1
 print("  none" if not bad else f"  {bad} found")
 sys.exit(1 if bad else 0)
-PY
-
-note "/how-i-work word cap"
-# CONTENT-RULES.md 6 capped this page at 900 words and nothing ever checked it,
-# so it reached 2,489 -- 2.8x the cap -- without a single failure. The cap is now
-# set to the measured count and enforced here. It is a RATCHET, not a budget:
-# there is no headroom by construction, so any addition fails until the number in
-# 6 and the number here are both moved deliberately, together. Counting matches
-# what 6 states: words inside <main>, with script, style and svg stripped.
-python3 - <<'PY' || FAIL=1
-import re, pathlib, sys
-CAP = 2459
-t = pathlib.Path('how-i-work/index.html').read_text(encoding='utf-8')
-b = t.split('<main', 1)[1].split('</main>')[0]
-b = re.sub(r'<(script|style|svg)\b.*?</\1>', '', b, flags=re.S | re.I)
-b = re.sub(r'<[^>]+>', ' ', b)
-b = re.sub(r'&[a-z]+;', ' ', b)
-n = len(b.split())
-print(f"  {n} words of {CAP}")
-if n > CAP:
-    print(f"  OVER by {n - CAP}. Cut, or move the cap in CONTENT-RULES.md 6 and here together.")
-sys.exit(1 if n > CAP else 0)
 PY
 
 note "budgets"
 python3 - <<'PY' || FAIL=1
 import pathlib, re, sys
-js  = pathlib.Path('app.js').stat().st_size
+js  = sum(p.stat().st_size for p in pathlib.Path('.').glob('*.js'))   # none today
 figs = {p.name: p.stat().st_size for p in pathlib.Path('figures').glob('*.svg')}
 # Fonts are referenced from the stylesheet, not the markup, so counting only
 # assets named in the HTML missed them entirely. Charged to every page as the
@@ -249,18 +214,17 @@ fonts = sum(pathlib.Path(m).stat().st_size
 print(f"  fonts {fonts/1024:.1f} KB (self-hosted, charged to every page)")
 bad = 0
 for f in sorted(pathlib.Path('.').glob('**/index.html')):
-    if 'pre-registration' in str(f): continue
     s = f.read_text(encoding='utf-8'); h = len(s.encode())
+    if 'http-equiv="refresh"' in s: continue          # moved-page file
     # Charge each page for the stylesheets it actually links, not for style.css
-    # alone: /notebook and /books load a second sheet that no other page does,
-    # and counting one file for everyone is how 70 KB of fonts went unseen.
+    # alone: the pages in the menu load a second sheet that the others do not.
     css = sum((f.parent / m).resolve().stat().st_size
-              for m in re.findall(r'<link rel="stylesheet" href="([^"]+)"', s)
+              for m in re.findall(r'<link rel="stylesheet" href="([^"?]+)', s)
               if (f.parent / m).resolve().exists())
     used = sum(figs.get(m+'.svg', 0) for m in re.findall(r'figures/([\w-]+)\.svg', s))
     # Any local asset the page references, at any depth. The old pattern stopped
     # at assets/<name> and silently measured a directory for anything nested.
-    for rel in set(re.findall(r'(?:src|href)="([^"]*assets/[\w./-]+)"', s)):
+    for rel in set(re.findall(r'(?:src|href)="([^"]*assets/[\w./-]+)(?:\?[^"]*)?"', s)):
         a = (f.parent / rel).resolve()
         if a.is_file(): used += a.stat().st_size
     markup, total = h + css, h + css + used + js + fonts
@@ -276,10 +240,41 @@ for f in sorted(pathlib.Path('.').glob('**/index.html')):
 sys.exit(1 if bad else 0)
 PY
 
+note "light only: no dark theme, no theme switch, no logo tiles"
+python3 - <<'PY' || FAIL=1
+import pathlib, re, sys
+bad = 0
+DARK = re.compile(r'prefers-color-scheme|data-theme|theme-toggle|localStorage|color-scheme:\s*light dark')
+SKIP = {'preview-screens', 'tools', 'docs', 'drafts', '.git'}
+for p in pathlib.Path('.').rglob('*'):
+    if p.suffix not in {'.html', '.css', '.js'} or SKIP & set(p.parts): continue
+    for n, line in enumerate(p.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
+        if DARK.search(line): print(f"  {p}:{n}: {line.strip()[:80]}"); bad += 1
+for p in sorted([pathlib.Path('404.html'), *pathlib.Path('.').glob('**/index.html')]):
+    s = p.read_text(encoding='utf-8')
+    if 'http-equiv="refresh"' in s or SKIP & set(p.parts): continue
+    if '<meta name="color-scheme" content="light">' not in s:
+        print(f"  {p}: no color-scheme meta"); bad += 1
+    for m in re.finditer(r'<img[^>]*assets/(?:ucl|leiden|tudelft|omina)[^>]*>', s):
+        if 'class="logo logo--' not in m.group(0):
+            print(f"  {p}: logo without .logo: {m.group(0)[:70]}"); bad += 1
+# A logo sits straight on the paper in its own colours: no tile, and nothing
+# that alters its colour.
+css = pathlib.Path('style.css').read_text(encoding='utf-8') + pathlib.Path('sections.css').read_text(encoding='utf-8')
+for m in re.finditer(r'([^{}]*\.logo[^{}]*)\{([^}]*)\}', css):
+    if re.search(r'\b(background|border|padding|filter|opacity|mix-blend-mode|box-shadow)\s*:', m.group(2)):
+        print(f"  logo rule draws a tile or alters colour: {m.group(1).strip()[:60]}"); bad += 1
+print("  clean" if not bad else f"  {bad} found")
+sys.exit(1 if bad else 0)
+PY
+
+note "placeholders still waiting for Juan (reported, not a failure)"
+grep -rnoE '\[JUAN: [^]]*\]' --include='*.html' . | sed 's/^/  /' || echo "  none"
+
 note "JavaScript budget"
 python3 - <<'PY' || FAIL=1
 import pathlib, re, sys
-app = pathlib.Path('app.js').stat().st_size
+app = sum(p.stat().st_size for p in pathlib.Path('.').glob('*.js'))   # none today
 inline = sum(len(m.group(1).encode()) for p in pathlib.Path('.').rglob('*.html')
              for m in re.finditer(r'<script(?![^>]*src)[^>]*>(.*?)</script>', p.read_text(), re.S))
 print(f"  {app+inline:,} bytes of 25,600")

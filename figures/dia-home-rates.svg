@@ -1,0 +1,17 @@
+<svg width="100%" style="height:188px" role="img" aria-labelledby="dt-dia-home-rates dd-dia-home-rates" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-home-rates">How often prices move in quiet and busy spells</title>
+  <desc id="dd-dia-home-rates">A dot plot on a log scale, from the dissertation (p. 78). In a quiet spell prices move about 0.04 times a minute. A busy spell is 27 times faster.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <line x1="0.2%" y1="6" x2="0.2%" y2="138" class="fl fd"/>
+  <text x="0.2%" y="157" class="fs" text-anchor="start">0.01</text>
+  <line x1="40.37%" y1="6" x2="40.37%" y2="138" class="fl fd"/>
+  <text x="40.37%" y="157" class="fs" text-anchor="middle">0.1</text>
+  <line x1="80.74%" y1="6" x2="80.74%" y2="138" class="fl fd"/>
+  <text x="80.74%" y="157" class="fs" text-anchor="middle">1</text>
+  <circle cx="24.3%" cy="46" r="6" class="fg"/>
+  <text x="24.3%" y="30" class="ft fh" text-anchor="middle">Quiet, about 0.04</text>
+  <circle cx="82.09%" cy="112" r="6" class="ff"/>
+  <text x="82.09%" y="96" class="ft fh" text-anchor="end">Busy, 27 times faster</text>
+  <text x="0" y="180" class="fs" text-anchor="start">price moves per minute, log scale</text>
+</svg>

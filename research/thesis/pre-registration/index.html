@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pre-registered specifications and reports — Juan Mediavilla</title>
-<link rel="stylesheet" href="../../../style.css">
-<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light">
+<title>Working files for two exploratory studies — Juan Mediavilla</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../style.css?v=2b446d7f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <!--
-  PUBLISHED. Held back until the MSc thesis was submitted, then published by the
-  three steps this comment used to list: the robots meta is gone, the page is in
-  sitemap.xml, and it is linked from research/index.html and
-  research/thesis/index.html.
+  UNLISTED. Public, but kept out of search and out of sitemap.xml (robots
+  noindex), and linked from one place only: the "working files" link on the
+  MSc dissertation page (research/msc/). These are working files, not the
+  dissertation.
 
-  Why it was worth holding: a pre-registered SPEC next to the report that fails
+  Why it was worth holding: a frozen SPEC next to the report that fails
   its own primary test is the strongest evidence of method on this site, because
   it is the one claim that cannot be constructed retroactively - the commit
   ordering proves it. Publishing it early would have spent that for nothing.
@@ -21,18 +23,18 @@
   REDACTION: venue market identifiers in the source documents are replaced with
   stable pseudonyms ("market A", "market B", ...) by tools/build_prereg.py. Do not
   paste the raw documents in; regenerate with that script. That redaction is the
-  reason this page can be public at all - see CONTENT-RULES.md 7.
+  reason this page can be public at all - see CONTENT-RULES.md 6.
 -->
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../../../index.html">Juan Mediavilla</a>
-    <a href="../../../projects/index.html">Projects</a>
-    <a href="../../index.html">Research</a>
-    <a href="../../../notes/index.html">Notes</a>
-    <a href="../../../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../../../index.html">Home</a>
+    <a href="../../../building/index.html" aria-current="true">Building</a>
+    <a href="../../../reading/index.html">Reading</a>
+    <a href="../../../thinking/index.html">Thinking</a>
     <a href="../../../about/index.html">About</a>
   </div>
 </nav>
@@ -40,15 +42,17 @@
 <main id="main">
   <header class="head">
     <div class="wrap">
-      <h1>Pre-registered specifications and reports</h1>
+      <h1>Working files for two exploratory studies</h1>
       <p class="standfirst">
-        The committed specifications for two MSc thesis studies, reproduced verbatim, each next to
-        the report of what the study actually returned and the caveats carried with it.
+        The specification, report and caveats files for two exploratory studies from my MSc
+        research, reproduced verbatim from the research repository.
       </p>
       <p class="meta">
-        <b>Held back until the thesis was submitted, and published unchanged.</b> Each
-        specification was committed before the study it governs was run, which is what makes the
-        ordering evidence rather than assertion. Venue market identifiers are replaced with stable
+        <b>These are working files, not the dissertation.</b> Each specification was committed
+        before the study it governs was run. Where these files differ from the final
+        <a href="../../msc/index.html">dissertation</a>, the dissertation is the record: it calls
+        this practice specification freezing rather than pre-registration, and some numbers and
+        framings here did not carry into it. Venue market identifiers are replaced with stable
         pseudonyms; nothing else is altered.
       </p>
     </div>
@@ -59,7 +63,7 @@
     <h2>Hierarchical MMPP fit and pooling study</h2>
     <p class="meta">SPEC ab05bc1 committed 2026-06-16, before any fit; results 5293b7a.</p>
     <h3>SPEC.md</h3>
-    <pre class="code"># Hierarchical MMPP v0 — SPECIFICATION (pre-registered before any fitting)
+    <pre class="code" tabindex="0" role="region" aria-label="Hierarchical MMPP fit and pooling study: SPEC.md"># Hierarchical MMPP v0 — SPECIFICATION (pre-registered before any fitting)
 
 _Committed BEFORE the fitting code runs (house style: spec → fit → gate). This is the
 central ML-sophistication step of the project: moving from **N independent per-market MMPP
@@ -250,7 +254,7 @@ thesis spine, and is it ready to carry the bounded k=3 latent population structu
 whether μ,Σ are estimated with usable precision at n=34.
 </pre>
     <h3>REPORT.md</h3>
-    <pre class="code"># Hierarchical MMPP v0 — a model of the market population
+    <pre class="code" tabindex="0" role="region" aria-label="Hierarchical MMPP fit and pooling study: REPORT.md"># Hierarchical MMPP v0 — a model of the market population
 
 _The central ML-sophistication step: replacing **N independent per-market MMPP fits** with
 **one hierarchical (partial-pooling) model** in which each market&#x27;s parameters are drawn from
@@ -427,7 +431,7 @@ high-activity saturation flag, the `max_count`-cap artifact, complete-case handl
 G-POOL regime confound.
 </pre>
     <h3>CAVEATS.md</h3>
-    <pre class="code"># Hierarchical MMPP v0 — CAVEATS
+    <pre class="code" tabindex="0" role="region" aria-label="Hierarchical MMPP fit and pooling study: CAVEATS.md"># Hierarchical MMPP v0 — CAVEATS
 
 **1. Inference is Metropolis-within-Gibbs, not NUTS — and the trigger block did not converge.**
 The forward-algorithm HMM marginal likelihood has no autodiff gradient in this codebase, so
@@ -505,7 +509,7 @@ weakly-identified trigger directions the Laplace Hessian is ridge-regularized wh
     <h2>Walk-forward predictive-validity study</h2>
     <p class="meta">SPEC ba92b6c committed 2026-06-17, before any outcome statistic; results a90c9bf.</p>
     <h3>SPEC.md</h3>
-    <pre class="code"># WALK-FORWARD PREDICTIVE-VALIDITY OF THE TWO-STATE MMPP — SPEC (PRE-REGISTERED)
+    <pre class="code" tabindex="0" role="region" aria-label="Walk-forward predictive-validity study: SPEC.md"># WALK-FORWARD PREDICTIVE-VALIDITY OF THE TWO-STATE MMPP — SPEC (PRE-REGISTERED)
 
 **Frozen BEFORE any outcome statistic is computed.** Question: can the two-state (hot/cold)
 MMPP — fit causally and walked forward out-of-sample — **forecast near-future intensity** and
@@ -628,7 +632,7 @@ self-excitation or is descriptively rich but predictively redundant.
 Artifacts: `results/wf_mmpp_v0/{logs/*.json, figs/*.png, REPORT.md}`; code `analysis/wf_mmpp/`.
 </pre>
     <h3>REPORT.md</h3>
-    <pre class="code"># Walk-forward predictive validity of the two-state MMPP — REPORT (wf_mmpp_v0)
+    <pre class="code" tabindex="0" role="region" aria-label="Walk-forward predictive-validity study: REPORT.md"># Walk-forward predictive validity of the two-state MMPP — REPORT (wf_mmpp_v0)
 
 **Question.** Can the two-state (hot/cold) MMPP, fit causally and walked forward out-of-sample,
 **forecast near-future intensity** and **identify hot/cold state transitions**, and does its latent
@@ -736,7 +740,7 @@ Artifacts: `logs/wf_gates.json` (all numbers + CIs), `logs/wf_arrays.npz`, `figs
 See `CAVEATS.md`.
 </pre>
     <h3>CAVEATS.md</h3>
-    <pre class="code"># wf_mmpp_v0 — CAVEATS
+    <pre class="code" tabindex="0" role="region" aria-label="Walk-forward predictive-validity study: CAVEATS.md"># wf_mmpp_v0 — CAVEATS
 
 1. **Pre-registered metrics that turned out artifact-prone (reported in full, not suppressed):**
    - *G-ANTICIPATE lead:* the SPEC&#x27;s &quot;first crossing in [onset−10,end]&quot; is boundary-pinned (filter
@@ -780,7 +784,22 @@ See `CAVEATS.md`.
 </main>
 
 <footer class="foot">
-  <div class="wrap"><p>Juan Mediavilla · London</p></div>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../../../cv/index.html">CV</a></li>
+        <li><a href="../../../research/index.html">Research</a></li>
+        <li><a href="../../../projects/index.html">Case studies</a></li>
+        <li><a href="../../../how-i-work/index.html">How I work</a></li>
+        <li><a href="../../../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
 </footer>
+
 </body>
 </html>

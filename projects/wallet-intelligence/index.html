@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wallet-intelligence and manipulation-detection engine — Juan Mediavilla</title>
-<meta name="description" content="A three-tier on-chain scoring engine that requires all three tiers to agree before it will call a wallet an insider, and caps its own conclusion when it cannot trace funding.">
+<meta name="color-scheme" content="light">
+<title>Wallet-intelligence engine — Juan Mediavilla</title>
+<meta name="description" content="A three-tier engine that traces on-chain funding up to three hops and only calls a cluster of accounts coordinated when all three lines of evidence agree.">
 <link rel="canonical" href="https://juanmediavilla.com/projects/wallet-intelligence/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://juanmediavilla.com/projects/wallet-intelligence/">
-<meta property="og:title" content="Wallet-intelligence and manipulation-detection engine — Juan Mediavilla">
-<meta property="og:description" content="A three-tier on-chain scoring engine that requires all three tiers to agree before it will call a wallet an insider, and caps its own conclusion when it cannot trace funding.">
+<meta property="og:title" content="Wallet-intelligence engine — Juan Mediavilla">
+<meta property="og:description" content="A three-tier engine that traces on-chain funding up to three hops and only calls a cluster of accounts coordinated when all three lines of evidence agree.">
 <meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../../index.html">Juan Mediavilla</a>
-    <a href="../../projects/index.html" aria-current="page">Projects</a>
-    <a href="../../research/index.html">Research</a>
-    <a href="../../notes/index.html">Notes</a>
-    <a href="../../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../../index.html">Home</a>
+    <a href="../../building/index.html" aria-current="true">Building</a>
+    <a href="../../reading/index.html">Reading</a>
+    <a href="../../thinking/index.html">Thinking</a>
     <a href="../../about/index.html">About</a>
-    <span data-theme-slot></span>
   </div>
 </nav>
 
@@ -38,48 +38,27 @@
   <div class="wrap">
     <p class="eyebrow">Anomaly detection</p>
     <h1>Wallet-intelligence and manipulation-detection engine</h1>
-    <p class="standfirst">A three-tier scoring engine that traces on-chain funding up to three hops and flags
-      coordinated clusters of accounts across daily scans of the 200 busiest markets.</p>
-    <p class="case__meta">Ships inside the research system · standalone predecessor archived May 2026</p>
-    <ul class="keyfacts">
-      <li><b>3</b><span>independent tiers, all must agree</span></li>
-      <li><b>3 hops</b><span>of on-chain funding traced</span></li>
-      <li><b>200</b><span>busiest markets scanned daily</span></li>
-      <li><b>51</b><span>tests under pytest</span></li>
-    </ul>
+    <p class="standfirst">A scoring engine that traces on-chain funding up to three hops and flags coordinated clusters of accounts, but uses its strongest label only when three separate lines of evidence agree.</p>
+    <p class="case__meta">Part of the research system · standalone predecessor archived May 2026 · Python, pytest</p>
   </div>
 </header>
 
-<article class="section">
+<article class="essay essay--project">
   <div class="wrap">
-<div class="rail">
-  <div class="rail__label"><p class="eyebrow">The build</p></div>
-  <div class="rail__body">
-<div class="plain">
-      <p>
-        These markets run on a public ledger, so every trade and every transfer of funds is visible.
-        That makes it possible to ask whether a cluster of accounts is really one person, or whether
-        an account that consistently buys just before news breaks was funded from the same source as
-        several others.
-      </p>
-      <p>
-        The design decision that matters is the threshold for saying so. An accusation of insider
-        trading is serious and the evidence is circumstantial, so the tool requires three separate
-        lines of evidence to agree before it will use that label. If it cannot trace funding on the
-        ledger, it does not lower the bar — it caps what it is willing to conclude and says so.
-        Several known blind spots are documented rather than hidden, and one detection rule was
-        removed entirely after I found it was firing on an ordinary feature of how the venue holds
-        user funds.
-      </p>
-    </div>
-
-    <figure>
+    <div class="essay__body">
+<p>These markets run on a public ledger, so every trade and every transfer of funds is visible. That makes it possible to ask a pointed question: is a cluster of accounts really one person, or was an account that keeps buying just before news breaks funded from the same source as several others?</p>
+<p>The hard part is knowing when the evidence is strong enough. Calling accounts coordinated is a serious label and the evidence is circumstantial, so I set the bar high. The engine traces on-chain funding up to three hops back and uses its strongest label only when three separate lines of evidence agree.</p>
+<h2 id="why">Why three checks</h2>
+<p>It works the way a careful newspaper treats a serious accusation: one source isn’t enough, and the story runs only when several separate sources say the same thing. A single signal can be set off by something innocent; requiring separate checks to agree makes it much less likely that an innocent trigger ends up with the strongest label.</p>
+<p>The three checks look at different things: unusual size and volume, behavioural fingerprints, and the on-chain trail of who funded whom. The trail is the strongest of the three. Each hop is one transfer back along the money: who funded this wallet, who funded that one, and so on.</p>
+<h2 id="detail">How it works</h2>
+<figure>
 <!-- DIAGRAM:dia-tiers -->
-<svg viewBox="0 0 660 250" role="img" aria-labelledby="dt-dia-tiers dd-dia-tiers" xmlns="http://www.w3.org/2000/svg">
+<div class="scroll" role="region" aria-label="The three-tier wallet engine" tabindex="0"><svg viewBox="0 0 660 250" role="img" aria-labelledby="dt-dia-tiers dd-dia-tiers" xmlns="http://www.w3.org/2000/svg">
   <title id="dt-dia-tiers">The three-tier wallet engine</title>
-  <desc id="dd-dia-tiers">Three independent checks run on each wallet. Only when all three agree is a wallet labelled an insider; if on-chain tracing is unavailable the classification is capped rather than guessed.</desc>
+  <desc id="dd-dia-tiers">Three separate checks run on each wallet. Only when all three agree is a wallet labelled an insider; if on-chain tracing is unavailable the classification is capped rather than guessed.</desc>
   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
+  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--sans);fill:var(--ink-2)}.tm{font:12px var(--sans);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}</style>
   <g><rect x="8" y="18" width="220" height="44" rx="6" class="bx bx1"/><title>tier 1 · trading pattern: timing vs news</title><text x="118" y="35" class="t" text-anchor="middle" dominant-baseline="middle">tier 1 · trading pattern</text><text x="118" y="51" class="ts" text-anchor="middle" dominant-baseline="middle">timing vs news</text></g>
   <g><rect x="8" y="76" width="220" height="44" rx="6" class="bx bx1"/><title>tier 2 · profit history: early on winners</title><text x="118" y="93" class="t" text-anchor="middle" dominant-baseline="middle">tier 2 · profit history</text><text x="118" y="109" class="ts" text-anchor="middle" dominant-baseline="middle">early on winners</text></g>
   <g><rect x="8" y="134" width="220" height="44" rx="6" class="bx bx1"/><title>tier 3 · on-chain funding: traced up to 3 hops</title><text x="118" y="151" class="t" text-anchor="middle" dominant-baseline="middle">tier 3 · on-chain funding</text><text x="118" y="167" class="ts" text-anchor="middle" dominant-baseline="middle">traced up to 3 hops</text></g>
@@ -93,61 +72,45 @@
   <g><rect x="500" y="134" width="152" height="44" rx="6" class="bx bx3"/><title>without an on-chain key, tier 3 is disabled and the label is capped here</title><text x="576" y="151" class="t" text-anchor="middle" dominant-baseline="middle">SHARP / WHALE</text><text x="576" y="167" class="ts" text-anchor="middle" dominant-baseline="middle">capped</text></g>
   <text x="8" y="210" class="tm" text-anchor="start">no on-chain key → tier 3 disabled → the label is capped, never guessed</text>
   <text x="8" y="228" class="tm" text-anchor="start">one heuristic retired: it fired on the venue's proxy-wallet architecture</text>
-</svg>
+</svg></div>
 <!-- /DIAGRAM:dia-tiers -->
-      <figcaption>
-        <b>What you're looking at:</b> the corroboration gate. Three independent checks run on each
-        wallet, and the strongest label is only available when all three agree. If on-chain tracing
-        is unavailable the tool caps what it will conclude rather than guessing — the design choice
-        the whole engine turns on.
-        <span class="prov">Engine design · wallet identifiers never published</span>
-      </figcaption>
-    </figure>
-
-    <details>
-      <summary>The technical version</summary>
-      <div class="inner">
-        <p>
-          A three-tier scoring engine running daily scans over the top 200 markets by volume, tracing
-          on-chain funding up to <span class="num">3</span> hops, with <span class="num">51</span>
-          tests under pytest. A wallet is classified as an insider <strong>only when all three tiers
-          corroborate</strong>. Without an on-chain key the third tier is disabled and
-          classifications cap out one level lower, by design rather than by degradation.
-        </p>
-        <div class="finding">
-          <p class="finding__sign">Documented limits</p>
-          <p>
-            Wallets using mixers are opaque to the third tier and are downgraded rather than guessed
-            at. The venue's per-user history endpoints return empty for most wallets, so trading
-            history cannot be reconstructed. The backtest's definition of a winner is retrospective,
-            and therefore slightly optimistic.
-          </p>
-          <p>
-            One heuristic was <strong>retired outright</strong>: a dormant-wallet signal fired
-            falsely on the venue's safe-proxy architecture, where activity routes through a proxy
-            contract, so proxy-funded wallets are now excluded from it.
-          </p>
-        </div>
-        <p class="entry__stack">
-          Python, on-chain tracing via an RPC (remote procedure call) endpoint — a server that answers queries about the public ledger — venue REST APIs, SQLite, pytest; scikit-learn, UMAP, HDBSCAN
-          and Gaussian mixtures on the clustering side.
-        </p>
-      </div>
-    </details>
-  </div>
-</div>
+<figcaption>The corroboration gate. Three checks run on each wallet, and the strongest label is available only when all three agree. Without on-chain tracing, the engine caps what it will conclude.<span class="prov">Engine design · wallet identifiers never published</span></figcaption>
+</figure>
+<p>Every day it scans the 200 busiest markets by volume and traces funding up to 3 hops through an RPC endpoint, a server that answers queries about the public ledger. Without access to that server the third tier switches off, and the strongest labels are out of reach.</p>
+<p>The engine runs under 97 tests in pytest, a standard Python testing tool.</p>
+<p class="entry__stack">Python; on-chain tracing over RPC; the venue’s REST APIs; SQLite; pytest; scikit-learn, UMAP, HDBSCAN and Gaussian mixtures for clustering.</p>
+<h2 id="findings">What it found</h2>
+<h3>Separating the venue’s plumbing from behaviour</h3>
+<p>A dormant wallet springing to life is a common warning sign. On this venue, though, activity routes through proxy contracts, intermediary contracts that act on each user’s behalf, so that signal can fire on the plumbing alone. I excluded proxy-funded wallets from it.<span class="prov">Source: poly-research/trader_profiler/README.md</span></p>
+<h3>The evidence comes from on-chain funding</h3>
+<p>The venue’s per-user history endpoints return empty for most wallets, so a full trading history can’t be rebuilt from them. The engine builds its evidence from on-chain funding instead.<span class="prov">Source: poly-research/trader_profiler/README.md</span></p>
+<h3>Mixers end the trail</h3>
+<p>A mixing service pools many people’s money so that what comes out can’t be matched to what went in. Money that passes through one leaves no trail the third tier can follow, so the engine downgrades those wallets and says why.<span class="prov">Source: poly-research/trader_profiler/README.md</span></p>
+<h2 id="scope">Scope</h2>
+<p>The evidence is circumstantial by nature, which is why the strongest label needs all three tiers to agree. No wallet identifiers are published, and the code is in a private repository.</p>
+    </div>
   </div>
 </article>
 
-<div class="wrap"><nav class="pager" aria-label="More work"><p><span>Previous</span><a href="../../projects/prediction-market/index.html">← Prediction-market research platform</a></p><p><span>Next</span><a href="../../projects/fund-terminal/index.html">Fund-accounting terminal →</a></p></nav></div>
+<div class="wrap"><nav class="pager" aria-label="More projects"><p><span>Previous</span><a href="../../projects/prediction-market/index.html">← Prediction-market research system</a></p><p><span>Next</span><a href="../../projects/fund-terminal/index.html">Fund-accounting terminal →</a></p></nav></div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../../index.html">Home</a> · <a href="../../projects/index.html">Projects</a> · <a href="../../research/index.html">Research</a> · <a href="../../notes/index.html">Notes</a> · <a href="../../how-i-work/index.html">How I Work</a> · <a href="../../about/index.html">About</a> · <a href="../../cv/index.html">CV</a> · <a href="../../glossary/index.html">Glossary</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../../cv/index.html">CV</a></li>
+        <li><a href="../../research/index.html">Research</a></li>
+        <li><a href="../../projects/index.html">Case studies</a></li>
+        <li><a href="../../how-i-work/index.html">How I work</a></li>
+        <li><a href="../../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-
-<script src="../../app.js"></script>
 </body>
 </html>

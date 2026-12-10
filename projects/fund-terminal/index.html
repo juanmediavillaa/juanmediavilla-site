@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Fund-accounting terminal — Juan Mediavilla</title>
-<meta name="description" content="An open-source fund terminal built on NAV unit accounting, whose mark-to-market path refuses to write a fund value when a price is missing rather than record one it cannot stand behind.">
+<meta name="description" content="An open-source fund terminal built on NAV unit accounting, which refuses to write a fund value when a price is missing rather than record one it cannot stand behind.">
 <link rel="canonical" href="https://juanmediavilla.com/projects/fund-terminal/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://juanmediavilla.com/projects/fund-terminal/">
 <meta property="og:title" content="Fund-accounting terminal — Juan Mediavilla">
-<meta property="og:description" content="An open-source fund terminal built on NAV unit accounting, whose mark-to-market path refuses to write a fund value when a price is missing rather than record one it cannot stand behind.">
+<meta property="og:description" content="An open-source fund terminal built on NAV unit accounting, which refuses to write a fund value when a price is missing rather than record one it cannot stand behind.">
 <meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../../index.html">Juan Mediavilla</a>
-    <a href="../../projects/index.html" aria-current="page">Projects</a>
-    <a href="../../research/index.html">Research</a>
-    <a href="../../notes/index.html">Notes</a>
-    <a href="../../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../../index.html">Home</a>
+    <a href="../../building/index.html" aria-current="true">Building</a>
+    <a href="../../reading/index.html">Reading</a>
+    <a href="../../thinking/index.html">Thinking</a>
     <a href="../../about/index.html">About</a>
-    <span data-theme-slot></span>
   </div>
 </nav>
 
@@ -36,81 +36,29 @@
 
 <header class="head">
   <div class="wrap">
-    <p class="eyebrow">Financial systems</p>
+    <p class="eyebrow">Financial systems · open source</p>
     <h1>Fund-accounting terminal</h1>
-    <p class="standfirst">A web terminal for small-fund accounting, now open source. When the market data it needs is
-      missing it refuses to write a fund value rather than record one it cannot stand behind — and
-      around that sit <a href="../../glossary/index.html#nav"><dfn>NAV</dfn></a> unit accounting,
-      positions derived from an append-only trade ledger, and seven investor documents generated
-      from the book.</p>
-    <p class="case__meta">Open source, MIT · started July 2025 · Python and Flask, React front end</p>
-    <ul class="keyfacts">
-      <li><b>MIT</b><span>public repository, readable in full</span></li>
-      <li><b>exact</b><span>decimal money, written as text</span></li>
-      <li><b>7</b><span>investor documents from the book</span></li>
-      <li><b>0</b><span>real financial figures, anywhere</span></li>
-    </ul>
+    <p class="standfirst">A web terminal for small-fund accounting on <a href="../../glossary/index.html#nav"><dfn>NAV</dfn></a> units. When a price it needs is missing, it refuses to write a fund value rather than record one it can’t stand behind.</p>
+    <p class="case__meta">Open source, MIT · started July 2025 · Python and Flask, React</p>
   </div>
 </header>
 
-<article class="section">
+<article class="essay essay--project">
   <div class="wrap">
-<div class="rail">
-  <div class="rail__label"><p class="eyebrow">The build</p></div>
-  <div class="rail__body">
-<div class="plain">
-      <p>
-        When several people put money into one pot, you need to track who owns what share as money
-        goes in and out at different times. The standard answer is
-        <a href="../../glossary/index.html#nav"><dfn>unitization</dfn></a>: the fund's value is
-        divided into units, like shares in a fund. Put money in and you are issued units at today's
-        price; take money out and units are redeemed at today's price. This is the terminal that
-        does that arithmetic, prices the holdings against live market data, and produces the
-        paperwork an investor actually expects to receive.
-      </p>
-    </div>
-
-    <h2>It declines to record a number it cannot stand behind</h2>
-<div class="plain">
-      <p>
-        Working out what the fund is worth means asking the market what every holding is worth at
-        that moment. The interesting path is the one where the answer arrives incomplete. If a quote
-        is missing — the price feed is down, the ticker has gone away, the market is shut — the
-        recomputation stops and writes nothing at all, and the last figure the book could stand
-        behind stays as the figure. <em>Mark to market</em>, the industry's name for that
-        recomputation, means restating a holding at what the market says it is worth today rather
-        than what was paid for it.
-      </p>
-      <p>
-        The alternative is worse than it looks. Filling the gap with yesterday's price, or a zero,
-        or by quietly skipping the holding, produces a fund value that is indistinguishable from a
-        real one and is wrong — and because every unit price, every member's ownership share and
-        every return is computed from that one number, the error propagates into all of them at
-        once and leaves no trace of where it came from. A refusal is loud, dated and obviously a
-        refusal. It is the same discipline as the
-        <a href="../agent-research-programme/index.html">agent-orchestration measurement</a> on this
-        site, whose generated report is reproduced with the sections where it declines to answer
-        left in.
-      </p>
-      <p>
-        Three other decisions follow from the same rule. Money is never held as an ordinary decimal
-        number, because those cannot represent amounts like 0.10 exactly and the error compounds
-        silently over thousands of operations; it is held in an exact form and written to disk as
-        text, so nothing is lost in translation. Positions are not stored at all — they are derived
-        from an append-only log of trades each time they are needed, so the holdings and the trade
-        history cannot come to disagree, because there is only one of them. And a trade in a foreign
-        currency stamps the exchange rate of its own trade date into the record, rather than being
-        re-translated later at whatever rate happens to be in force when someone looks.
-      </p>
-    </div>
-
-    <figure>
+    <div class="essay__body">
+<p>When several people put money into one pot at different times, someone has to keep track of who owns what. That part is standard bookkeeping. The question I cared about was narrower: what should a fund system do when it can’t price something it holds? The easy answer is to fill the gap with yesterday’s price. Mine refuses.</p>
+<p>That refusal is the main idea. If any holding comes back without a price, the new fund value isn’t written, so a wrong number never enters the books; the trade-off is a missing update instead of a wrong one. The second idea is one source of truth: trades are the only record stored, and everything else is worked out from them each time.</p>
+<h2 id="why">Why it works</h2>
+<p>A spreadsheet that treats a blank cell as zero gives you a total that looks fine and is wrong. One that shows an error makes you go and find the blank. A fund value is the same: fill a missing quote with yesterday’s price or a zero and you get a value that looks real, and every unit price, ownership share and return built on it inherits the error without a trace. A refusal is loud, so someone notices.</p>
+<p>The ownership side rests on <a href="../../glossary/index.html#nav"><dfn>unitization</dfn></a>. The fund is split into units, and money going in or out buys or sells units at that day’s price, so people who join at different times each own their fair share. Positions work like a bank balance, which is just every deposit and withdrawal added up: the system keeps only the list of trades and works out what the fund holds from that list every time. With one copy, there is nothing to reconcile.</p>
+<h2 id="detail">How it’s built</h2>
+<figure>
 <!-- DIAGRAM:dia-mark -->
-<svg viewBox="0 0 660 230" role="img" aria-labelledby="dt-dia-mark dd-dia-mark" xmlns="http://www.w3.org/2000/svg">
+<div class="scroll" role="region" aria-label="Marking the book, and the refusal" tabindex="0"><svg viewBox="0 0 660 230" role="img" aria-labelledby="dt-dia-mark dd-dia-mark" xmlns="http://www.w3.org/2000/svg">
   <title id="dt-dia-mark">Marking the book, and the refusal</title>
   <desc id="dd-dia-mark">Recomputing what the fund is worth means pricing every holding against the market. If any one of them has no quote, the write is refused and the last value the book could stand behind is left in place.</desc>
   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
+  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--sans);fill:var(--ink-2)}.tm{font:12px var(--sans);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}</style>
   <g><rect x="8" y="26" width="168" height="50" rx="6" class="bx bx3"/><title>the only moment a new fund value is recorded</title><text x="92" y="46" class="t" text-anchor="middle" dominant-baseline="middle">mark to market</text><text x="92" y="62" class="ts" text-anchor="middle" dominant-baseline="middle">operator asks for it</text></g>
   <g><rect x="212" y="26" width="196" height="50" rx="6" class="bx bx1"/><title>each position is priced against live market data</title><text x="310" y="46" class="t" text-anchor="middle" dominant-baseline="middle">quote every holding</text><text x="310" y="62" class="ts" text-anchor="middle" dominant-baseline="middle">live market data</text></g>
   <g><rect x="452" y="26" width="200" height="50" rx="6" class="bx bx2"/><title>the gate: a partial answer is not an answer</title><text x="552" y="51" class="t" text-anchor="middle" dominant-baseline="middle">every one priced?</text></g>
@@ -124,125 +72,41 @@
   <g><rect x="8" y="132" width="280" height="48" rx="6" class="bx bx2"/><title>a missing quote produces a refusal, never a filled-in number</title><text x="148" y="151" class="t" text-anchor="middle" dominant-baseline="middle">write refused</text><text x="148" y="167" class="ts" text-anchor="middle" dominant-baseline="middle">no value recorded, none guessed</text></g>
   <text x="8" y="200" class="tm" text-anchor="start">positions are derived from an append-only trade ledger, not stored</text>
   <text x="8" y="218" class="tm" text-anchor="start">each trade stamps the FX rate of its own trade date, so it cannot drift</text>
-</svg>
+</svg></div>
 <!-- /DIAGRAM:dia-mark -->
-      <figcaption>
-        <b>What you're looking at:</b> what happens when the book is marked to market. Every holding
-        is priced against the market, and the new fund value is written only if all of them came
-        back with a price. Had the design gone the other way, the missing holding would have been
-        filled in from a stale price and the box on the left would not exist.
-        <span class="prov">System design · no fund values, holdings or members are shown</span>
-      </figcaption>
-    </figure>
-
-    <h2>Read it, and look at it</h2>
-<div class="plain">
-      <p>
-        The source is public under the MIT licence:
-        <a href="https://github.com/juanmediavillaa/fund-terminal"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" fill="currentColor"/></svg>the fund-terminal repository</a>.
-        There is also a
-        <a href="https://juanmediavillaa.github.io/fund-terminal/">browsable demo</a>, and it is
-        important to be clear about what it is not. It is a static page built against a fund that
-        does not exist. The members, the amounts, the NAV history and the holdings are all
-        generated; the companies in it are invented; there is no backend behind the page and
-        everything that would write is disabled. Nothing in it describes a real book, and none of
-        the figures mean anything.
-      </p>
-      <p>
-        It does demonstrate the refusal, though, and not by contrivance. Because the instruments in
-        the seed fund are invented, no market quote exists for any of them — so the positions report
-        themselves as offline and marking to market declines, which is exactly what a real ticker
-        would produce while the price feed was down. Adding a real security to the book is what
-        turns live pricing on.
-      </p>
-      <p>
-        No real financial figures appear anywhere: not on this site, and not in the repository,
-        which ships a synthetic seed and excludes real book files by design.
-      </p>
+<figcaption>Marking the book to market. The new fund value is written only if every holding came back with a price; otherwise the write is refused.<span class="prov">System design · no fund values, holdings or members are shown</span></figcaption>
+</figure>
+<p>The terminal prices the holdings against live market data (marking to market), does the unit arithmetic, and generates 7 investor documents from the book, the paperwork an investor expects.</p>
+<ul><li><b>Money</b> is held as exact decimals end to end and saved as text. Ordinary floating-point numbers can’t hold most decimal fractions exactly, so tiny rounding errors creep in; exact decimals keep them out of the ledger.</li><li><b>Positions</b> are derived each time from an append-only trade log (a list you only ever add to), valued at average cost, the average price paid for each holding.</li><li><b>Foreign trades</b> stamp the exchange rate of their own trade date.</li><li><b>The invariant</b>, fund value = cash + market value of positions, is checked every time anything is written.</li></ul>
+<p>The public demo proves the refusal without trying. I invented the demo fund’s instruments, so no market quote exists for any of them: positions report themselves offline and marking declines, exactly as a real fund would during a feed outage. Every member, amount and holding in it is generated; no real financial figure appears anywhere.</p>
+<p class="entry__stack">Flask, pandas and yfinance on the back end; React, Vite and Recharts on the front end; money as Decimal saved as strings. MIT licence.</p>
+<h2 id="scope">Scope</h2>
+<p>It’s built for a small fund run from one machine: the API serves localhost only, the book is a single JSON file and the base currency is euros. It does the accounting; it isn’t a regulated fund-administration system.</p>
+<h3>Links</h3>
+<ul><li><a href="https://github.com/juanmediavillaa/fund-terminal"><svg class="gh" viewBox="0 0 98 96" aria-hidden="true" focusable="false"><path fill="currentColor" d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z"/></svg>fund-terminal on GitHub</a>, public under the MIT licence and readable in full.</li><li><a href="https://juanmediavillaa.github.io/fund-terminal/">A browsable demo</a>, built against a fund that does not exist.</li></ul>
     </div>
-
-    <figure>
-<!-- DIAGRAM:dia-nav -->
-<svg viewBox="0 0 660 220" role="img" aria-labelledby="dt-dia-nav dd-dia-nav" xmlns="http://www.w3.org/2000/svg">
-  <title id="dt-dia-nav">Unitisation, and the ledger invariant</title>
-  <desc id="dd-dia-nav">Money paid in is converted to units at today's price per unit. The fund's value always equals its cash plus the market value of its positions.</desc>
-  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
-  <g><rect x="8" y="30" width="140" height="50" rx="6" class="bx bx3"/><title>a member deposits</title><text x="78" y="50" class="t" text-anchor="middle" dominant-baseline="middle">money in</text><text x="78" y="66" class="ts" text-anchor="middle" dominant-baseline="middle">€ deposit</text></g>
-  <g><rect x="190" y="30" width="150" height="50" rx="6" class="bx bx1"/><title>net asset value per unit, computed at the moment of the deposit</title><text x="265" y="50" class="t" text-anchor="middle" dominant-baseline="middle">price per unit</text><text x="265" y="66" class="ts" text-anchor="middle" dominant-baseline="middle">value ÷ units</text></g>
-  <g><rect x="382" y="30" width="150" height="50" rx="6" class="bx bx1"/><title>the member is issued units at that price</title><text x="457" y="50" class="t" text-anchor="middle" dominant-baseline="middle">units issued</text><text x="457" y="66" class="ts" text-anchor="middle" dominant-baseline="middle">deposit ÷ price</text></g>
-  <path d="M150 55 L188 55" class="ar "/>
-  <path d="M342 55 L380 55" class="ar "/>
-  <rect x="8" y="112" width="524" height="50" rx="6" class="bx bx2"/>
-  <text x="270" y="132" class="t" text-anchor="middle">fund value  =  cash  +  Σ (position market value)</text>
-  <text x="270" y="150" class="ts" text-anchor="middle">checked on every write — the ledger cannot drift</text>
-  <text x="8" y="190" class="tm" text-anchor="start">money is held as exact decimals and written as text, so nothing rounds</text>
-  <text x="8" y="206" class="tm" text-anchor="start">withdrawals redeem units at the price of the day, by the same arithmetic</text>
-</svg>
-<!-- /DIAGRAM:dia-nav -->
-      <figcaption>
-        <b>What you're looking at:</b> what happens when someone puts money in. The deposit is
-        divided by the current price per unit to decide how many units they receive, and the
-        invariant along the bottom is checked on every write, so the ledger cannot drift.
-        <span class="prov">System design · no fund values, holdings or members are shown</span>
-      </figcaption>
-    </figure>
-
-    <details>
-      <summary>The technical version</summary>
-      <div class="inner">
-        <p>
-          A Flask API over two plain files — a JSON book and a CSV transaction log — with a React
-          front end on top, covering fund overview, positions, trades, members, transactions,
-          analytics, reports and documents. Four generations of a command-line tool preceded it;
-          what is published is the web terminal.
-        </p>
-        <div class="finding">
-          <p class="finding__sign">Correctness is the story</p>
-          <p>
-            Money is handled as <code>Decimal</code> end to end and serialised to JSON <em>as
-            strings</em>, so no float drift can enter the ledger. Trades are the source of truth and
-            positions are derived from them by average cost, with the euro price stamped at the FX
-            rate of the trade date. The core invariant, that fund value equals cash plus the market
-            value of positions, is enforced rather than assumed — and the mark-to-market path
-            <strong>refuses to write a value at all</strong> when a holding has no quote to mark
-            against, instead of recording an interpolated one.
-          </p>
-        </div>
-        <div class="finding">
-          <p class="finding__sign">What it is not</p>
-          <p>
-            The README states the limits and this page will not soften them. There is no
-            authentication and no authorisation: the API is open on localhost and anyone who reaches
-            it can read and write the book, so it is never exposed to a network. State is a JSON
-            file rewritten in place, with no database and no transactions, so concurrent writers
-            lose data. It is <strong>not a regulated system</strong> — no defensible audit trail, no
-            double-entry bookkeeping, no custodian reconciliation, no tax reporting. There is
-            <strong>no test suite</strong>, and the accounting logic is the part that would most
-            deserve one. Prices come from an unofficial scraper of a public endpoint, with no
-            fallback vendor. The base currency is euros, hard-coded.
-          </p>
-        </div>
-        <p class="entry__stack">
-          Flask, pandas and yfinance on the backend, all money as <code>Decimal</code> persisted as
-          strings; React, Vite and Recharts on the front end. MIT licensed.
-        </p>
-      </div>
-    </details>
-  </div>
-</div>
   </div>
 </article>
 
-<div class="wrap"><nav class="pager" aria-label="More work"><p><span>Previous</span><a href="../../projects/wallet-intelligence/index.html">← Wallet-intelligence engine</a></p><p><span>Next</span><a href="../../projects/data-portal/index.html">Market-data portal →</a></p></nav></div>
+<div class="wrap"><nav class="pager" aria-label="More projects"><p><span>Previous</span><a href="../../projects/wallet-intelligence/index.html">← Wallet-intelligence engine</a></p><p><span>Next</span><a href="../../projects/data-portal/index.html">Market-data portal →</a></p></nav></div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../../index.html">Home</a> · <a href="../../projects/index.html">Projects</a> · <a href="../../research/index.html">Research</a> · <a href="../../notes/index.html">Notes</a> · <a href="../../how-i-work/index.html">How I Work</a> · <a href="../../about/index.html">About</a> · <a href="../../cv/index.html">CV</a> · <a href="../../glossary/index.html">Glossary</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../../cv/index.html">CV</a></li>
+        <li><a href="../../research/index.html">Research</a></li>
+        <li><a href="../../projects/index.html">Case studies</a></li>
+        <li><a href="../../how-i-work/index.html">How I work</a></li>
+        <li><a href="../../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-
-<script src="../../app.js"></script>
 </body>
 </html>

@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Self-supervised models for human activity recognition — Juan Mediavilla</title>
-<meta name="description" content="BSc thesis: a full self-supervised pipeline benchmarking six architectures on wearable-sensor data under leave-one-subject-out validation.">
+<meta name="color-scheme" content="light">
+<title>BSc thesis: self-supervised models for activity recognition — Juan Mediavilla</title>
+<meta name="description" content="My Leiden BSc thesis: six models for recognising activity from a wrist sensor, each tested on people it never saw. A statistical test could not tell them apart.">
 <link rel="canonical" href="https://juanmediavilla.com/research/bsc/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://juanmediavilla.com/research/bsc/">
-<meta property="og:title" content="Self-supervised models for human activity recognition — Juan Mediavilla">
-<meta property="og:description" content="BSc thesis: a full self-supervised pipeline benchmarking six architectures on wearable-sensor data under leave-one-subject-out validation.">
+<meta property="og:title" content="BSc thesis: self-supervised models for activity recognition — Juan Mediavilla">
+<meta property="og:description" content="My Leiden BSc thesis: six models for recognising activity from a wrist sensor, each tested on people it never saw. A statistical test could not tell them apart.">
 <meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../../index.html">Juan Mediavilla</a>
-    <a href="../../projects/index.html">Projects</a>
-    <a href="../../research/index.html" aria-current="page">Research</a>
-    <a href="../../notes/index.html">Notes</a>
-    <a href="../../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../../index.html">Home</a>
+    <a href="../../building/index.html" aria-current="true">Building</a>
+    <a href="../../reading/index.html">Reading</a>
+    <a href="../../thinking/index.html">Thinking</a>
     <a href="../../about/index.html">About</a>
-    <span data-theme-slot></span>
   </div>
 </nav>
 
@@ -38,42 +38,28 @@
   <div class="wrap">
     <p class="eyebrow">BSc thesis · Leiden (LIACS) · 2025</p>
     <h1>Self-supervised models for human activity recognition</h1>
+    <p class="standfirst">Six ways to recognise physical activity from a wrist sensor, compared on the same data with the same protocol, and tested on people they had never seen.</p>
+    <p class="case__meta">Leiden University, BSc Data Science & AI · 2025 · HARTH v1.2, 22 people · Python</p>
   </div>
 </header>
 
-<article class="section">
+<article class="essay essay--project">
   <div class="wrap">
-<div class="rail">
-  <div class="rail__label"><p class="eyebrow">The work</p></div>
-  <div class="rail__body">
-<p class="oneline">
-      A full self-supervised learning pipeline benchmarking six architectures for recognising
-      physical activity from a wrist sensor.
-    </p>
-    <div class="plain">
-      <p>
-        Given movement data from a wearable sensor, can a model tell walking from cycling from
-        sitting? I benchmarked six approaches, from a twenty-year-old method to a modern transformer, three of them <a href="../../glossary/index.html#self-supervised"><dfn>self-supervised</dfn></a>, on the same dataset with the same protocol. Each was tested <a href="../../glossary/index.html#held-out"><dfn>on people it had never seen during training</dfn></a>, which is the only version of the question that matters if you
-        want to ship something.
-      </p>
-      <p>
-        The scores ranged from 0.880 down to 0.843, which looks like a ranking. It is not one. A
-        statistical test designed for exactly this comparison says the differences are
-        indistinguishable from chance, so I did not run the follow-up test that would have ranked
-        them — there was nothing to rank. The practical consequence is the interesting part: the
-        state-of-the-art model the project was built around took about seven hours and finished
-        fourth, while a conventional method took about twenty-three minutes and was statistically
-        tied with it.
-      </p>
-    </div>
-
-    <figure>
+    <div class="essay__body">
+<p>Can a model tell walking from cycling from sitting, using only the movement data from a wearable sensor? I compared six ways of doing it, from a classical tree-based method to a modern transformer, on the same data with the same protocol. Then I asked whether any of them is genuinely better, once you allow for some people simply being harder to read.</p>
+<p>The answer is that the data can’t separate them, and that is the finding. The six scored between 0.880 and 0.843, and a test built for exactly this comparison gave p = 0.296: no model shown better than another. Where they do differ is cost. SelfPAB, the model the project was built around, took about 7 hours for the full cross-validation; XGBoost, the classical tree-based method, took about 23 minutes and was statistically tied with it.</p>
+<h2 id="why">Why a tie is a result</h2>
+<p>Every model was tested <a href="../../glossary/index.html#held-out"><dfn>on people it had never seen in training</dfn></a>: trained on everyone but one person, scored on that person, and repeated once for each of the 22. It’s like checking a handwriting reader on someone whose writing it never saw while learning. That is the version of the question a product faces, because a product always meets new people.</p>
+<p>Then the <a href="../../glossary/index.html#friedman-test"><dfn>Friedman test</dfn></a>. Think of judging runners over several races on different courses. Instead of adding up their times, you compare finishing places within each race, so a hard course counts against nobody. The test does the same with the six models across the 22 people: it ranks them person by person and asks whether their average places differ by more than chance would produce. They didn’t, so the gaps between the scores sit inside the noise of who happens to be easy or hard to read.</p>
+<p>Three of the six are <a href="../../glossary/index.html#self-supervised"><dfn>self-supervised</dfn></a>: they first learn from unlabelled sensor data, then fine-tune on the small labelled set. It’s like getting a feel for how bodies move from lots of unlabelled recordings before learning the names of the activities from a few labelled examples.</p>
+<h2 id="detail">How I did it</h2>
+<figure>
 <!-- DIAGRAM:dia-ssl -->
-<svg viewBox="0 0 660 230" role="img" aria-labelledby="dt-dia-ssl dd-dia-ssl" xmlns="http://www.w3.org/2000/svg">
+<div class="scroll" role="region" aria-label="The self-supervised pipeline" tabindex="0"><svg viewBox="0 0 660 230" role="img" aria-labelledby="dt-dia-ssl dd-dia-ssl" xmlns="http://www.w3.org/2000/svg">
   <title id="dt-dia-ssl">The self-supervised pipeline</title>
   <desc id="dd-dia-ssl">A model learns structure from a large pile of unlabelled sensor data, is then fine-tuned on the small labelled set, and is finally tested on people it has never seen.</desc>
   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
+  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--sans);fill:var(--ink-2)}.tm{font:12px var(--sans);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}</style>
   <g><rect x="8" y="26" width="176" height="58" rx="6" class="bx bx3"/><title>learn the shape of the data without labels</title><text x="96" y="50" class="t" text-anchor="middle" dominant-baseline="middle">unlabelled sensor data</text><text x="96" y="66" class="ts" text-anchor="middle" dominant-baseline="middle">pretraining</text></g>
   <g><rect x="240" y="26" width="160" height="58" rx="6" class="bx bx1"/><title>labels are expensive; only a small set exists</title><text x="320" y="50" class="t" text-anchor="middle" dominant-baseline="middle">small labelled set</text><text x="320" y="66" class="ts" text-anchor="middle" dominant-baseline="middle">fine-tuning</text></g>
   <g><rect x="456" y="26" width="196" height="58" rx="6" class="bx bx2"/><title>tested on a person never seen in training — the only question that matters</title><text x="554" y="50" class="t" text-anchor="middle" dominant-baseline="middle">held-out person</text><text x="554" y="66" class="ts" text-anchor="middle" dominant-baseline="middle">leave-one-subject-out</text></g>
@@ -84,24 +70,22 @@
   <text x="24" y="154" class="t" text-anchor="start">six architectures compared this way:</text>
   <text x="24" y="174" class="ts" text-anchor="start">SimCLR · DeepConvLSTM · SelfHARModel · SelfPAB · XGBoost · MOMENT</text>
   <text x="24" y="194" class="ts" text-anchor="start">spread 0.880 to 0.843 — a Friedman test says that ordering is noise</text>
-</svg>
+</svg></div>
 <!-- /DIAGRAM:dia-ssl -->
-      <figcaption>
-        <b>What you're looking at:</b> how each of the six models was trained and judged. Three of
-        them learn from unlabelled sensor data first, then fine-tune on the small labelled set.
-        All six are finally tested on a person held out of training entirely, which is the only
-        version of the question that matters for a product.
-        <span class="prov">Protocol · HARTH v1.2, 22 subjects · data 2025</span>
-      </figcaption>
-    </figure>
-
-    <figure>
+<figcaption>How each model was trained and judged. Three learn from unlabelled data first; all six are tested on a person held out of training entirely.<span class="prov">Protocol · HARTH v1.2, 22 subjects</span></figcaption>
+</figure>
+<p>HARTH v1.2 is a public research dataset of wearable-sensor recordings from 22 people. I merged its 12 activity classes into 8. Each model was scored by <a href="../../glossary/index.html#macro-f1"><dfn>macro-F1</dfn></a>, an accuracy score that weights rare activities equally, so a model can’t look good by getting only the common ones right. The scheme of training on everyone but one person is called <a href="../../glossary/index.html#leave-one-out"><dfn>leave-one-subject-out</dfn></a> cross-validation, and the Friedman test was run across people.</p>
+<p class="entry__stack">Python; SimCLR, DeepConvLSTM, SelfHARModel, SelfPAB, XGBoost and MOMENT; statistics recomputed from the per-fold logs by a script in this site’s repository.</p>
+<h2 id="findings">What each test found</h2>
+<h3>No ranking survives the test</h3>
+<p>Pooled macro-F1: SimCLR 0.880, DeepConvLSTM 0.871, SelfHARModel 0.862, SelfPAB 0.860, <a href="../../glossary/index.html#xgboost"><dfn>XGBoost</dfn></a> 0.851, MOMENT 0.843. The Friedman test, recomputed from the per-fold logs, gives χ² = 6.104 with 5 degrees of freedom (one fewer than the number of models), p = 0.296. A p-value that high means differences this size would turn up often by chance alone. With nothing to rank, I didn’t run the follow-up test that would have ranked them.<span class="prov">Source: data/models-macro-f1.csv, data/models-per-fold.csv; recomputed by tools/make_figures.py</span></p>
+<figure>
 <!-- FIGURE:fig-models -->
 <div class="scroll" role="region" tabindex="0" aria-label="Six architectures under leave-one-subject-out cross-validation — scrollable chart">
 <svg viewBox="0 0 640 338" role="img" aria-labelledby="t-fig-models d-fig-models" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title id="t-fig-models">Six architectures under leave-one-subject-out cross-validation</title>
   <desc id="d-fig-models">Pooled macro-F1 spans 0.843 to 0.879, but the per-subject ranges overlap almost completely. A Friedman test over 22 subjects gives p = 0.296, so the ranking is not statistically significant.</desc>
-  <style>.lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}.lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#0D0B14)}.ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#111)}.axis{stroke:var(--line,#E4E2EE);stroke-width:1}.rule{stroke:var(--muted,#7B7890);stroke-width:1;stroke-dasharray:3 3}.bar{fill:var(--c1,#4F46E5)}.bar-2{fill:var(--c3,#0E9384)}.ser{fill:none;stroke:var(--c1,#4F46E5);stroke-width:2}.ser-2{fill:none;stroke:var(--c2,#E8590C);stroke-width:1.5;stroke-dasharray:5 3}.dot{fill:var(--c1,#4F46E5)}.dot-2{fill:var(--ink-2)}.cell{fill:var(--c1,#4F46E5)}.cv{font:12px var(--mono,monospace);fill:var(--ink,#111)}.cv.hi{fill:#fff}</style>
+  <style>.lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}.lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#1B1D22)}.axis{stroke:var(--line,#DEDACF);stroke-width:1}.rule{stroke:var(--muted,#85868A);stroke-width:1;stroke-dasharray:3 3}.bar{fill:var(--c1,#2F5496)}.bar-2{fill:var(--c3,#9A4058)}.ser{fill:none;stroke:var(--c1,#2F5496);stroke-width:2}.ser-2{fill:none;stroke:var(--c2,#B07A1E);stroke-width:1.5;stroke-dasharray:5 3}.dot{fill:var(--c1,#2F5496)}.dot-2{fill:var(--ink-2)}.cell{fill:var(--c1,#2F5496)}.cv{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.cv.hi{fill:#fff}</style>
   <text x="0" y="46" class="lbl-i" text-anchor="start">SimCLR</text>
   <line x1="196.5" y1="42" x2="531.7" y2="42" class="axis"/>
   <g class="dot-2"><circle cx="384.3" cy="42" r="1.8"/><circle cx="306.1" cy="42" r="1.8"/><circle cx="196.5" cy="42" r="1.8"/><circle cx="288.6" cy="42" r="1.8"/><circle cx="445.7" cy="42" r="1.8"/><circle cx="466.9" cy="42" r="1.8"/><circle cx="425.8" cy="42" r="1.8"/><circle cx="504" cy="42" r="1.8"/><circle cx="531.7" cy="42" r="1.8"/><circle cx="455.8" cy="42" r="1.8"/><circle cx="472.6" cy="42" r="1.8"/><circle cx="516" cy="42" r="1.8"/><circle cx="491.1" cy="42" r="1.8"/><circle cx="478.6" cy="42" r="1.8"/><circle cx="486.7" cy="42" r="1.8"/><circle cx="438.4" cy="42" r="1.8"/><circle cx="394" cy="42" r="1.8"/><circle cx="474.2" cy="42" r="1.8"/><circle cx="397.5" cy="42" r="1.8"/><circle cx="367.1" cy="42" r="1.8"/><circle cx="373.3" cy="42" r="1.8"/><circle cx="483.5" cy="42" r="1.8"/></g>
@@ -144,25 +128,18 @@
 <p class="scroll-hint">Chart scrolls sideways on a narrow screen — or open “Show the numbers” below.</p>
 <details class="figdata"><summary>Show the numbers</summary><div class="scroll" role="region" tabindex="0" aria-label="Data table"><table><thead><tr><th scope="col">model</th><th scope="col">pooled macro f1</th><th scope="col">mean per fold macro f1</th><th scope="col">min fold</th><th scope="col">max fold</th><th scope="col">mean friedman rank</th></tr></thead><tbody><tr><td>SimCLR</td><td>0.8795</td><td>0.7609</td><td>0.3619</td><td>0.944</td><td>2.636</td></tr><tr><td>DeepConvLSTM</td><td>0.8706</td><td>0.7464</td><td>0.3719</td><td>0.9403</td><td>3.591</td></tr><tr><td>SelfHARModel</td><td>0.8622</td><td>0.7472</td><td>0.4408</td><td>0.903</td><td>3.5</td></tr><tr><td>SelfPAB</td><td>0.8601</td><td>0.7377</td><td>0.3321</td><td>0.922</td><td>3.727</td></tr><tr><td>XGBoost</td><td>0.8509</td><td>0.7392</td><td>0.2954</td><td>0.8808</td><td>3.864</td></tr><tr><td>MOMENT</td><td>0.8432</td><td>0.7334</td><td>0.4247</td><td>0.8757</td><td>3.682</td></tr></tbody></table></div></details>
 <!-- /FIGURE:fig-models -->
-      <figcaption>
-        <b>What you're looking at:</b> six models, one row each. The large dot is the model's
-        overall score; every small dot is one person it was tested on. The rows overlap almost
-        completely, and the spread within any one model dwarfs the gap between models — which is
-        why the apparent ranking does not survive a statistical test. If the models really differed,
-        the rows would separate.
-        <span class="prov">n = 22 subjects × 6 models on HARTH v1.2 (a public wearable-sensor dataset) · data 2025 · not pre-registered ·
-        held-out, leave-one-subject-out · <a href="../../data/models-macro-f1.csv">models-macro-f1.csv</a>,
-        <a href="../../data/models-per-fold.csv">models-per-fold.csv</a></span>
-      </figcaption>
-    </figure>
-
-    <figure>
+</figure>
+<h3>Cheap and expensive models tied</h3>
+<p>SelfPAB took about 7 hours for the full cross-validation and finished fourth. SimCLR took 1.7 hours. XGBoost took about 23 minutes and was statistically tied with both. The same accuracy came at very different costs.<span class="prov">Source: BSc thesis PDF (docs/bsc-thesis-mediavilla-2025.pdf)</span></p>
+<h3>Rare activities are hard for everyone</h3>
+<p>Activity 3 (shuffling) is hard for all six models. Five of them do worst on 3 and 4 (stairs), the two activities with the fewest examples to learn from. MOMENT is the exception, with 0.904 on stairs and 0.589 on lying down.<span class="prov">Source: data/models-per-class-f1.csv; BSc thesis PDF (docs/bsc-thesis-mediavilla-2025.pdf) (activity names)</span></p>
+<figure>
 <!-- FIGURE:fig-perclass -->
 <div class="scroll" role="region" tabindex="0" aria-label="Per-class F1 across six architectures — scrollable chart">
 <svg viewBox="0 0 640 276" role="img" aria-labelledby="t-fig-perclass d-fig-perclass" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title id="t-fig-perclass">Per-class F1 across six architectures</title>
-  <desc id="d-fig-perclass">Every architecture fails on the same two minority classes, which is the class imbalance the thesis records as its persistent limitation.</desc>
-  <style>.lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}.lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#0D0B14)}.ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#111)}.axis{stroke:var(--line,#E4E2EE);stroke-width:1}.rule{stroke:var(--muted,#7B7890);stroke-width:1;stroke-dasharray:3 3}.bar{fill:var(--c1,#4F46E5)}.bar-2{fill:var(--c3,#0E9384)}.ser{fill:none;stroke:var(--c1,#4F46E5);stroke-width:2}.ser-2{fill:none;stroke:var(--c2,#E8590C);stroke-width:1.5;stroke-dasharray:5 3}.dot{fill:var(--c1,#4F46E5)}.dot-2{fill:var(--ink-2)}.cell{fill:var(--c1,#4F46E5)}.cv{font:12px var(--mono,monospace);fill:var(--ink,#111)}.cv.hi{fill:#fff}</style>
+  <desc id="d-fig-perclass">All six architectures struggle on class 3. Five of them do worst on classes 3 and 4, the two with the fewest examples. MOMENT scores 0.904 on class 4 but only 0.589 on class 8.</desc>
+  <style>.lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}.lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#1B1D22)}.axis{stroke:var(--line,#DEDACF);stroke-width:1}.rule{stroke:var(--muted,#85868A);stroke-width:1;stroke-dasharray:3 3}.bar{fill:var(--c1,#2F5496)}.bar-2{fill:var(--c3,#9A4058)}.ser{fill:none;stroke:var(--c1,#2F5496);stroke-width:2}.ser-2{fill:none;stroke:var(--c2,#B07A1E);stroke-width:1.5;stroke-dasharray:5 3}.dot{fill:var(--c1,#2F5496)}.dot-2{fill:var(--ink-2)}.cell{fill:var(--c1,#2F5496)}.cv{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.cv.hi{fill:#fff}</style>
   <text x="161" y="34" class="lbl-i" text-anchor="middle">c1</text>
   <text x="161" y="46" class="lbl" text-anchor="middle">4,862</text>
   <text x="227" y="34" class="lbl-i" text-anchor="middle">c2</text>
@@ -242,73 +219,34 @@
 <p class="scroll-hint">Chart scrolls sideways on a narrow screen — or open “Show the numbers” below.</p>
 <details class="figdata"><summary>Show the numbers</summary><div class="scroll" role="region" tabindex="0" aria-label="Data table"><table><thead><tr><th scope="col">class</th><th scope="col">support</th><th scope="col">SimCLR</th><th scope="col">DeepConvLSTM</th><th scope="col">SelfHARModel</th><th scope="col">SelfPAB</th><th scope="col">XGBoost</th><th scope="col">MOMENT</th></tr></thead><tbody><tr><td>1</td><td>4862</td><td>0.9178</td><td>0.9007</td><td>0.8981</td><td>0.8858</td><td>0.908</td><td>0.9454</td></tr><tr><td>2</td><td>1174</td><td>0.9728</td><td>0.9713</td><td>0.9775</td><td>0.9788</td><td>0.9797</td><td>0.9928</td></tr><tr><td>3</td><td>769</td><td>0.5263</td><td>0.5028</td><td>0.4595</td><td>0.4965</td><td>0.4224</td><td>0.5725</td></tr><tr><td>4</td><td>662</td><td>0.7941</td><td>0.7875</td><td>0.7783</td><td>0.7381</td><td>0.6851</td><td>0.9041</td></tr><tr><td>5</td><td>1999</td><td>0.9633</td><td>0.9646</td><td>0.9657</td><td>0.962</td><td>0.9434</td><td>0.9671</td></tr><tr><td>6</td><td>3034</td><td>0.8866</td><td>0.8533</td><td>0.8634</td><td>0.8698</td><td>0.8946</td><td>0.8368</td></tr><tr><td>7</td><td>11612</td><td>0.9928</td><td>0.994</td><td>0.988</td><td>0.9898</td><td>0.993</td><td>0.9383</td></tr><tr><td>8</td><td>1719</td><td>0.9825</td><td>0.9905</td><td>0.967</td><td>0.96</td><td>0.9813</td><td>0.5889</td></tr></tbody></table></div></details>
 <!-- /FIGURE:fig-perclass -->
-      <figcaption>
-        <b>What you're looking at:</b> how well each model handles each type of activity. Columns
-        are activities, with how many examples each had underneath. Every model collapses on the
-        same two columns — the two with the fewest examples. That is a property of the data, not of
-        any one model, and it is the limitation the thesis records.
-        <span class="prov">8 classes, 25,831 pooled samples · data 2025 · not pre-registered ·
-        held-out, pooled across folds ·
-        <a href="../../data/models-per-class-f1.csv">models-per-class-f1.csv</a></span>
-      </figcaption>
-    </figure>
-
-    <p>
-      <a href="../../docs/bsc-thesis-mediavilla-2025.pdf">Read the full BSc thesis (PDF, 4.6 MB, 30
-      pages)</a>. The timings above are from its results chapter.
-    </p>
-
-    <details>
-      <summary>The technical version</summary>
-      <div class="inner">
-        <div class="finding">
-          <p class="finding__sign">The load-bearing finding is negative</p>
-          <p>
-            <a href="../../glossary/index.html#macro-f1"><dfn>Macro-F1</dfn></a> (an accuracy score that weights rare activities equally) under <a href="../../glossary/index.html#leave-one-out"><dfn>leave-one-subject-out</dfn></a> cross-validation on HARTH v1.2 — a public research dataset of wearable-sensor recordings — across 12 activity classes: SimCLR <span class="num">0.880</span>, DeepConvLSTM
-            <span class="num">0.871</span>, SelfHARModel <span class="num">0.862</span>, SelfPAB
-            <span class="num">0.860</span>, XGBoost <span class="num">0.851</span>, MOMENT
-            <span class="num">0.843</span>. A <a href="../../glossary/index.html#friedman-test">Friedman
-            test</a> <strong>failed to reject the null</strong> at
-            <span class="num">α = 0.05</span>; the Nemenyi post-hoc was therefore not run. The
-            thesis states the spread "could reasonably be attributed to random chance."
-          </p>
-          <p class="method">
-            <b>Recomputed, not quoted</b> — <code>tools/make_figures.py</code> re-derives the test
-            from the committed per-fold logs: <span class="num">χ² = 6.104</span>,
-            <span class="num">df = 5</span>, <span class="num">p = 0.296</span>. Note the headline
-            scores are the pooled report across all folds; the mean of the per-fold scores is a
-            different and lower quantity (SimCLR <span class="num">0.761</span>), and the two are
-            not interchangeable.
-          </p>
-        </div>
-        <div class="finding">
-          <p class="finding__sign">The practical finding</p>
-          <p>
-            SelfPAB cost about <span class="num">7 hours</span> for the full cross-validation
-            against <span class="num">1.7 hours</span> for SimCLR and
-            <span class="num">23 minutes</span> for <a href="../../glossary/index.html#xgboost">XGBoost</a>,
-            and finished fourth. Recorded honestly rather than claimed: SelfPAB scored
-            <span class="num">0.860</span> here against <span class="num">0.813</span> in its
-            original paper on the same dataset, attributed to setup variation and <em>not</em>
-            claimed as an improvement. Known persistent limitation: class imbalance.
-          </p>
-        </div>
-      </div>
-    </details>
-  </div>
-</div>
+</figure>
+<h2 id="scope">Scope</h2>
+<p>One dataset of 22 people, with every model tested on people it never saw in training.</p>
+<h3>Links</h3>
+<ul><li><a href="../../docs/bsc-thesis-mediavilla-2025.pdf">The full thesis</a> (PDF, 4.6 MB, 30 pages).</li><li><a href="../../data/models-macro-f1.csv">models-macro-f1.csv</a>, <a href="../../data/models-per-fold.csv">models-per-fold.csv</a>, <a href="../../data/models-per-class-f1.csv">models-per-class-f1.csv</a>.</li></ul>
+    </div>
   </div>
 </article>
 
-<div class="wrap"><nav class="pager" aria-label="More work"><p><span>Previous</span><a href="../../research/msc/index.html">← MSc thesis — latent market dynamics</a></p></nav></div>
+<div class="wrap"><nav class="pager" aria-label="More projects"><p><span>Previous</span><a href="../../projects/data-portal/index.html">← Market-data portal</a></p><p><span>Next</span><a href="../../building/index.html">Back to Building →</a></p></nav></div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../../index.html">Home</a> · <a href="../../projects/index.html">Projects</a> · <a href="../../research/index.html">Research</a> · <a href="../../notes/index.html">Notes</a> · <a href="../../how-i-work/index.html">How I Work</a> · <a href="../../about/index.html">About</a> · <a href="../../cv/index.html">CV</a> · <a href="../../glossary/index.html">Glossary</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../../cv/index.html">CV</a></li>
+        <li><a href="../../research/index.html">Research</a></li>
+        <li><a href="../../projects/index.html">Case studies</a></li>
+        <li><a href="../../how-i-work/index.html">How I work</a></li>
+        <li><a href="../../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-
-<script src="../../app.js"></script>
 </body>
 </html>

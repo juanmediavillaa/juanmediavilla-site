@@ -1,0 +1,32 @@
+<svg viewBox="0 0 640 294" role="img" aria-labelledby="t-fig-ladder d-fig-ladder" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <title id="t-fig-ladder">Held-out gain over a constant rate, by model</title>
+  <desc id="d-fig-ladder">On 51 held-out markets, the self-exciting model with three to six parameters gains 154,555 nats over a constant rate. The best neural network, an LSTM, gains 170,154. The small models close 90.8% of that gap.</desc>
+  <style>.lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}.lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#1B1D22)}.axis{stroke:var(--line,#DEDACF);stroke-width:1}.rule{stroke:var(--muted,#85868A);stroke-width:1;stroke-dasharray:3 3}.bar{fill:var(--c1,#2F5496)}.bar-2{fill:var(--c3,#9A4058)}.ser{fill:none;stroke:var(--c1,#2F5496);stroke-width:2}.ser-2{fill:none;stroke:var(--c2,#B07A1E);stroke-width:1.5;stroke-dasharray:5 3}.dot{fill:var(--c1,#2F5496)}.dot-2{fill:var(--ink-2)}.cell{fill:var(--c1,#2F5496)}.cv{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.cv.hi{fill:#fff}</style>
+  <line x1="500.6" y1="18" x2="500.6" y2="234" class="rule"/>
+  <text x="496.6" y="14" class="lbl" text-anchor="end">90.8% of the gap</text>
+  <text x="0" y="44" class="lbl-i" text-anchor="start">Two-state</text>
+  <rect x="176" y="31" width="299.87" height="18" class="bar"><title>Two-state: +142,797 nats over a constant rate</title></rect>
+  <text x="483.9" y="44" class="lbl-i" text-anchor="start">+142,797</text>
+  <text x="0" y="78" class="lbl-i" text-anchor="start">Two-state + drivers</text>
+  <rect x="176" y="65" width="303.38" height="18" class="bar"><title>Two-state + drivers: +144,467 nats over a constant rate</title></rect>
+  <text x="487.4" y="78" class="lbl-i" text-anchor="start">+144,467</text>
+  <text x="0" y="112" class="lbl-i" text-anchor="start">Self-exciting (Hawkes)</text>
+  <rect x="176" y="99" width="324.57" height="18" class="bar"><title>Self-exciting (Hawkes): +154,555 nats over a constant rate</title></rect>
+  <text x="508.6" y="112" class="lbl-i" text-anchor="start">+154,555</text>
+  <text x="0" y="146" class="lbl-i" text-anchor="start">GRU</text>
+  <rect x="176" y="133" width="340.85" height="18" class="bar-2"><title>GRU: +162,311 nats over a constant rate</title></rect>
+  <text x="524.9" y="146" class="lbl-i" text-anchor="start">+162,311</text>
+  <text x="0" y="180" class="lbl-i" text-anchor="start">Transformer</text>
+  <rect x="176" y="167" width="351.12" height="18" class="bar-2"><title>Transformer: +167,202 nats over a constant rate</title></rect>
+  <text x="535.1" y="180" class="lbl-i" text-anchor="start">+167,202</text>
+  <text x="0" y="214" class="lbl-i" text-anchor="start">LSTM</text>
+  <rect x="176" y="201" width="357.32" height="18" class="bar-2"><title>LSTM: +170,154 nats over a constant rate</title></rect>
+  <text x="541.3" y="214" class="lbl-i" text-anchor="start">+170,154</text>
+  <line x1="176" y1="238" x2="554" y2="238" class="axis"/>
+  <text x="176" y="253" class="lbl" text-anchor="middle">0</text>
+  <text x="281" y="253" class="lbl" text-anchor="middle">50,000</text>
+  <text x="386" y="253" class="lbl" text-anchor="middle">100,000</text>
+  <text x="491" y="253" class="lbl" text-anchor="middle">150,000</text>
+  <text x="365" y="268" class="lbl" text-anchor="middle">nats gained over a constant rate (higher is better)</text>
+  <text x="0" y="290" class="lbl" text-anchor="start">blue: interpretable, 3–6 parameters · red: neural, 13,121–100,290 parameters</text>
+</svg>

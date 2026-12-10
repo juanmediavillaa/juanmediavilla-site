@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Build /books from content/books/*.md.
+"""Build /reading from content/books/*.md.
 
-One file per book. The front matter is the shelf — title, author, the year I
-read it, the verdict — and the body, when there is one, is the write-up. Books
-with no body are still listed: most of what I read never got written up, and a
-page that showed only the books I wrote about would misrepresent the shelf.
+One file per book. The front matter is the shelf (title, author, the year I read
+it, the verdict) and the body, when there is one, is the write-up. Books with no
+body are still listed: most of what I read never got written up. (The old /writing
+list of write-ups is now part of /thinking, built by tools/build_thinking.py.)
 
-The verdict scale is the one I already keep: loved / good / fine / dropped. It
-measures enjoyment, and the write-ups are increasingly clear that enjoyment and
-what a book actually yields are different axes — so the two are shown separately
-rather than collapsed into a score.
+The verdict scale is loved / good / fine / dropped, and it measures enjoyment.
+
+The same pages used to live under /notes, so this also writes the small moved-page
+files that send old links to the new addresses.
 
 Standard library only. Run:
 
@@ -26,17 +26,11 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sitegen import (  # noqa: E402
-    SITE, ContentError, blocks, emit, esc, foot, head, inline,
-    parse_front_matter, slugify,
+    SITE, ContentError, blocks, emit, esc, foot, head, parse_front_matter, slugify, stub,
 )
 
 CONTENT = SITE / "content" / "books"
-OUT = SITE / "notes" / "books"
-
-# Not in the sitemap, and CONTENT-RULES.md §4.8 currently forbids this section
-# existing at all ("No interests, reading, routines..."). Marked noindex the same
-# way research/thesis/pre-registration/ is until that rule is amended.
-NOINDEX = True
+OUT = SITE / "reading"
 
 VERDICTS = ["loved", "good", "fine", "dropped"]
 
@@ -104,198 +98,101 @@ def parse_body(body: str, where: str) -> list[dict]:
     return sections
 
 
-# ===================================================================== cards
+# ===================================================================== shelf
 
-def row(b: dict) -> str:
+def item(b: dict) -> str:
     """One book on the shelf. A link only when there is something to link to."""
-    cover = (f'            <img class="bk__cover" src="../../assets/covers/{b["cover"]}" '
-             f'alt="" loading="lazy" decoding="async" width="200">\n'
-             if b["cover"] else '            <span class="bk__cover bk__cover--none"></span>\n')
-    top = (f'<span class="bk__top">'
-           f'<span class="bk__verdict bk__verdict--{b["verdict"]}">{b["verdict"]}</span>'
-           f'<span class="bk__when">{esc(b["read"])}</span></span>'
-           if b["status"] == "read" else
-           f'<span class="bk__top"><span class="bk__verdict bk__verdict--{b["status"]}">'
-           f'{"reading now" if b["status"] == "reading" else "unread"}</span></span>')
-    inner = cover + f"""            <span class="bk__text">
-              {top}
-              <h3 class="work-title">{esc(b['title'])}</h3>
-              <span class="bk__by">{esc(b['author'])}</span>
-"""
-    if b["summary"]:
-        inner += f'              <span class="bk__sum">{esc(b["summary"])}</span>' + chr(10)
-    if b["status"] != "read":
-        label = "In progress" if b["status"] == "reading" else "Not read yet"
-        inner += f'              <span class="bk__go bk__go--none">{label}</span>' + chr(10)
-    elif b["written"]:
-        inner += '              <span class="bk__go">Read the write-up&nbsp;&rarr;</span>' + chr(10)
+    if b["status"] == "read":
+        label = b["verdict"] + (f', {b["read"]}' if b["read"] != "\u2014" else "")
     else:
-        inner += '              <span class="bk__go bk__go--none">No write-up</span>' + chr(10)
-    inner += "            </span>\n"
-
+        label = ""   # the section it sits in says whether it is being read
+    cover = (f'<img src="../assets/covers/{b["cover"]}" alt="" width="200" height="300" '
+             'loading="lazy" decoding="async">' if b["cover"] else "")
+    title = f'<h3 class="work-title">{esc(b["title"])}</h3>'
+    inner = f'{cover}<p class="shelf__v">{esc(label)}</p>{title}' if label else f'{cover}{title}'
     if b["written"]:
-        return (f'          <a class="card bk" href="{esc(b["slug"])}/index.html"'
-                f' data-verdict="{b["verdict"]}">\n{inner}          </a>\n')
-    # the live one carries an accent rule, the same device the notebook log uses
-    extra = " bk--reading" if b["status"] == "reading" else ""
-    return (f'          <div class="card bk bk--flat{extra}" data-status="{b["status"]}">' + chr(10)
-            + inner + "          </div>" + chr(10))
+        inner = f'<a href="{esc(b["slug"])}/index.html">{inner}</a>'
+    inner += f'<p class="shelf__by">{esc(b["author"])}</p>'
+    if b["summary"] and not b["written"]:
+        inner += f'<p class="shelf__s">{esc(b["summary"])}</p>'
+    return f"        <li>{inner}</li>\n"
 
 
-def shelf(books: list[dict], empty: str) -> str:
+def section(label: str, books: list[dict]) -> str:
     if not books:
-        return f'        <p class="pos__empty">{esc(empty)}</p>\n'
-    return ('        <div class="cards cards--bk">\n'
-            + "".join(row(b) for b in books) + "        </div>\n")
-
-
-# ================================================================ index page
-
-STANDING_NOTE = ""
+        return ""
+    return f"""
+<section class="sec">
+  <div class="wrap"><div class="row">
+    <h2>{label}</h2>
+    <ul class="shelf">
+{"".join(item(b) for b in books)}    </ul>
+  </div></div>
+</section>
+"""
 
 
 def build_index(books: list[dict]) -> str:
-    shelf_books = [b for b in books if b["status"] == "read"]
-    # what is being read now sorts first; it is the live one
-    unread = sorted((b for b in books if b["status"] != "read"),
-                    key=lambda b: (b["status"] != "reading", b["title"]))
-    reading = [b for b in unread if b["status"] == "reading"]
-    written = [b for b in shelf_books if b["written"]]
-    counts = {v: sum(1 for b in shelf_books if b["verdict"] == v) for v in VERDICTS}
-
-    doc = [head("Books — Notes — Juan Mediavilla",
-                "What I have read, what I thought of it, and what I actually took from it — "
-                "including the books that gave me nothing.", 2,
-                here="notes/index.html", noindex=NOINDEX)]
-
-    legend = "".join(
-        f'          <li><span class="bk__verdict bk__verdict--{v}">{v}</span>'
-        f'<span class="bk__legend">{counts[v]}</span></li>' + chr(10)
-        for v in VERDICTS)
-
-    doc.append(f"""
+    by = {s: [b for b in books if b["status"] == s] for s in ("reading", "read", "unread")}
+    for s in ("reading", "unread"):
+        by[s].sort(key=lambda b: b["title"])
+    written = [b for b in by["read"] if b["written"]]
+    rest = [b for b in by["read"] if not b["written"]]
+    return (head("Reading \u2014 Juan Mediavilla",
+                 "What I have read, with a verdict beside each.", "reading/index.html")
+            + """
 <header class="head">
   <div class="wrap">
-    <p class="eyebrow">Books</p>
     <h1>What I have read</h1>
-    <p class="standfirst">
-      A log of what I have read, with a verdict beside each.
-    </p>
+    <p class="standfirst">A log of what I have read, with a verdict beside each: loved, good, fine or dropped.</p>
   </div>
 </header>
-
-<section class="section reveal">
-  <div class="wrap">
-    <div class="rail">
-      <div class="rail__label">
-        <p class="eyebrow">How I keep it</p>
-        <p class="meta">{len(shelf_books)} read.<br>{len(written)} written up.<br>{len(unread)} on the shelf.</p>
-      </div>
-      <div class="rail__body">
-{STANDING_NOTE}        <h2>Verdicts</h2>
-        <ul class="bk__key">
-{legend}        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section reveal">
-  <div class="wrap">
-    <div class="rail">
-      <div class="rail__label">
-        <p class="eyebrow">The shelf</p>
-        <p class="meta">Most recent<br>first.</p>
-      </div>
-      <div class="rail__body">
-        <h2>Everything I have read</h2>
-        <p>
-          The log as I have kept it, at the precision I kept it. Several are recorded as a span of
-          years rather than a date.
-        </p>
-{shelf(shelf_books, 'Nothing logged yet.')}      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section reveal">
-  <div class="wrap">
-    <div class="rail">
-      <div class="rail__label">
-        <p class="eyebrow">Reading list</p>
-        <p class="meta">{len(reading)} in progress.<br>{len(unread) - len(reading)} waiting.</p>
-      </div>
-      <div class="rail__body">
-        <h2>Bought, not yet read</h2>
-{shelf(unread, 'Nothing waiting.')}      </div>
-    </div>
-  </div>
-</section>
-""")
-    doc.append(foot(2))
-    return "".join(doc)
+"""
+            + section("Reading now", by["reading"])
+            + section("Written up", written)
+            + section("The rest of<br>the shelf", rest)
+            + section("Bought, not<br>yet read", by["unread"])
+            + foot("reading/index.html"))
 
 
 # ================================================================= book page
 
 def build_book(b: dict, prev: dict | None, nxt: dict | None) -> str:
-    cover = (f'<img class="bk__cover bk__cover--lg" src="../../../assets/covers/{b["cover"]}" '
-             f'alt="Cover of {esc(b["title"])}" width="200">' if b["cover"] else "")
-    doc = [head(f'{b["title"]} — Books — Notes — Juan Mediavilla',
-                b["summary"] or f'{b["title"]} by {b["author"]}', 3,
-                here="notes/index.html", noindex=NOINDEX)]
-
+    page = f'reading/{b["slug"]}/index.html'
+    cover = (f'\n    <img class="book__cover" src="../../assets/covers/{b["cover"]}" '
+             f'alt="Cover of {esc(b["title"])}" width="200" height="300">' if b["cover"] else "")
+    doc = [head(f'{b["title"]} \u2014 Juan Mediavilla',
+                b["summary"] or f'{b["title"]} by {b["author"]}', page)]
     doc.append(f"""
 <header class="head">
   <div class="wrap">
-    <p class="eyebrow"><a href="../index.html">Books</a></p>
+    <p class="eyebrow"><a href="../index.html">Reading</a></p>
     <h1 class="work-title">{esc(b['title'])}</h1>
-    <p class="pos__ident">
-      <span class="bk__by bk__by--lg">{esc(b['author'])}</span>
-      <span class="bk__verdict bk__verdict--{b['verdict']}">{b['verdict']}</span>
-      <span class="pos__class">read {esc(b['read'])}</span>
-    </p>
-    <p class="standfirst">{esc(b['summary'])}</p>
-    {cover}
+    <p class="meta">{esc(b['author'])}<br>{esc(b['shelf'] or 'Read ' + b['read'])}, {b['verdict']}</p>
+    <p class="standfirst">{esc(b['summary'])}</p>{cover}
   </div>
 </header>
 
-<section class="section reveal">
+<section class="section">
   <div class="wrap">
     <div class="rail">
-      <div class="rail__label">
-        <p class="eyebrow">Write-up</p>
-        <p class="meta">{esc(b['shelf'] or 'Read ' + b['read'])}</p>
-      </div>
+      <div class="rail__label"><p class="eyebrow">Write-up</p></div>
       <div class="rail__body">
 """)
-
     for s in b["sections"]:
         doc.append(f"        <h2>{esc(s['title'])}</h2>\n{blocks(s['md'])}\n")
-
     doc.append("""      </div>
     </div>
   </div>
 </section>
 
-<section class="section reveal">
-  <div class="wrap">
-    <nav class="pager" aria-label="Books">
+<div class="wrap"><nav class="pager" aria-label="Book write-ups">
 """)
-    if prev:
-        doc.append(f'      <a href="../{esc(prev["slug"])}/index.html">'
-                   f'<span>Previous</span>{esc(prev["title"])}</a>\n')
-    else:
-        doc.append("      <span></span>\n")
-    if nxt:
-        doc.append(f'      <a href="../{esc(nxt["slug"])}/index.html">'
-                   f'<span>Next</span>{esc(nxt["title"])}</a>\n')
-    doc.append("""    </nav>
-    <p class="pos__back"><a href="../index.html">The whole shelf&nbsp;→</a></p>
-  </div>
-</section>
-""")
-    doc.append(foot(3))
+    for label, other in (("Previous", prev), ("Next", nxt)):
+        doc.append(f'  <p><span>{label}</span><a class="work-title" href="../{esc(other["slug"])}/index.html">'
+                   f'{esc(other["title"])}</a></p>\n' if other else "  <p></p>\n")
+    doc.append("</nav></div>\n")
+    doc.append(foot(page))
     return "".join(doc)
 
 
@@ -324,6 +221,10 @@ def render_all() -> dict[pathlib.Path, str]:
         pages[OUT / b["slug"] / "index.html"] = build_book(
             b, written[i - 1] if i else None,
             written[i + 1] if i + 1 < len(written) else None)
+        pages[SITE / "notes" / "books" / b["slug"] / "index.html"] = stub(
+            f'notes/books/{b["slug"]}/index.html', f'reading/{b["slug"]}/index.html')
+    pages[SITE / "notes" / "index.html"] = stub("notes/index.html", "thinking/index.html")
+    pages[SITE / "notes" / "books" / "index.html"] = stub("notes/books/index.html", "reading/index.html")
     return pages
 
 

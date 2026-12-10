@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Glossary — Juan Mediavilla</title>
 <meta name="description" content="Every technical term used on this site, defined in plain words, with the number from my own work as the example.">
 <link rel="canonical" href="https://juanmediavilla.com/glossary/">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=2b446d7f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../index.html">Juan Mediavilla</a>
-    <a href="../projects/index.html">Projects</a>
-    <a href="../research/index.html">Research</a>
-    <a href="../notes/index.html">Notes</a>
-    <a href="../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../index.html">Home</a>
+    <a href="../building/index.html">Building</a>
+    <a href="../reading/index.html">Reading</a>
+    <a href="../thinking/index.html">Thinking</a>
     <a href="../about/index.html">About</a>
-    <span data-theme-slot></span>
   </div>
 </nav>
 
@@ -33,7 +32,7 @@
         Every technical term this site uses, in plain words. Where a term has a number attached to
         it in my own work, that number is the example.
       </p>
-      <ul class="gloss-nav"><li><a href="#average-precision">Average precision</a></li><li><a href="#bootstrap">Bootstrap (and why “clustered”)</a></li><li><a href="#credible-interval">Credible interval</a></li><li><a href="#dwell-time">Dwell time</a></li><li><a href="#friedman-test">Friedman test</a></li><li><a href="#hawkes">Hawkes process (self-exciting)</a></li><li><a href="#hazard-rate">Hazard rate</a></li><li><a href="#held-out">Held out (out-of-sample)</a></li><li><a href="#isotonic-calibration">Isotonic calibration</a></li><li><a href="#leave-one-out">Leave-one-out</a></li><li><a href="#macro-f1">Macro-F1</a></li><li><a href="#mmpp">MMPP (Markov-modulated Poisson process)</a></li><li><a href="#nats">Nats (log-evidence)</a></li><li><a href="#nav">NAV and unitization</a></li><li><a href="#order-book">Order book, and L2 depth</a></li><li><a href="#p-value">p-value</a></li><li><a href="#partial-pooling">Partial pooling (hierarchical model)</a></li><li><a href="#point-process">Point process</a></li><li><a href="#poisson">Poisson process</a></li><li><a href="#pre-registration">Pre-registration</a></li><li><a href="#prediction-market">Prediction market</a></li><li><a href="#repricing">Repricing event</a></li><li><a href="#self-supervised">Self-supervised learning</a></li><li><a href="#shrinkage">Shrinkage</a></li><li><a href="#target-leakage">Target leakage</a></li><li><a href="#truncation">Truncation artifact</a></li><li><a href="#walk-forward">Walk-forward testing</a></li><li><a href="#weibull">Weibull</a></li><li><a href="#xgboost">XGBoost</a></li><li><a href="#lambda">λ (lambda) — the rate</a></li></ul>
+      <ul class="gloss-nav"><li><a href="#average-precision">Average precision</a></li><li><a href="#bootstrap">Bootstrap (and why “clustered”)</a></li><li><a href="#brier">Brier score</a></li><li><a href="#dwell-time">Dwell time</a></li><li><a href="#friedman-test">Friedman test</a></li><li><a href="#hawkes">Hawkes process (self-exciting)</a></li><li><a href="#held-out">Held out (out-of-sample)</a></li><li><a href="#credible-interval">Interval (confidence or credible)</a></li><li><a href="#leave-one-out">Leave-one-out</a></li><li><a href="#logit">Logit (log-odds)</a></li><li><a href="#macro-f1">Macro-F1</a></li><li><a href="#mmpp">MMPP (Markov-modulated Poisson process)</a></li><li><a href="#nats">Nats (log-evidence)</a></li><li><a href="#nav">NAV and unitization</a></li><li><a href="#order-book">Order book, and L2 depth</a></li><li><a href="#p-value">p-value</a></li><li><a href="#partial-pooling">Partial pooling (hierarchical model)</a></li><li><a href="#platt">Platt scaling</a></li><li><a href="#point-process">Point process</a></li><li><a href="#poisson">Poisson process</a></li><li><a href="#prediction-market">Prediction market</a></li><li><a href="#repricing">Repricing event</a></li><li><a href="#self-supervised">Self-supervised learning</a></li><li><a href="#shrinkage">Shrinkage</a></li><li><a href="#pre-registration">Specification freezing (and pre-registration)</a></li><li><a href="#target-leakage">Target leakage</a></li><li><a href="#walk-forward">Walk-forward testing</a></li><li><a href="#xgboost">XGBoost</a></li><li><a href="#lambda">λ (lambda) — the rate</a></li></ul>
     </div>
   </header>
 
@@ -41,16 +40,16 @@
     <div class="gterm" id="average-precision">
       <h2>Average precision</h2>
       <p>A score for how well a model <em>ranks</em> rare events. Sort everything by the model's confidence, walk down the list, and at each step ask what fraction of what you have flagged so far was real. Average precision is the area under the curve that traces. A model that ranks at random scores the base rate itself, so the base rate is the number to compare against. It is blind to the probabilities: a model that is right about the order but wrong about every number scores identically to a perfectly calibrated one.</p>
-      <p class="mine">On the second synthetic bed the best admissible model scored 0.3971 against a base rate of 0.0206 — ranking fraud about nineteen times better than chance.</p>
+      <p class="mine">On the second synthetic bed the best admissible model scored 0.3971 against a base rate of 0.0206, so it ranked fraud about nineteen times better than chance.</p>
     </div>
     <div class="gterm" id="bootstrap">
       <h2>Bootstrap (and why “clustered”)</h2>
       <p>A way of asking how much an answer wobbles. You resample your own data thousands of times, recompute the result each time, and look at the spread. <b>Clustered</b> means resampling whole markets rather than individual trades, because two trades in the same market are not independent of each other. Treating them as independent would make a result look far more certain than it is.</p>
       <p class="mine">The strategy results use 2,000 clustered resamples with the market as the unit.</p>
     </div>
-    <div class="gterm" id="credible-interval">
-      <h2>Credible interval</h2>
-      <p>The range a true value plausibly sits in. It is an honesty device: it says how precise the estimate is <em>not</em>. Read one out loud rather than skipping it — “[3,256, 23,292]” means somewhere between about three thousand and twenty-three thousand, and no more precise than that.</p>
+    <div class="gterm" id="brier">
+      <h2>Brier score</h2>
+      <p>The squared error of a probability forecast: forecast 0.8 and the event happens, you score (1 − 0.8)² = 0.04. Zero is perfect, lower is better. Comparing two forecasters on the same events is what makes it mean something.</p>
     </div>
     <div class="gterm" id="dwell-time">
       <h2>Dwell time</h2>
@@ -60,30 +59,29 @@
     <div class="gterm" id="friedman-test">
       <h2>Friedman test</h2>
       <p>A way of comparing several methods across many test cases at once, while allowing for the fact that some test cases are simply harder than others. It answers “is any of these genuinely better?” rather than “which scored highest?”.</p>
-      <p class="mine">Across 22 people, six activity-recognition models gave p = 0.296 — the ranking between them is indistinguishable from noise.</p>
+      <p class="mine">Across 22 people, six activity-recognition models gave p = 0.296. The ranking between them is indistinguishable from noise.</p>
     </div>
     <div class="gterm" id="hawkes">
       <h2>Hawkes process (self-exciting)</h2>
-      <p>A model where every event makes the next one more likely for a while — earthquakes and aftershocks. Nothing hidden is driving it. The activity is its own cause.</p>
-      <p class="mine">The central question of my thesis was whether the market has a hidden mood that turns busy before the prices move, or whether price moves simply cause more price moves. The answer was the second.</p>
-    </div>
-    <div class="gterm" id="hazard-rate">
-      <h2>Hazard rate</h2>
-      <p>The chance that something ends in the next minute, given that it has not ended yet. A rising hazard means the longer it has run, the sooner it will stop. A falling hazard means the opposite.</p>
-      <p class="mine">Mine falls, from 0.325 to 0.167 per minute. The longer a burst of activity has already lasted, the more likely it is to keep going. Young bursts die young.</p>
+      <p>A model where every event makes the next one more likely for a while, like earthquakes and aftershocks. Nothing hidden is driving it. The activity is its own cause.</p>
+      <p class="mine">In my dissertation it predicted held-out activity better than the two-state model I had specified in advance, by 48,970 nats. A three-state model tried afterwards beat it by 37,868, so the dissertation draws no general verdict between the two accounts.</p>
     </div>
     <div class="gterm" id="held-out">
       <h2>Held out (out-of-sample)</h2>
       <p>Tested on data the model never saw while it was being built. A model checked against the data it was fitted to will always look good; only held-out results tell you anything.</p>
     </div>
-    <div class="gterm" id="isotonic-calibration">
-      <h2>Isotonic calibration</h2>
-      <p>Adjusting a model so its confidence means what it says: when it claims 70% confidence it is right about 70% of the time. A model can rank things well and still be badly calibrated.</p>
+    <div class="gterm" id="credible-interval">
+      <h2>Interval (confidence or credible)</h2>
+      <p>The range a true value plausibly sits in. It is an honesty device: it says how precise the estimate is <em>not</em>. Read one out loud instead of skipping it. “[3,256, 23,292]” means somewhere between about three thousand and twenty-three thousand, and no more precise than that. A confidence interval comes from resampling; a credible interval from a Bayesian posterior. The dissertation’s intervals are mostly the first kind.</p>
     </div>
     <div class="gterm" id="leave-one-out">
       <h2>Leave-one-out</h2>
       <p>Train on everything except one case, test on the case you left out, then repeat for every case in turn. Nothing is ever tested on itself.</p>
-      <p class="mine">For the wearable-sensor work the unit left out is a person, which makes the question “does this work on someone it has never seen?” — the only question that matters for a product. For the market work the unit is a market.</p>
+      <p class="mine">For the wearable-sensor work the unit left out is a person, which makes the question “does this work on someone it has never seen?”, which is the only question that matters for a product. For the market work the unit is a market.</p>
+    </div>
+    <div class="gterm" id="logit">
+      <h2>Logit (log-odds)</h2>
+      <p>A way of rescaling a probability p to log(p / (1 − p)). It stretches the ends: a move from 0.50 to 0.51 is small, a move from 0.98 to 0.99 is large, which matches how much each one actually means.</p>
     </div>
     <div class="gterm" id="macro-f1">
       <h2>Macro-F1</h2>
@@ -92,22 +90,22 @@
     </div>
     <div class="gterm" id="mmpp">
       <h2>MMPP (Markov-modulated Poisson process)</h2>
-      <p>A model in which the market flips between a quiet mode and a busy mode, and you cannot see which mode it is in. You only see the price moves, and have to infer the mode from them — like working out whether a room is in a meeting or on a coffee break by listening through the door.</p>
-      <p class="mine">Mine recovered a real quiet/busy split. It just could not use it to predict anything.</p>
+      <p>A model in which the market flips between a quiet mode and a busy mode, and you cannot see which mode it is in. You only see the price moves, and have to infer the mode from them. It is like working out whether a room is in a meeting or on a coffee break by listening through the door.</p>
+      <p class="mine">In my dissertation the busy state reprices about 27 times faster than the quiet one. The state is inferred from the moves, so it detects busy spells as they happen, not before.</p>
     </div>
     <div class="gterm" id="nats">
       <h2>Nats (log-evidence)</h2>
       <p>A unit of how unsurprised a model was by data it had never seen. Higher is better. The absolute number means little; the comparison between two models on the same data is the point.</p>
-      <p class="mine">Partial pooling improved this on all 34 of 34 markets, by a total of 11,400 nats.</p>
+      <p class="mine">My totals are large because they are summed over millions of one-minute bins: per bin they are about 0.012 to 0.020 nats.</p>
     </div>
     <div class="gterm" id="nav">
       <h2>NAV and unitization</h2>
-      <p>A fund’s total value, divided into units — like shares in a fund. Put money in and you are issued units at today’s price; take money out and units are redeemed at today’s price. Everything else in a fund-accounting system exists to keep that arithmetic exactly right.</p>
+      <p>A fund’s total value, divided into units, much like shares. Put money in and you are issued units at today’s price; take money out and units are redeemed at today’s price. Everything else in a fund-accounting system exists to keep that arithmetic exactly right.</p>
     </div>
     <div class="gterm" id="order-book">
       <h2>Order book, and L2 depth</h2>
       <p>The list of buy and sell offers resting at each price, waiting to be filled. <b>L2 depth</b> is how much is stacked up at each level. It says where the pressure is, which a single quoted price does not.</p>
-      <p class="mine">My historical data does not contain it. One strategy needed it, so it refused to run rather than substitute a rough stand-in — which is why its result is “not applicable” instead of a number.</p>
+      <p class="mine">My historical data does not contain it. One strategy needed it, so it refused to run instead of substituting a rough stand-in. That is why its result is “not applicable” instead of a number.</p>
     </div>
     <div class="gterm" id="p-value">
       <h2>p-value</h2>
@@ -117,7 +115,11 @@
     <div class="gterm" id="partial-pooling">
       <h2>Partial pooling (hierarchical model)</h2>
       <p>Letting each market learn from all the other markets instead of being estimated alone. A market with barely any data borrows the shape of the typical market, so its estimate is sensible rather than wild. See also <a href="#shrinkage">shrinkage</a>.</p>
-      <p class="mine">It improved held-out prediction on every one of 34 markets.</p>
+      <p class="mine">On 34 markets it gained 11,400 held-out nats (interval 3,256 to 23,292) over fitting each market alone.</p>
+    </div>
+    <div class="gterm" id="platt">
+      <h2>Platt scaling</h2>
+      <p>Passing a forecast through an S-shaped curve to push it away from 50%, because averaged forecasts tend to be too timid. Fitted, it learns the curve from data; with a fixed constant, as in my AI-forecaster project, nothing is learned from outcomes.</p>
     </div>
     <div class="gterm" id="point-process">
       <h2>Point process</h2>
@@ -126,11 +128,6 @@
     <div class="gterm" id="poisson">
       <h2>Poisson process</h2>
       <p>The simplest point process: events arrive at random, at a steady average rate, and each one is independent of the last. It is the baseline that more interesting models have to beat.</p>
-    </div>
-    <div class="gterm" id="pre-registration">
-      <h2>Pre-registration</h2>
-      <p>Writing down exactly what you are going to test, and what would count as success, <em>before</em> you look at the answer — and committing it to version control so the timestamp proves the order. It is what stops you moving the goalposts after seeing the result, because moving them afterwards would be visible in the history.</p>
-      <p class="mine">My thesis carries 14 pre-registered components. It is the reason I can report that my own primary test failed rather than quietly re-cutting the measurement until something passed.</p>
     </div>
     <div class="gterm" id="prediction-market">
       <h2>Prediction market</h2>
@@ -148,26 +145,21 @@
     <div class="gterm" id="shrinkage">
       <h2>Shrinkage</h2>
       <p>How hard a <a href="#partial-pooling">pooled model</a> pulls a noisy estimate toward the group average. Estimates built on very little data should be pulled hard; estimates built on a lot should barely move.</p>
-      <p class="mine">Mine pulls the data-poor markets 40.5 times harder than the data-rich ones, which is exactly the behaviour you want.</p>
+      <p class="mine">In my dissertation the sparsest markets are pulled up to 40 times harder than the richest, which is the behaviour you want.</p>
+    </div>
+    <div class="gterm" id="pre-registration">
+      <h2>Specification freezing (and pre-registration)</h2>
+      <p>Writing down exactly what you are going to test, and what would count as success, <em>before</em> you look at the answer, so you cannot move the goalposts afterwards. <b>Pre-registration</b> deposits that plan with an independent registry before the phenomenon has been seen. <b>Specification freezing</b> commits it to your own version history before the result, so the timestamps show the order.</p>
+      <p class="mine">My dissertation froze 14 components this way, each specification committed before its result. It is what lets a null result stand as a finding.</p>
     </div>
     <div class="gterm" id="target-leakage">
       <h2>Target leakage</h2>
-      <p>Information about the answer smuggled into the inputs. A column counts as leakage when its value did not exist yet at the moment the prediction is for — it is a fact about what happened next. A model using one scores brilliantly and is worth nothing, because at the moment a real decision has to be made the column is blank.</p>
-      <p class="mine">A settlement column planted in a synthetic bed was worth +0.2231 average precision on its own — more than every improvement that project's whole search found, added together.</p>
-    </div>
-    <div class="gterm" id="truncation">
-      <h2>Truncation artifact</h2>
-      <p>A measurement error caused by which cases you were able to see in the first place. If you only survey people who have already been at a party for twenty minutes, you will conclude that nobody ever leaves early — not because it is true, but because the early leavers were never in your sample.</p>
-      <p class="mine">This is exactly what happened to me. A model said bursts of activity get more likely to end as they age. It was an artifact of only counting bursts above a minimum length, so I rejected it and rebuilt the result without that floor.</p>
+      <p>Information about the answer smuggled into the inputs. A column counts as leakage when its value did not exist yet at the moment the prediction is for. It is a fact about what happened next. A model using one scores brilliantly and is worth nothing, because at the moment a real decision has to be made the column is blank.</p>
+      <p class="mine">A settlement column planted in a synthetic bed was worth +0.2231 average precision on its own. That is more than every improvement that project's whole search found, added together.</p>
     </div>
     <div class="gterm" id="walk-forward">
       <h2>Walk-forward testing</h2>
       <p>Only ever train on the past and test on the future, stepping forward through time. It is the honest way to test a trading idea, because it never lets the model see information that would not have existed yet.</p>
-    </div>
-    <div class="gterm" id="weibull">
-      <h2>Weibull</h2>
-      <p>A standard mathematical shape for how the risk of something ending changes as it gets older. Its shape parameter says whether that risk rises or falls with age.</p>
-      <p class="mine">Mine came out saying the risk rises. That was a <a href="#truncation">truncation artifact</a>, and the corrected result says the opposite.</p>
     </div>
     <div class="gterm" id="xgboost">
       <h2>XGBoost</h2>
@@ -177,17 +169,28 @@
     <div class="gterm" id="lambda">
       <h2>λ (lambda) — the rate</h2>
       <p>How often something happens, in events per minute. Always readable as a waiting time: a rate of 1 per minute is one event every 60 seconds.</p>
-      <p class="mine">The quiet mode runs at 0.041 moves per minute — one price move about every 25 minutes. The busy mode runs at 1.141 — one about every 53 seconds.</p>
+      <p class="mine">In my dissertation the quiet state runs at about 0.04 moves per minute, or one price move every 25 minutes or so. The busy state is 27 times faster: roughly one a minute.</p>
     </div>
   </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../index.html">Home</a> · <a href="../projects/index.html">Projects</a> · <a href="../research/index.html">Research</a> · <a href="../notes/index.html">Notes</a> · <a href="../how-i-work/index.html">How I Work</a> · <a href="../about/index.html">About</a> · <a href="../cv/index.html">CV</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../cv/index.html">CV</a></li>
+        <li><a href="../research/index.html">Research</a></li>
+        <li><a href="../projects/index.html">Case studies</a></li>
+        <li><a href="../how-i-work/index.html">How I work</a></li>
+        <li><a href="../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
-<script src="../app.js"></script>
 </body>
 </html>

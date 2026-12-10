@@ -1,19 +1,13 @@
-/* juanmediavilla.com — one stylesheet, no build step, no third-party request.
-   Editorial layout: paper ground, one ink, one accent, hairline rules, and an
-   asymmetric label/content rail that every page is built from.
+/* juanmediavilla.com: the shared stylesheet. No build step, no third-party request.
+   Warm paper, deep ink, one accent (Delft blue). A serif for names and titles, a
+   sans for reading, a mono for labels. Every page is the same two columns: labels
+   in the margin, content beside them. sections.css holds the pages in the menu.
 
-   Two rules survive from the previous system because measurement, not taste,
-   put them there:
-   `--muted` is a GRAPHICAL token (gridlines, axis rules) and never carries text
-   — it measures 3.96:1 in light. Chart label text uses --ink-2.
-   The categorical series --c1..--c6 are externally validated: fixed order,
-   never cycled, never substituted. The redesign changes the page around them,
-   not the palette inside the figures. */
+   --muted and --fig-line are for lines in figures and never carry text.
+   --c1..--c3 are the chart colours, checked for colour-blind separation and
+   contrast on the paper: fixed order, never substituted.
 
-/* ---------- fonts ----------
-   Self-hosted and same-origin: no CDN, no third-party request, works from
-   file://. Each face declares a unicode-range, so a reader who never hits an
-   accented character never downloads the latin-ext file. */
+   One theme only: light. There is no dark mode and no theme switch. */
 
 @font-face {
   font-family: "Instrument Sans";
@@ -55,54 +49,38 @@
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/newsreader-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  /* surfaces — paper, not gradient */
-  --plane: #FBFBFC;
-  --surface: #FFFFFF;
-  --surface-2: #F2F2F5;
-  --ink: #0E0E13;
-  --ink-2: #43434E;
-  --ink-3: #63636F;   /* tertiary text; clears AA on every surface here */
-  --muted: #9A9AA8;   /* GRAPHICAL ONLY — never carries text */
-  --line: #E3E3E9;    /* hairline */
-  --line-2: #C7C7D2;  /* emphatic rule */
+  --plane: #F8F6F1; --surface: #FCFBF8; --surface-2: #F0EDE5;
+  --ink: #1B1D22; --ink-2: #474A52; --ink-3: #63656C;
+  --line: #DEDACF; --line-2: #BDB8AA; --fig-line: #85868A; --muted: #85868A;
+  --accent: #34558B;
+  --c1: #2F5496; --c2: #B07A1E; --c3: #9A4058;
 
-  /* categorical series — externally validated, fixed order, never cycled */
-  --c1: #4F46E5;  /* indigo */
-  --c2: #E8590C;  /* orange */
-  --c3: #0E9384;  /* teal   */
-  --c4: #CA8A04;  /* yellow — 2.82:1, always needs a direct label */
-  --c5: #DB2777;  /* pink   */
-  --c6: #15803D;  /* green  */
-  --accent: var(--c1);
-
-  /* the hero point field — decorative, aria-hidden, so no contrast floor */
-  --dot: #C2C2CE;
-  --dot-hot: var(--c1);
-
-  /* elevation — used sparingly; this design leans on rules, not shadows */
-  --e1: 0 1px 2px rgba(14, 14, 19, .05);
-  --e2: 0 2px 6px rgba(14, 14, 19, .06), 0 8px 24px rgba(14, 14, 19, .05);
-
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --mono: "Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono",
     "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, monospace;
 
-  /* fluid type — continuous between 320px and 1440px */
-  --fs-xs: clamp(0.75rem, 0.73rem + 0.08vw, 0.80rem);  /* floor is 12px */
+  /* fluid type, continuous between 320px and 1440px; the floor is 12px */
+  --fs-xs: clamp(0.75rem, 0.73rem + 0.08vw, 0.80rem);
   --fs-sm: clamp(0.83rem, 0.80rem + 0.14vw, 0.92rem);
   --fs-md: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
-  --fs-lg: clamp(1.09rem, 1.02rem + 0.32vw, 1.3rem);
-  --fs-h3: clamp(1.14rem, 1.06rem + 0.38vw, 1.4rem);
-  --fs-h2: clamp(1.5rem, 1.24rem + 1.15vw, 2.25rem);
-  --fs-h1: clamp(2.4rem, 1.62rem + 3.4vw, 4.15rem);
-  --fs-num: clamp(1.6rem, 1.25rem + 1.5vw, 2.4rem);
+  --fs-lg: clamp(1.19rem, 1.1rem + 0.36vw, 1.4rem);
+  --fs-h3: clamp(1.24rem, 1.16rem + 0.38vw, 1.45rem);
+  --fs-h2: clamp(1.5rem, 1.35rem + 0.7vw, 1.95rem);
+  --fs-h1: clamp(2.2rem, 1.6rem + 2.7vw, 3.6rem);
 
-  /* fluid spacing */
   --s1: clamp(0.25rem, 0.24rem + 0.05vw, 0.3rem);
   --s2: clamp(0.5rem, 0.47rem + 0.14vw, 0.62rem);
   --s3: clamp(0.9rem, 0.84rem + 0.28vw, 1.15rem);
@@ -110,80 +88,25 @@
   --s5: clamp(2.2rem, 1.8rem + 1.7vw, 3.4rem);
   --s6: clamp(3.4rem, 2.6rem + 3.2vw, 5.6rem);
 
-  /* 58ch measures ~71 characters per line with this typeface: `ch` is the
-     width of `0`, which Instrument Sans draws wide, so 68ch rendered an
-     83-character line. Measured, not assumed. */
-  --measure: 58ch;
+  --measure: 58ch;   /* about 71 characters a line in this typeface */
   --page: 1140px;
-  --rail: 13rem;
+  --rail: 11rem;
 
-  /* The nav is sticky, so anything else that sticks — and every in-page anchor
-     — has to clear it. Derived from the tokens the nav is actually built from:
-     its two paddings, the home link's line box, and the bottom border. That
-     computes to 64.2px against a measured 65.3px at 1440, and the gap added
-     below absorbs the difference. */
-  --nav-h: calc(2 * var(--s3) + 1.62 * var(--fs-md) + 1px);
+  /* The menu is one sticky row at every width; anchors have to clear it. */
+  --nav-h: 3.25rem;
   --below-nav: calc(var(--nav-h) + var(--s3));
-
-  /* domain colour coding — a rule plus a text label, never colour alone */
-  --dom-research: var(--c1);
-  --dom-markets: var(--c2);
-  --dom-systems: var(--c3);
-  --dom-teaching: var(--c5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --plane: #0C0C10;
-    --surface: #131319;
-    --surface-2: #1A1A22;
-    --ink: #F4F4F7;
-    --ink-2: #B9B9C4;
-    --ink-3: #8C8C9A;
-    --muted: #6E6E80;
-    --line: #24242E;
-    --line-2: #3A3A46;
-    --c1: #8079F0; --c2: #DD5F24; --c3: #0F8B73;
-    --c4: #B8880A; --c5: #DE5183; --c6: #2C8F4D;
-    --dot: #42424F;
-    --e1: 0 1px 2px rgba(0, 0, 0, .5);
-    --e2: 0 2px 8px rgba(0, 0, 0, .55), 0 8px 22px rgba(0, 0, 0, .4);
-  }
-}
-
-:root[data-theme="dark"] {
-  --plane: #0C0C10;
-  --surface: #131319;
-  --surface-2: #1A1A22;
-  --ink: #F4F4F7;
-  --ink-2: #B9B9C4;
-  --ink-3: #8C8C9A;
-  --muted: #6E6E80;
-  --line: #24242E;
-  --line-2: #3A3A46;
-  --c1: #8079F0; --c2: #DD5F24; --c3: #0F8B73;
-  --c4: #B8880A; --c5: #DE5183; --c6: #2C8F4D;
-  --dot: #42424F;
-  --e1: 0 1px 2px rgba(0, 0, 0, .5);
-  --e2: 0 2px 8px rgba(0, 0, 0, .55), 0 8px 22px rgba(0, 0, 0, .4);
-}
 
 /* ---------- base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
-
-/* No image may ever be wider than its container. Safety net; the figure rules
-   below decide what a chart does with the space it has. */
 img { max-width: 100%; height: auto; }
 
-/* scroll-padding, not per-element scroll-margin: it lands every in-page link,
-   the skip link and the glossary index below the sticky nav in one rule. */
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
   scroll-padding-top: var(--below-nav);
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
@@ -198,976 +121,313 @@ body {
 
 h1, h2, h3, h4 {
   color: var(--ink);
-  line-height: 1.14;
-  font-weight: 600;
-  letter-spacing: -0.022em;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
 }
-h1 { font-size: var(--fs-h1); letter-spacing: -0.034em; }
-h2 { font-size: var(--fs-h2); letter-spacing: -0.026em; }
-h3 { font-size: var(--fs-h3); line-height: 1.28; }
-h4 { font-size: var(--fs-md); line-height: 1.35; }
+h1 { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.005em; }
+h4 { font-size: var(--fs-lg); letter-spacing: 0; }
+h1 + p, :is(h2, h3) + :is(p, div, ul) { margin-top: var(--s3); }
 
 p, li { max-width: var(--measure); }
 p { margin: 0 0 var(--s3); }
 
-a { color: var(--accent); text-underline-offset: 2px; }
-
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: .22em;
+}
+a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 strong, b { color: var(--ink); font-weight: 600; }
-
 code, .mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+code, .mono { font-size: .92em; }
 .num { color: var(--ink); white-space: nowrap; }
-
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 
 /* ---------- layout ---------- */
 
 .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--s4); }
 
-/* The rail is the whole layout idea: a narrow label column and a wide content
-   column. Below 62rem it collapses to one column and the label simply sits
-   above its content, which is the correct reading order either way. */
-.rail { display: grid; grid-template-columns: 1fr; gap: var(--s3); }
-.rail__label { min-width: 0; }
-.rail__body { min-width: 0; }
-@media (min-width: 62rem) {
-  .rail { grid-template-columns: var(--rail) minmax(0, 1fr); gap: var(--s5); }
-  .rail__label { position: sticky; top: var(--below-nav); align-self: start; }
+.row, .rail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3) var(--s5); }
+.rail__label, .rail__body { min-width: 0; }
+@media (min-width: 56rem) {
+  .row, .rail { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .rail__label { position: sticky; top: var(--below-nav); align-self: start; padding-top: .45em; }
 }
 
 .skip {
-  position: absolute;
-  left: -9999px;
-  background: var(--surface);
-  color: var(--ink);
-  padding: var(--s2) var(--s3);
-  border: 1px solid var(--line-2);
-  border-radius: 4px;
-  z-index: 80;
+  position: absolute; left: -9999px; z-index: 80;
+  background: var(--surface); color: var(--ink);
+  padding: var(--s2) var(--s3); border: 1px solid var(--line-2);
 }
 .skip:focus { left: var(--s2); top: var(--s2); }
 
-/* ---------- nav ---------- */
+/* ---------- menu ----------
+   Six links on one line at every width. tools/audit.js measures that. The name
+   sits in the label column where there is one, on every page. */
 
-.nav {
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--plane) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(8px);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-.nav .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-  padding-top: var(--s3);
-  padding-bottom: var(--s3);
-}
+.nav { position: sticky; top: 0; z-index: 50; background: var(--plane); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; justify-content: space-between; height: var(--nav-h); }
+.nav__name { display: none; }
 .nav a {
-  font-size: var(--fs-sm);
-  color: var(--ink-3);
-  text-decoration: none;
-  padding: .15em 0;
-  border-bottom: 1px solid transparent;
+  display: flex; align-items: center;
+  font-size: var(--fs-sm); color: var(--ink-3); text-decoration: none;
+  border-block: 1px solid transparent; margin-bottom: -1px;
 }
-.nav a:hover { color: var(--ink); border-bottom-color: var(--line-2); }
-.nav__home {
-  font-family: var(--sans);
-  font-size: var(--fs-md);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-right: auto;
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
+@media (max-width: 23rem) {
+  .nav .wrap { padding: 0 1rem; }
+  .nav a { font-size: .75rem; }
 }
-.nav__home:hover { border-bottom-color: var(--ink); }
-.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
-
-/* Six sections plus the theme control do not fit one row on a phone, and never
-   did — the nav has wrapped below 768 since it had four. Two consequences, both
-   measured rather than assumed:
-
-   The gap tightens below 26rem so the control still lands on the second row
-   rather than forcing a third (at 320 that was the difference between a 91px
-   nav and a 125px one).
-
-   --nav-h is derived from a SINGLE row, so scroll-padding-top and the sticky
-   rail offset were ~36px short on every phone — a pre-existing bug, and the
-   reason an in-page link landed under the nav there. The wrapped height is
-   measured instead: 118px at 320, and up to 94px through to 768, where the row
-   finally stops wrapping.
-
-   These bands are deliberately loose rather than pinned to the exact wrap
-   point. Too large only adds whitespace above an anchor; too small hides the
-   target under the nav. The exact point moves whenever a nav label changes, so
-   the safe side is the maintainable one. */
-@media (max-width: 26rem) {
-  .nav .wrap { gap: var(--s1) var(--s2); }
-}
-@media (max-width: 26rem) {
-  :root { --nav-h: 118px; }
-}
-@media (min-width: 26.01rem) and (max-width: 47.99rem) {
-  :root { --nav-h: 95px; }
+@media (min-width: 56rem) {
+  .nav .wrap { justify-content: flex-start; gap: var(--s4); }
+  .nav__name {
+    display: flex; align-items: center; width: var(--rail); margin-right: calc(var(--s5) - var(--s4));
+    font: 400 1.06rem/1 var(--serif); color: var(--ink); white-space: nowrap;
+  }
 }
 
 /* ---------- page header ---------- */
 
-.head { padding: var(--s6) 0 var(--s5); border-bottom: 1px solid var(--line); }
-.head h1 { margin-bottom: var(--s3); }
-.standfirst {
-  font-size: var(--fs-lg);
-  color: var(--ink-2);
-  max-width: 46ch;
-  line-height: 1.45;
+.head { padding: clamp(2.6rem, 1.8rem + 3.6vw, 5rem) 0 var(--s5); }
+.head .wrap > :last-child { margin-bottom: 0; }
+.head h1 { margin-bottom: var(--s3); max-width: 20em; }
+.standfirst { font: 400 var(--fs-lg)/1.45 var(--serif); color: var(--ink); max-width: 32em; }
+.eyebrow, h2.eyebrow {
+  font: 400 var(--fs-sm)/1.5 var(--mono); letter-spacing: 0;
+  color: var(--ink-3); margin: 0 0 var(--s2); max-width: none; text-wrap: wrap;
 }
-
-.meta {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  line-height: 1.9;
-  max-width: none;
+.eyebrow a { color: inherit; }
+.rail__label .eyebrow { margin-bottom: var(--s1); }
+.meta, .case__meta, .entry__meta {
+  font: 400 var(--fs-xs)/1.7 var(--mono); color: var(--ink-3); max-width: none;
 }
-.meta b { color: var(--ink); }
-
-/* ---------- hero ---------- */
-
-.hero { padding: var(--s6) 0 0; position: relative; }
-.hero h1 { margin: var(--s3) 0 var(--s4); max-width: 16ch; }
-.hero .standfirst { max-width: 46ch; }
-
-/* The point field is the thesis's own finding rendered as page furniture: the
-   inter-arrival times come from the fitted population rates, so the rhythm is
-   long quiet stretches broken by bursts. Decorative and aria-hidden — with the
-   canvas absent the strip is simply an empty band and nothing is lost. */
-.field {
-  margin-top: var(--s4);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 0;
-  position: relative;
-}
-/* Tall enough for the intensity plot, the axis, the tick rug beneath it and a
-   12px footline — below about 120px the two levels stop being distinguishable. */
-.field__canvas { display: block; width: 100%; height: 132px; }
-@media (max-width: 34rem) { .field__canvas { height: 112px; } }
-.field__note {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  line-height: 1.75;
-  color: var(--ink-3);
-  margin: var(--s2) 0 0;
-  max-width: 84ch;
-}
-
-/* ---------- stat row ---------- */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  gap: var(--s4);
-  margin: var(--s5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.stats li { max-width: none; border-top: 2px solid var(--ink); padding-top: var(--s2); }
-.stat__v {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-num);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  color: var(--ink);
-  display: block;
-}
-.stat__l {
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  display: block;
-  margin-top: var(--s2);
-  line-height: 1.45;
+.meta { margin-bottom: var(--s3); }
+.case__meta { margin: var(--s3) 0 0; }
+.entry__meta { margin: var(--s2) 0 var(--s3); }
+.meta b { color: var(--ink); font-weight: 400; }
+.rail__label .meta { margin: 0; }
+@media (min-width: 56rem) {
+  .head > .wrap { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--s5); }
+  .head > .wrap > * { grid-column: 2; min-width: 0; }
+  .head > .wrap > .eyebrow { grid-column: 1; grid-row: 1; padding-top: 1.15em; }
 }
 
 /* ---------- sections ---------- */
 
-.section, .entry { padding: var(--s5) 0; border-top: 1px solid var(--line); }
-.section:first-of-type, .head + .section { border-top: none; }
+.section > .wrap { padding-bottom: var(--s5); }
+.section > .wrap::before { content: ""; display: block; border-top: 1px solid var(--line); margin-bottom: var(--s4); }
+.lede { font: 400 var(--fs-lg)/1.45 var(--serif); color: var(--ink); }
+.rail__body > * + h2 { margin-top: var(--s5); }
+.rail__body > * + h3 { margin-top: var(--s4); }
 
-.eyebrow,
-h2.eyebrow {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 var(--s2);
-  max-width: none;
-}
-.rail__label .eyebrow { margin-bottom: var(--s1); }
-.rail__label .meta { line-height: 1.65; }
+/* ---------- index rows ----------
+   The row is a <div> and the title carries the link: a row may hold a glossary
+   link, and an <a> inside an <a> is invalid. The title's overlay makes the whole
+   row clickable; other links are raised above it. */
 
-h1 + p, h2 + p, h3 + p { margin-top: var(--s3); }
-.lede { font-size: var(--fs-lg); color: var(--ink-2); line-height: 1.5; }
-
-/* ---------- the work index ----------
-   Full-width rows rather than a card grid: a row can carry a number, a title,
-   a summary and its headline metric on one line at desktop width, which a
-   240px card cannot. */
-
-.work { margin: var(--s4) 0 0; border-top: 1px solid var(--line-2); }
+.work { margin: var(--s4) 0 0; }
 .work__row {
-  display: grid;
-  position: relative;
-  grid-template-columns: 2.6rem minmax(0, 1fr);
-  gap: var(--s2) var(--s3);
-  align-items: start;
-  padding: var(--s4) 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  color: inherit;
-  transition: background-color .18s ease, padding-left .18s ease;
+  display: grid; position: relative; align-items: baseline;
+  grid-template-columns: 2.2rem minmax(0, 1fr); gap: var(--s2) var(--s3);
+  padding: var(--s4) 0; border-top: 1px solid var(--line);
 }
-.work__row:hover, .work__row:focus-within {
-  background: var(--surface-2);
-  padding-left: var(--s2);
-}
-.work__num {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--ink-3);
-  letter-spacing: .08em;
-  padding-top: .35em;
-}
+.work__num, .work__stat { font: 400 var(--fs-xs)/1.7 var(--mono); color: var(--ink-3); }
 .work__main { min-width: 0; }
-.work__row h3 { margin: 0; transition: color .18s ease; }
-.work__row:hover h3, .work__row:focus-within h3 { color: var(--accent); }
-
-/* The row is a <div> and the title carries the link, not the row itself. A row
-   may contain a glossary link, and an <a> inside an <a> is invalid: the parser
-   closes the outer one, which ejected .work__stat out of two rows here and
-   dropped it onto its own line. The title's overlay restores whole-row
-   clicking; anything else in the row is raised above it and stays clickable. */
-.work__link { color: inherit; text-decoration: none; }
 .work__link::after { content: ""; position: absolute; inset: 0; }
 .work__row a:not(.work__link) { position: relative; z-index: 1; }
-.work__sum {
-  display: block;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--ink-3);
-  margin: var(--s2) 0 0;
-  max-width: 54ch;
-}
-/* Below 52rem the row is two columns, so the metric has to be told to sit in
-   the content column — left to itself it lands in the 2.6rem number column and
-   overflows it. */
-.work__stat {
-  grid-column: 2;
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-xs);
-  color: var(--ink-2);
-  margin: var(--s2) 0 0;
-  max-width: none;
-}
-.work__go {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  margin-top: var(--s4);
-}
-@media (min-width: 52rem) {
-  .work__row { grid-template-columns: 2.6rem minmax(0, 1fr) 11rem; align-items: baseline; }
-  .work__stat { grid-column: auto; text-align: right; margin-top: 0; }
+.work__sum { display: block; margin: var(--s2) 0 0; max-width: 54ch; }
+.work__stat { grid-column: 2; }
+.work__go { margin-top: var(--s4); }
+@media (min-width: 46rem) {
+  .work__row { grid-template-columns: 2.2rem minmax(0, 1fr) 9.5rem; }
+  .work__stat { grid-column: auto; text-align: right; }
 }
 
-/* domain colour coding — a rule, plus a text label, never colour alone */
-.domain { border-left: 3px solid var(--line-2); padding-left: var(--s3); }
-.domain--research { border-left-color: var(--dom-research); }
-.domain--markets  { border-left-color: var(--dom-markets); }
-.domain--systems  { border-left-color: var(--dom-systems); }
-.domain--teaching { border-left-color: var(--dom-teaching); }
+/* ---------- case studies ---------- */
 
-/* ---------- cards (kept for the few places a grid still reads better) ------ */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: var(--s4);
-  margin-top: var(--s4);
-}
-.card {
-  display: block;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  padding: var(--s4);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
-}
-a.card:hover { border-color: var(--line-2); box-shadow: var(--e1); transform: translateY(-2px); }
-a.card:hover h3 { color: var(--accent); }
-.card p { font-size: var(--fs-sm); color: var(--ink-3); margin: var(--s2) 0 0; max-width: none; }
-.card__stat {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-xs);
-  color: var(--ink-2);
-  margin-top: var(--s3);
-  padding-top: var(--s2);
-  border-top: 1px solid var(--line);
-  max-width: none;
-}
-
-/* ---------- case-study header ---------- */
-
-.case__meta {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin: var(--s3) 0 0;
-  max-width: none;
-}
 .keyfacts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--s3) var(--s4);
-  margin: var(--s5) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-  padding-top: var(--s3);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--s3) var(--s4); list-style: none;
+  margin: var(--s4) 0 0; padding: var(--s3) 0 0; border-top: 1px solid var(--line);
 }
 .keyfacts li { max-width: none; }
-.keyfacts b {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  color: var(--ink);
-  display: block;
-  line-height: 1.2;
-}
-.keyfacts span {
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  display: block;
-  margin-top: var(--s1);
-  line-height: 1.4;
-}
+.keyfacts b { display: block; font: 400 var(--fs-h3)/1.2 var(--serif); }
+.keyfacts span { display: block; margin-top: var(--s1); font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-3); }
 
-/* pager between case studies */
 .pager {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s3) var(--s4);
-  justify-content: space-between;
-  border-top: 1px solid var(--line);
-  padding: var(--s4) 0 0;
-  margin-top: var(--s5);
-  font-size: var(--fs-sm);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3) var(--s4);
+  border-top: 1px solid var(--line); padding: var(--s4) 0 var(--s5);
 }
-.pager a { text-decoration: none; }
-.pager a:hover { text-decoration: underline; }
-.pager span {
-  display: block;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: var(--s1);
-}
+.pager p { margin: 0; }
+.pager span { display: block; font: 400 var(--fs-xs)/1.7 var(--mono); color: var(--ink-3); }
 
-/* ---------- project entries ---------- */
-
-.entry__meta {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin: var(--s2) 0 var(--s3);
-  max-width: none;
-}
 .entry__stack {
-  font-size: var(--fs-sm);
-  color: var(--ink-3);
-  border-top: 1px solid var(--line);
-  padding-top: var(--s2);
-  margin-top: var(--s3);
-  max-width: none;
+  font-size: var(--fs-sm); color: var(--ink-3); max-width: none;
+  border-top: 1px solid var(--line); padding-top: var(--s2); margin-top: var(--s3);
 }
 
-/* ---------- findings ----------
-   The label carries the meaning. Colour carries none, so a greyscale printout
-   loses nothing. */
-
-.finding {
-  border-left: 2px solid var(--line-2);
-  padding-left: var(--s3);
-  margin: var(--s4) 0;
-}
-.finding__sign {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0 0 var(--s2);
-  max-width: none;
-}
+/* The label carries the meaning, not a colour. */
+.finding { border-left: 1px solid var(--line-2); padding-left: var(--s3); margin: var(--s4) 0; }
+.finding__sign { font: 400 var(--fs-sm)/1.5 var(--mono); color: var(--ink); margin: 0 0 var(--s2); max-width: none; }
 .finding p:last-child { margin-bottom: 0; }
-
 .method { font-size: var(--fs-sm); color: var(--ink-3); margin-top: var(--s2); }
-.method b {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
+.method b { color: var(--ink-2); font-weight: 400; font-family: var(--mono); font-size: .92em; }
 
-/* ---------- plain-language layer ---------- */
+.oneline, .pull { font: 400 var(--fs-lg)/1.4 var(--serif); color: var(--ink); max-width: 30em; }
+.oneline { margin: var(--s3) 0 var(--s4); }
+.pull { margin: var(--s5) 0; padding-left: var(--s4); border-left: 1px solid var(--accent); }
+.callout { border-block: 1px solid var(--line); padding: var(--s3) 0; margin: var(--s4) 0; }
+.callout p:last-child { margin-bottom: 0; }
 
-.plain { font-size: var(--fs-md); }
-.oneline {
-  font-size: var(--fs-lg);
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1.4;
-  margin: var(--s3) 0 var(--s4);
-  padding-left: var(--s3);
-  border-left: 3px solid var(--accent);
-  max-width: 48ch;
-}
+/* An inline definition; the explanation beside it is visible text, not a tooltip. */
+dfn { font-style: normal; border-bottom: 1px dotted var(--fig-line); }
+a dfn { border: 0; }
 
-/* Inline definition. The gloss beside it is visible text, not a tooltip:
-   title attributes do not survive touch. */
-dfn {
-  font-style: normal;
-  border-bottom: 1px dotted var(--muted);
-  cursor: help;
-}
-a dfn { border-bottom-color: var(--accent); cursor: pointer; }
-
-details {
-  border-top: 1px solid var(--line);
-  margin: var(--s4) 0 0;
-}
-details > summary {
-  cursor: pointer;
-  padding: var(--s3) 0;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  list-style: none;
-}
+details { border-top: 1px solid var(--line); margin: var(--s4) 0 0; }
+details > summary { cursor: pointer; padding: var(--s3) 0; font: 400 var(--fs-sm)/1.5 var(--mono); color: var(--ink-3); list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
-details > summary::before {
-  content: "+";
-  display: inline-block;
-  width: 1.4em;
-  font-weight: 600;
-  color: var(--accent);
-}
-details[open] > summary::before { content: "−"; }
+details > summary::before { content: "+"; display: inline-block; width: 1.4em; color: var(--accent); }
+details[open] > summary::before { content: "\2212"; }
 details > summary:hover { color: var(--ink); }
-details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 details > .inner { padding-bottom: var(--s3); }
 
 /* ---------- glossary ---------- */
 
-.gloss-nav {
-  font-family: var(--mono);
-  font-size: var(--fs-sm);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2);
-  padding: 0;
-  list-style: none;
-  margin: var(--s3) 0 0;
-}
-.gloss-nav li { max-width: none; }
-.gterm { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
-.gterm:last-child { border-bottom: none; }
-.gterm h2 { font-size: var(--fs-md); letter-spacing: -0.012em; }
-.gterm p { margin: var(--s2) 0 0; }
-.gterm .mine {
-  font-size: var(--fs-sm);
-  color: var(--ink-3);
-  border-left: 2px solid var(--line-2);
-  padding-left: var(--s3);
-  margin-top: var(--s2);
+.gloss-nav { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); padding: 0; margin: var(--s3) 0 0; list-style: none; font-size: var(--fs-sm); }
+.gterm { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.gterm h2 { font-size: var(--fs-h3); }
+.gterm p { margin: 0; }
+.gterm .mine { font-size: var(--fs-sm); color: var(--ink-3); margin-top: var(--s2); }
+@media (min-width: 56rem) {
+  .gterm { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--s5); }
+  .gterm > * { grid-column: 2; }
+  .gterm h2 { grid-column: 1; }
 }
 
-/* ---------- figures ---------- */
+/* ---------- figures ----------
+   Wide charts keep 12px lettering and scroll inside their own box on a phone. */
 
 figure { margin: var(--s5) 0; }
 figure svg { display: block; width: 100%; height: auto; overflow: visible; }
-
-/* Charts are authored on a 640-wide canvas with 12px labels. Squeezed into a
-   phone they would render that type at about 6px, so instead they keep a
-   legible minimum and scroll inside their own box — the page itself never
-   moves. Above ~520px of container the chart simply fills the width and there
-   is nothing to scroll. Same pattern as the wide tables. */
 figure .scroll { margin: 0; }
-figure .scroll img { display: block; width: 100%; min-width: 640px; max-width: none; }
-figure .scroll > svg { display: block; width: 100%; min-width: 660px; height: auto; }
-figure .scroll::-webkit-scrollbar { height: 6px; }
-figure .scroll::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
-.scroll-hint {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin: var(--s1) 0 0;
-}
-@media (min-width: 34rem) { .scroll-hint { display: none; } }
-figcaption {
-  font-size: var(--fs-sm);
-  color: var(--ink-3);
-  margin-top: var(--s3);
-  padding-top: var(--s2);
-  border-top: 1px solid var(--line);
-  max-width: 60ch;
-}
+figure .scroll > svg { min-width: 660px; }
+.scroll-hint { font: 400 var(--fs-xs)/1.6 var(--mono); color: var(--ink-3); margin: var(--s1) 0 0; }
+@media (min-width: 46rem) { .scroll-hint { display: none; } }
+figcaption { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-3); margin-top: var(--s3); max-width: 60ch; }
 figcaption b { font-weight: 600; color: var(--ink-2); }
-.prov {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin-top: var(--s2);
-  display: block;
-}
-.prov a { color: var(--ink-3); }
+.prov { display: block; font: 400 var(--fs-xs)/1.6 var(--mono); color: var(--ink-3); margin-top: var(--s2); }
+.prov a { color: inherit; }
 
-/* JS hover readout; absent and harmless when JS is off */
-#readout {
-  position: fixed;
-  z-index: 20;
-  padding: var(--s1) var(--s2);
-  background: var(--surface);
-  border: 1px solid var(--line-2);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  pointer-events: none;
-  max-width: 22rem;
-}
+/* ---------- code and tables ---------- */
 
-/* ---------- code excerpts ---------- */
-
-.code {
-  margin: var(--s3) 0;
-  padding: var(--s3);
-  background: var(--surface-2);
-  border-left: 2px solid var(--line-2);
-  border-radius: 0 4px 4px 0;
-  overflow-x: auto;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  line-height: 1.6;
-  color: var(--ink-2);
-  white-space: pre;
+.code, .term { background: var(--surface-2); border: 1px solid var(--line); margin: var(--s3) 0; }
+.code, .term pre {
+  padding: var(--s3); overflow-x: auto; white-space: pre; color: var(--ink-2);
+  font: 400 var(--fs-xs)/1.65 var(--mono);
 }
-.code-src {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin: 0 0 var(--s1);
-}
-
-/* ---------- tables ---------- */
+.term pre { margin: 0; }
+.code-src { font: 400 var(--fs-xs)/1.6 var(--mono); color: var(--ink-3); margin: 0 0 var(--s1); }
+.term__bar { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); font: 400 var(--fs-xs)/1.6 var(--mono); color: var(--ink-3); }
+.term__dot { display: none; }
+.term .ok, .term b, .term strong { color: var(--ink); font-weight: 400; }
+.term .dim { color: var(--ink-3); }
 
 .scroll { overflow-x: auto; margin: var(--s4) 0; }
-.scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .scroll, .code, .term pre { scrollbar-width: thin; }
 table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); min-width: 30rem; }
 caption { text-align: left; font-size: var(--fs-sm); color: var(--ink-3); padding-bottom: var(--s2); }
-th, td {
-  border-bottom: 1px solid var(--line);
-  padding: var(--s2) var(--s3) var(--s2) 0;
-  text-align: left;
-  vertical-align: baseline;
-}
-thead th {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  font-weight: 600;
-  border-bottom-color: var(--line-2);
-}
+th, td { border-bottom: 1px solid var(--line); padding: var(--s2) var(--s3) var(--s2) 0; text-align: left; vertical-align: baseline; }
+thead th { font: 400 var(--fs-xs)/1.5 var(--mono); color: var(--ink-3); border-bottom-color: var(--line-2); }
 td.n, th.n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 tbody tr:last-child td { border-bottom: none; }
-
-/* ---------- lists ---------- */
+.figdata { margin-top: var(--s2); border-top: none; }
+.figdata > summary { padding: var(--s2) 0; font-size: var(--fs-xs); }
+.figdata table { font-size: var(--fs-xs); min-width: 0; }
 
 ul.plain { list-style: none; padding: 0; }
 ul.plain > li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
-ul.plain > li:last-child { border-bottom: none; }
-
-.skills dt {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-top: var(--s4);
-  padding-top: var(--s2);
-  border-top: 1px solid var(--line);
-}
-.skills dd { margin: var(--s2) 0 0; max-width: var(--measure); }
-
-/* the experience summary on /about — one line per thing built */
-.xp { margin: var(--s4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
-.xp > li {
-  max-width: none;
-  padding: var(--s3) 0;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s1) var(--s4);
-}
-.xp b { display: block; color: var(--ink); font-weight: 600; }
-.xp span { display: block; font-size: var(--fs-sm); color: var(--ink-3); max-width: 62ch; }
-.xp .when {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-}
-@media (min-width: 46rem) {
-  .xp > li { grid-template-columns: minmax(0, 1fr) 8.5rem; align-items: baseline; }
-  .xp .when { text-align: right; }
-}
-
-/* ---------- contact ---------- */
-
-.contact {
-  font-family: var(--mono);
-  font-size: var(--fs-sm);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2) var(--s4);
-  padding: 0;
-  list-style: none;
-  margin-top: var(--s3);
-}
-.contact li { max-width: none; }
-
-/* the compact contact strip at the top of /about */
-.contact--top {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: var(--s3) 0;
-  margin-top: var(--s4);
-  gap: var(--s2) var(--s4);
-}
-
-/* ---------- footer ---------- */
-
-.foot {
-  border-top: 1px solid var(--line);
-  margin-top: var(--s6);
-  padding: var(--s4) 0 var(--s6);
-  color: var(--ink-3);
-  font-size: var(--fs-sm);
-}
-.foot p { margin: 0; max-width: none; }
-.foot a { color: var(--ink-3); }
-.foot a:hover { color: var(--ink); }
 
 /* ---------- cv ---------- */
 
 .cv-row { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: baseline; }
 .cv-row h3 { flex: 1 1 auto; min-width: 0; }
-.cv-row .when {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin-left: auto;
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-.cv-item { margin: var(--s4) 0; }
-.cv-item ul { margin: var(--s2) 0 0; padding-left: var(--s3); }
+.cv-row .when { font: 400 var(--fs-xs)/1.5 var(--mono); color: var(--ink-3); margin-left: auto; white-space: nowrap; }
+.cv-item { margin: 0 0 var(--s4); }
+.cv-item ul { margin: var(--s2) 0 0; padding-left: 1.1em; }
 .cv-item li { margin: var(--s1) 0; }
 
-/* ---------- rendered terminal ----------
-   Keeps a fixed dark ground in both themes, so anything inside it that would
-   otherwise inherit a themed ink has to be pinned or it inverts and vanishes. */
-
-.term {
-  border-radius: 8px;
-  overflow: hidden;
-  margin: var(--s4) 0;
-  background: #101017;
-  border: 1px solid #262632;
+/* Logos: one image per logo, in its own colours, straight on the paper with its
+   own transparency: no tile, box, border, background, filter or fading. Width
+   comes from the file's own proportions, so nothing is squashed.
+   The three university logos are sized for equal visual weight, not equal
+   height: UCL is a dense block, Leiden mostly a fine-lined seal and small text,
+   so Leiden is drawn much taller. Heights were set by measuring each logo's ink
+   and checking side by side (About about 150 x 44 per logo, CV about 105 x 30).
+   The GitHub mark is inline SVG in the colour of the text. */
+.logo { display: inline-block; width: auto; max-width: none; vertical-align: middle; }
+.logo--ucl { --h-edu: 32px; --h-cv: 22px; }
+.logo--leiden { --h-edu: 52px; --h-cv: 36px; }
+.logo--tudelft { --h-edu: 41px; --h-cv: 29px; }
+.logo--edu { height: var(--h-edu, 40px); }
+/* CV: a logo never shares a line with text, so it can never make one wrap.
+   Narrow screens: on its own line above the text it names. Wide screens: it
+   hangs in the empty gutter, its right edge a fixed step from its line. */
+.logo--cv { display: block; height: var(--h-cv, 28px); margin: 0 0 .4rem; }
+@media (min-width: 56rem) {
+  .cv-item h3:has(> .logo--cv), .cv-item li:has(> .logo--cv) { position: relative; }
+  .cv-item .logo--cv { position: absolute; right: calc(100% + 16px); top: calc((1lh - var(--h-cv, 28px)) / 2); margin: 0; }
+  .cv-item li > .logo--cv { right: calc(100% + 16px + 1.1em); }
 }
-.term__bar {
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-  padding: var(--s2) var(--s3);
-  background: #17171F;
-  border-bottom: 1px solid #262632;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: #B9B9C4;
-}
-.term__dot { width: .62em; height: .62em; border-radius: 50%; background: #3A3A48; flex: none; }
-.term pre {
-  margin: 0;
-  padding: var(--s3);
-  overflow-x: auto;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  line-height: 1.7;
-  color: #D5D5E0;
-  white-space: pre;
-}
-.term .ok { color: #6FD3B4; }
-.term .dim { color: #9292A4; }
-.term strong, .term b, .term code, .term .num { color: #F4F4F7; }
+.logo--mark { height: 24px; margin-right: .55em; vertical-align: -.2em; }
+.gh-mark { display: inline-block; width: 24.5px; height: 24px; vertical-align: -.22em; margin-right: .55em; }
+.gh { width: 1.02em; height: 1em; vertical-align: -0.13em; margin-right: .45em; }
 
-/* ---------- data table under a figure ---------- */
+/* ---------- foot ---------- */
 
-.figdata { margin-top: var(--s2); border-top: none; }
-.figdata > summary {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  cursor: pointer;
-  padding: var(--s2) 0;
-  list-style: none;
-}
-.figdata > summary::-webkit-details-marker { display: none; }
-.figdata > summary::before { content: "+"; width: 1.4em; display: inline-block; color: var(--accent); }
-.figdata[open] > summary::before { content: "−"; }
-.figdata table { font-size: var(--fs-xs); min-width: 0; }
-
-/* ---------- pull quote and callout ---------- */
-
-.pull {
-  font-size: var(--fs-lg);
-  line-height: 1.4;
-  color: var(--ink);
-  border-left: 3px solid var(--accent);
-  padding: var(--s2) 0 var(--s2) var(--s4);
-  margin: var(--s5) 0;
-  max-width: 44ch;
-}
-
-.callout {
-  background: var(--surface-2);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 6px 6px 0;
-  padding: var(--s3) var(--s4);
-  margin: var(--s4) 0;
-}
-.callout p:last-child { margin-bottom: 0; }
-
-hr.divider {
-  border: 0;
-  height: 1px;
-  background: var(--line);
-  margin: var(--s5) 0;
-}
-
-/* ---------- institution identity ----------
-   Quarantined to the education block on /about: these colours never enter the
-   series palette, a figure, or the gradient system.
-
-   The card follows the theme like everything else. The brand colours are
-   sampled from the institutions' own artwork; the dark-theme variants are the
-   SAME hue and saturation with lightness raised until they clear contrast,
-   because the measured originals fall to 1.28:1 (UCL) and 1.90:1 (Leiden) on
-   the dark plane. */
-.inst {
-  --ucl-name: #361A54;    /* 14.09:1 on the light surface */
-  --ucl-rule: #9A3BFF;    /* measured primary; 4.54:1 light, 3.98:1 dark */
-  --leiden-name: #014189; /* 9.53:1 on the light surface */
-  --leiden-rule: #014189;
-  background: var(--surface);
-  color: var(--ink-2);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--line-2);
-  border-radius: 0 6px 6px 0;
-  padding: var(--s4);
-  margin: var(--s4) 0;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .inst {
-    --ucl-name: #A54FFF;    /* 4.62:1 on the dark surface */
-    --leiden-name: #0278FD; /* 4.57:1 */
-    --leiden-rule: #0278FD;
-  }
-}
-:root[data-theme="dark"] .inst {
-  --ucl-name: #A54FFF;
-  --leiden-name: #0278FD;
-  --leiden-rule: #0278FD;
-}
-.inst--ucl { border-left-color: var(--ucl-rule); }
-.inst--leiden { border-left-color: var(--leiden-rule); }
-.inst__name { font-weight: 600; font-size: var(--fs-h3); display: block; letter-spacing: -0.018em; }
-.inst--ucl .inst__name { color: var(--ucl-name); }
-.inst--leiden .inst__name { color: var(--leiden-name); }
-.inst__meta {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  display: block;
-  margin: var(--s1) 0 var(--s2);
-}
-.inst p { color: var(--ink-2); margin: 0 0 var(--s2); max-width: 54ch; }
-.inst p:last-child { margin-bottom: 0; }
-.inst--ucl a { color: var(--ucl-name); }
-.inst--leiden a { color: var(--leiden-name); }
-.inst strong, .inst b, .inst em { color: var(--ink); }
-
-/* No chip and no border: the marks themselves theme. The UCL logo is inlined so
-   its two fills read the same tokens as the card. The Leiden seal is
-   effectively monochrome, so a page-driven filter lifts it on dark — and
-   because the filter lives in this stylesheet it follows the manual theme
-   toggle, which a variant file selected by prefers-color-scheme could not. */
-.inst__mark { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s3); }
-.inst__mark img { display: block; height: auto; }
-.inst__logo { display: block; width: 132px; height: auto; }
-.inst__seal { display: block; width: 42px; height: auto; }
-.inst--ucl .inst__mark img { width: 132px; }
-.inst--leiden .inst__mark img { width: 46px; }
-@media (max-width: 30rem) {
-  .inst__logo { width: 108px; }
-  .inst--ucl .inst__mark img { width: 108px; }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .inst__seal { filter: brightness(1.95) saturate(0.95); }
-}
-:root[data-theme="dark"] .inst__seal { filter: brightness(1.95) saturate(0.95); }
-
-/* ---------- chrome added by script ---------- */
-
-/* The theme toggle and the notebook sort buttons are the same control: a mono
-   pill that script adds and that is simply absent without it. One rule, so the
-   two cannot drift apart. */
-
-.progress {
-  position: fixed; top: 0; left: 0; height: 2px; width: 0;
-  background: var(--accent);
-  z-index: 60; transition: width .1s linear;
-}
-@media (prefers-reduced-motion: reduce) { .progress { transition: none; } }
-
-/* chart tooltip, built from the data table already in the DOM */
-.tip {
-  position: fixed; z-index: 70; pointer-events: none;
-  background: var(--surface); color: var(--ink);
-  border: 1px solid var(--line-2); border-radius: 6px;
-  box-shadow: var(--e2);
-  font-family: var(--mono); font-size: var(--fs-xs);
-  padding: var(--s2); max-width: 20rem;
-}
-.tip b { color: var(--ink); }
-
-/* Repository mark. Sized in em so it tracks whatever type it sits in, and
-   painted with currentColor so it inherits the link — the source file ships a
-   hardcoded near-black fill, which would vanish on the dark plane (§16). */
-.gh {
-  width: 1em; height: 1em;
-  vertical-align: -0.13em;
-  margin-right: .45em;
-  flex: none;
-}
-
-/* ---------- micro-interactions ---------- */
-
-a:not(.card):not(.nav__home):not(.nav a):not(.work__row) {
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  transition: text-decoration-color .15s ease;
-}
-a:not(.card):not(.nav__home):not(.work__row):hover { text-decoration-color: currentColor; }
-details > .inner { animation: disclose .22s ease; }
-@keyframes disclose { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
-
-/* ---------- motion ----------
-   Reveals are opt-in and applied by script. Nothing is hidden by CSS alone, so
-   a failed observer, a slow frame or a blocked app.js can never cost the reader
-   content — the worst case is that a section simply appears without animating. */
-.reveal { opacity: 1; }
-html.js .reveal.pending { opacity: 0; transform: translateY(8px); }
-html.js .reveal { transition: opacity .5s ease, transform .5s ease; }
-
-@keyframes pulse { 0% { opacity: 0; } 12% { opacity: .9; } 60% { opacity: .9; } 100% { opacity: 0; } }
-svg .pulse { animation: pulse 4.5s ease-in-out infinite; }
+.motif { display: block; width: 100%; height: 25px; color: var(--line-2); border-bottom: 1px solid; }
+.foot { padding: 0 0 var(--s5); margin-top: var(--s4); }
+.foot .row { padding-top: var(--s4); }
+.foot h2, .foot .label { font: 400 var(--fs-sm)/1.5 var(--mono); letter-spacing: 0; color: var(--ink-3); margin: 0; }
+.foot ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); list-style: none; margin: 0; padding: 0; }
+.foot li { max-width: none; }
+.contact { font: 400 1.19rem/1.5 var(--serif); }
+.foot .contact + .quiet { margin-top: var(--s4); }
+.quiet { font-size: var(--fs-sm); }
+.quiet a { color: var(--ink-3); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-    scroll-behavior: auto !important;
-  }
-  html.js .reveal.pending { opacity: 1 !important; transform: none !important; }
-  details > .inner { animation: none; }
-  svg .pulse { animation: none; opacity: 0; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-
-@media (forced-colors: active) {
-  .card, .callout, .term, .inst { border: 1px solid CanvasText; box-shadow: none; }
-  .work__row { border-bottom: 1px solid CanvasText; }
-  .domain { border-left-color: CanvasText; }
-  .nav { backdrop-filter: none; }
-}
-
-/* ---------- print ---------- */
 
 @media print {
-  .nav, .foot, .no-print, .field, .pager, .progress { display: none; }
-  /* a printed page carries everything, including collapsed detail */
-  details { border-top: none; }
+  .nav, .foot, .no-print, .pager, .logo, .gh-mark { display: none !important; }
   details > summary { display: none; }
   details > .inner { display: block !important; }
-  dfn { border-bottom: none; }
   body { background: #fff; color: #000; font-size: 9.5pt; line-height: 1.38; }
   h1, h2, h3 { color: #000; }
-  h1 { font-size: 19pt; }
+  h1 { font-size: 21pt; }
   a { color: #000; text-decoration: none; }
   p, li { max-width: none; }
   .wrap { max-width: none; padding: 0; }
-  .head { padding: 0 0 var(--s1); border-bottom: none; }
-  .standfirst { font-size: 10.5pt; }
-  .section, .entry { padding: var(--s2) 0; border-top: 1px solid #bbb; }
-  .rail { display: block; }
-  .rail__label { position: static; }
+  .head { padding: 0 0 var(--s1); }
+  .head > .wrap, .rail { display: block; }
+  .standfirst { font-size: 11pt; max-width: none; margin-bottom: var(--s1); }
+  .head .meta { line-height: 1.5; margin-bottom: var(--s1); }
+  .section > .wrap { padding-bottom: var(--s2); }
+  .section > .wrap::before { border-top-color: #bbb; margin-bottom: var(--s2); }
+  .rail__label { position: static; break-after: avoid; }
+  .cv-item h3 { font-size: 12pt; }
   .cv-item { break-inside: avoid; margin: var(--s2) 0; }
   @page { margin: 12mm; }
 }
-
-.theme-toggle {
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  background: transparent;
-  color: var(--ink-3);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: .35em .85em;
-  cursor: pointer;
-  transition: border-color .18s ease, color .18s ease;
-}
-.theme-toggle:hover { border-color: var(--line-2); color: var(--ink); }

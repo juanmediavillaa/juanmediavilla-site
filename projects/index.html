@@ -3,32 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Projects — Juan Mediavilla</title>
-<meta name="description" content="Research systems, a fund-accounting terminal, a data product, and two shipped products wound down — each with its result, including the negative ones.">
+<meta name="description" content="Research systems, a fund-accounting terminal, a data product, and two products wound down — each with its result, including the negative ones.">
 <link rel="canonical" href="https://juanmediavilla.com/projects/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://juanmediavilla.com/projects/">
 <meta property="og:title" content="Projects — Juan Mediavilla">
-<meta property="og:description" content="Research systems, a fund-accounting terminal, a data product, and two shipped products wound down — each with its result, including the negative ones.">
+<meta property="og:description" content="Research systems, a fund-accounting terminal, a data product, and two products wound down — each with its result, including the negative ones.">
 <meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=2b446d7f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../index.html">Juan Mediavilla</a>
-    <a href="../projects/index.html" aria-current="page">Projects</a>
-    <a href="../research/index.html">Research</a>
-    <a href="../notes/index.html">Notes</a>
-    <a href="../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../index.html">Home</a>
+    <a href="../building/index.html" aria-current="true">Building</a>
+    <a href="../reading/index.html">Reading</a>
+    <a href="../thinking/index.html">Thinking</a>
     <a href="../about/index.html">About</a>
-    <span data-theme-slot></span>
   </div>
 </nav>
 
@@ -39,10 +38,9 @@
     <p class="eyebrow">Projects</p>
     <h1>What I have built, and what it returned</h1>
     <p class="standfirst">
-      Each entry opens in plain language, states what was hard, and reports what it found —
-      including when the answer was that there was nothing there. The technical version is one
-      click below it. Source repositories are private and are not linked, apart from the three that
-      are open source, which you can read in full.
+      Each entry starts in plain language and says what I found, including when there was nothing
+      there. The technical version is one click below. Most of the code is private; the three
+      open-source repositories are linked, and you can read them in full.
     </p>
   </div>
 </header>
@@ -51,60 +49,83 @@
   <div class="wrap">
     <div class="rail">
       <div class="rail__label">
-        <p class="eyebrow">Case studies</p>
-        <p class="meta">Four builds.<br>Each has its own page.</p>
+        <p class="eyebrow">Projects</p>
+        <p class="meta">Nine projects.<br>Each has its own page.</p>
       </div>
       <div class="rail__body">
-        <h2>Built end to end, then measured</h2>
+        <h2>Each one, with its best finding</h2>
         <div class="work">
-          <div class="work__row" id="prediction-market-system">
+          <div class="work__row">
             <span class="work__num">01</span>
             <span class="work__main">
-              <h3><a class="work__link" href="prediction-market/index.html">Prediction-market research and trading system</a></h3>
-              <span class="work__sum">A 24/7 platform that watches <a href="../glossary/index.html#prediction-market"><dfn>prediction
-      markets</dfn></a> continuously, and the machine-learning and evaluation stack built on top of
-      it.</span>
+              <h3><a class="work__link" href="omina/index.html">Omina</a></h3>
+              <span class="work__sum">A free UK forecasting game I built and run. Members trade only with each other, and a season score pulls a lucky streak toward zero.</span>
             </span>
-            <span class="work__stat">718<br>~1.05 TB</span>
+            <span class="work__stat">live<br>since Oct 2026</span>
           </div>
-          <div class="work__row" id="wallet-intelligence">
+          <div class="work__row">
             <span class="work__num">02</span>
             <span class="work__main">
-              <h3><a class="work__link" href="wallet-intelligence/index.html">Wallet-intelligence and manipulation-detection engine</a></h3>
-              <span class="work__sum">A three-tier scoring engine that traces on-chain funding up to three hops and flags
-      coordinated clusters of accounts across daily scans of the 200 busiest markets.</span>
+              <h3><a class="work__link" href="agent-research-programme/index.html">agent-research-protocol</a></h3>
+              <span class="work__sum">A public protocol for running research through AI agents. Three of the seven catches that changed a result came from a reader with no stake.</span>
             </span>
-            <span class="work__stat">3<br>3 hops</span>
+            <span class="work__stat">open source<br>MIT</span>
           </div>
-          <div class="work__row" id="fund-terminal">
+          <div class="work__row">
             <span class="work__num">03</span>
             <span class="work__main">
+              <h3><a class="work__link" href="ai-forecasters/index.html">AI forecasters that can’t see the price</a></h3>
+              <span class="work__sum">Ten AI passes forecast each market every night, with 39 betting sites blocked. No scores yet. I fix the analysis plan first.</span>
+            </span>
+            <span class="work__stat">running<br>0 scored</span>
+          </div>
+          <div class="work__row">
+            <span class="work__num">04</span>
+            <span class="work__main">
+              <h3><a class="work__link" href="../research/msc/index.html">MSc dissertation: the timing of repricing</a></h3>
+              <span class="work__sum">Models with three to six parameters closed 90.8% of the gap to the best neural network on a held-out test split.</span>
+            </span>
+            <span class="work__stat">318 markets<br>2026</span>
+          </div>
+          <div class="work__row">
+            <span class="work__num">05</span>
+            <span class="work__main">
+              <h3><a class="work__link" href="prediction-market/index.html">Prediction-market research system</a></h3>
+              <span class="work__sum">Records every order-book change for the 250 most active markets and logs every gap. Prices beat a simple rule, and no trading pattern I tested survived.</span>
+            </span>
+            <span class="work__stat">250 markets<br>2.4 GB/day</span>
+          </div>
+          <div class="work__row">
+            <span class="work__num">06</span>
+            <span class="work__main">
+              <h3><a class="work__link" href="wallet-intelligence/index.html">Wallet-intelligence engine</a></h3>
+              <span class="work__sum">Traces on-chain funding up to three hops and uses its strongest label only when three lines of evidence agree.</span>
+            </span>
+            <span class="work__stat">3 tiers<br>97 tests</span>
+          </div>
+          <div class="work__row">
+            <span class="work__num">07</span>
+            <span class="work__main">
               <h3><a class="work__link" href="fund-terminal/index.html">Fund-accounting terminal</a></h3>
-              <span class="work__sum">An open-source terminal for running a small fund on
-      <a href="../glossary/index.html#nav"><dfn>NAV</dfn></a> unit accounting — which refuses to
-      write a fund value when a price is missing rather than record one it cannot stand
-      behind.</span>
+              <span class="work__sum">Open-source NAV unit accounting. It won’t write a fund value while any price is missing.</span>
             </span>
             <span class="work__stat">MIT<br>Jul 2025</span>
           </div>
-          <div class="work__row" id="data-portal">
-            <span class="work__num">04</span>
+          <div class="work__row">
+            <span class="work__num">08</span>
             <span class="work__main">
               <h3><a class="work__link" href="data-portal/index.html">Market-data portal</a></h3>
-              <span class="work__sum">Productised a seven-stream, ~1.05 TB archive into a documented, DOI-versioned dataset with a
-      costed delivery architecture — and engineered provenance enforcement into the build.</span>
+              <span class="work__sum">A documented dataset site with a build gate that keeps internal material out of the public output.</span>
             </span>
-            <span class="work__stat">7<br>~1.05 TB</span>
+            <span class="work__stat">7 streams<br>Jul 2026</span>
           </div>
-          <div class="work__row" id="agent-research-programme">
-            <span class="work__num">05</span>
+          <div class="work__row">
+            <span class="work__num">09</span>
             <span class="work__main">
-              <h3><a class="work__link" href="agent-research-programme/index.html">Measuring an agent orchestration pattern</a></h3>
-              <span class="work__sum">A pattern for running AI agents on research work, measured over four weeks against
-      synthetic datasets built with a known true answer and a trap planted in each — including the
-      prediction written in advance that turned out wrong.</span>
+              <h3><a class="work__link" href="../research/bsc/index.html">BSc thesis: self-supervised activity recognition</a></h3>
+              <span class="work__sum">Six models from 0.880 to 0.843, and a Friedman test could not tell them apart.</span>
             </span>
-            <span class="work__stat">7<br>94.6%</span>
+            <span class="work__stat">6 models<br>2025</span>
           </div>
         </div>
       </div>
@@ -112,69 +133,27 @@
   </div>
 </section>
 
-<article class="section" id="agent-research-protocol">
-  <div class="wrap">
-    <div class="rail">
-      <div class="rail__label">
-        <p class="eyebrow">Open source</p>
-        <p class="entry__meta">Public · MIT · shell scripts, subagent definitions and git hooks</p>
-      </div>
-      <div class="rail__body">
-        <h2>agent-research-protocol</h2>
-        <p class="oneline">The pattern I run agents under, published together with the measurement of which
-      parts of it caught anything.</p>
-<div class="plain">
-      <p>
-        The written contract, packaged so that someone else can run it. Every criterion starts at
-        <span class="mono">fail</span> and only moves on a citation that resolves; the grader is a
-        read-only subagent that never saw the work being produced and cannot fix what it finds; and
-        a pre-commit hook refuses the commit rather than trusting an agent to behave.
-      </p>
-      <p>
-        What makes it worth reading is not the machinery. It is what happened when I measured that
-        machinery across seven projects: the installed checks refused one thing, work grading
-        itself caught nothing, and the largest single share of the catches that changed a result
-        came from a reader with no stake in it. The repository opens with that rather than with a
-        feature list, and says first, and at length, that seven runs by one operator on one machine
-        cannot settle it.
-        <a href="https://github.com/juanmediavillaa/agent-research-protocol"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" fill="currentColor"/></svg>agent-research-protocol on GitHub</a>.
-      </p>
-      <p>
-        It supersedes <span class="mono">default-fail</span>, which stays public because the
-        instrument write-ups are in it and nowhere else: a claim-checker whose number mask deleted
-        every decimal it existed to check, a quality gate that passed four fabricated summaries and
-        failed the clean one. <a href="../how-i-work/index.html">How I work</a> has that story;
-        <a href="https://github.com/juanmediavillaa/default-fail"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" fill="currentColor"/></svg>the default-fail repository</a> has the detail.
-      </p>
-    </div>
-      </div>
-    </div>
-  </div>
-</article>
-
 <article class="section" id="wound-down">
   <div class="wrap">
     <div class="rail">
-      <div class="rail__label"><p class="eyebrow">Shipped, then wound down</p></div>
+      <div class="rail__label"><p class="eyebrow">Wound down</p></div>
       <div class="rail__body">
-        <h2>Two products, shipped</h2>
-        <p class="oneline">Two products I designed, built and shipped to real users, and the specific external
-      constraints that ended each one.</p>
+        <h2>Two earlier products</h2>
+        <p class="oneline">One ran live on its own domain; the other was a working prototype. ResolveIt was the
+      five-person venture from my TU Delft minor and ended with the minor; Alphatrack ran for friends
+      and family and stopped on the cost of market-data feeds.</p>
 <div class="plain">
       <p>
-        <strong>ResolveIt</strong> was a five-person university course project; I built the web
-        application on my own. It let someone in debt gather what they owed in one place and receive
-        an automatically generated repayment plan. The plan generation worked end to end. It had
-        zero users and zero revenue and never left prototype stage. What stopped it was not the
-        software: making it real required every creditor to agree to release a person's debt data,
-        plus data-protection clearance on top. That is a permissions problem, and no amount of
-        engineering solves it.
+        <strong>ResolveIt</strong> let someone in debt gather what they owed in one place and get an
+        automatically generated repayment plan. I built the web application on my own, and the plan
+        generation worked end to end. Going further needed every creditor to agree to release a
+        person’s debt data, plus data-protection clearance. That was a permissions problem, not an
+        engineering one.
       </p>
       <p>
-        <strong>Alphatrack</strong> was a solo side project, deployed on its own domain and working
-        end to end for equities. Signups were limited to friends and family; there was no revenue and
-        I never got as far as charging. It stopped because good market data is expensive, and the
-        paid feeds it needed to cover more than equities cost more than a student budget allows.
+        <strong>Alphatrack</strong> was a solo side project on its own domain. It worked end to end for
+        equities, and friends and family used it. Covering more than equities needed paid market-data
+        feeds, and their cost is what stopped it.
       </p>
     </div>
 
@@ -182,51 +161,15 @@
       <summary>The technical version</summary>
       <div class="inner">
         <div class="finding">
-          <p class="finding__sign">ResolveIt — stalled on the data problem, not the build</p>
-          <p>
-            A five-person TU Delft course final project; I solo-developed the web application. Plan
-            generation worked end to end; the negotiation tool was scoped but never built.
-            <strong>Zero users, zero revenue</strong> — it never left MVP. What stopped it was a
-            permissioned two-sided data problem: every creditor had to agree to release debtor data,
-            on top of data-privacy clearance.
-          </p>
+          <p class="finding__sign">ResolveIt</p>
           <p class="method"><b>Stack</b> — React, Express, OpenAI.</p>
         </div>
         <div class="finding">
-          <p class="finding__sign">Alphatrack — stopped on data cost</p>
-          <p>
-            A solo side product, deployed on its own domain and working end to end for equities.
-            Signups were limited to friends and family; there was <strong>no revenue and
-            monetisation was never reached</strong>. It stopped because quality market data is
-            paywalled and the paid APIs it needed exceeded a student budget.
-          </p>
+          <p class="finding__sign">Alphatrack</p>
           <p class="method"><b>Stack</b> — Next.js, React, Supabase, Tailwind.</p>
         </div>
       </div>
     </details>
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="section" id="ai4mde">
-  <div class="wrap">
-    <div class="rail">
-      <div class="rail__label"><p class="eyebrow">Contribution</p><p class="entry__meta">May – June 2026 · 10 of 354 commits in a ~7-contributor codebase</p></div>
-      <div class="rail__body">
-        <h2>AI4MDE Studio</h2>
-        <p class="oneline">Contributed to an open-source platform that generates working Django applications from UML
-      (unified modelling language) diagrams, inside a seven-contributor codebase with automated
-      quality gates.</p>
-<div class="plain">
-      <p>
-        The project turns diagrams describing a system's structure into working application code. My
-        share is about three per cent of its history, so this is not my project and is not presented
-        as one. What it demonstrates is fitting into an existing codebase with automated quality
-        checks already in place and a review process to satisfy — which is what most professional
-        work actually looks like.
-      </p>
-    </div>
       </div>
     </div>
   </div>
@@ -239,9 +182,9 @@
       <div class="rail__body">
         <h2>Research write-ups</h2>
         <p>
-          The two theses are written up in full on the research pages: a point-process model of
-          when prediction markets move, and a six-architecture benchmark of self-supervised models
-          for activity recognition.
+          Both theses are written up in full on the research pages. One is a point-process model of
+          when prediction markets move; the other benchmarks six self-supervised architectures for
+          activity recognition.
         </p>
         <p><a href="../research/index.html">Research&nbsp;→</a></p>
       </div>
@@ -251,11 +194,22 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../index.html">Home</a> · <a href="../projects/index.html">Projects</a> · <a href="../research/index.html">Research</a> · <a href="../notes/index.html">Notes</a> · <a href="../how-i-work/index.html">How I Work</a> · <a href="../about/index.html">About</a> · <a href="../cv/index.html">CV</a> · <a href="../glossary/index.html">Glossary</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../cv/index.html">CV</a></li>
+        <li><a href="../research/index.html">Research</a></li>
+        <li><a href="../projects/index.html">Case studies</a></li>
+        <li><a href="../how-i-work/index.html">How I work</a></li>
+        <li><a href="../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
-<script src="../app.js"></script>
 </body>
 </html>

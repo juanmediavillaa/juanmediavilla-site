@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Omina — Juan Mediavilla</title>
+<meta name="description" content="Omina, a free UK forecasting game I built and run: members trade Yes and No shares with each other for points, and a season score rewards being right.">
+<link rel="canonical" href="https://juanmediavilla.com/projects/omina/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juanmediavilla.com/projects/omina/">
+<meta property="og:title" content="Omina — Juan Mediavilla">
+<meta property="og:description" content="Omina, a free UK forecasting game I built and run: members trade Yes and No shares with each other for points, and a season score rewards being right.">
+<meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
+<link rel="stylesheet" href="../../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../../index.html">Home</a>
+    <a href="../../building/index.html" aria-current="true">Building</a>
+    <a href="../../reading/index.html">Reading</a>
+    <a href="../../thinking/index.html">Thinking</a>
+    <a href="../../about/index.html">About</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="head">
+  <div class="wrap">
+    <p class="eyebrow">Game · live, in beta</p>
+    <h1>Omina</h1>
+    <p class="standfirst">A free UK forecasting game I built (with AI agents) and run, played for points with no cash value. Members buy and sell Yes and No shares with each other in an order book, and a season score ranks who called things best.</p>
+    <p class="case__meta">October 2026 – present · Season 1, December 2026 · UK residents 18+ · <a href="https://omina.uk">omina.uk</a></p>
+  </div>
+</header>
+
+<article class="essay essay--project">
+  <div class="wrap">
+    <div class="essay__body">
+<p>What would a forecasting game look like if the house never took the other side of a trade, and the table ranked people on how well they judged each call rather than how much they played? Omina is my answer. I like prediction markets and wanted a UK-friendly one.</p>
+<p>It’s a <a href="../../glossary/index.html#prediction-market"><dfn>prediction market</dfn></a> played for points. Each market asks a question with clear rules and a named source. You buy Yes or No shares priced from 0.01 to 0.99 points, and when the market resolves each share of the right outcome pays 1.00 point. Points have no cash value and nothing can be bought, so no money is ever at stake.</p>
+<p>Two design choices carry it. Omina never takes the other side of a trade, so every price comes from a member’s order. And the season score holds back anyone with only a few calls behind them, so a lucky streak can’t top the table and steady judgement can.</p>
+<h2 id="how-it-changed">How it has changed</h2>
+<p>Omina has changed shape as I’ve built it. It started as a sportsbook, with the house setting the odds. It then became a peer-to-peer exchange where members traded with each other and the house took a small commission. Now it’s becoming a forecasting tournament: seasons, scores and private leagues, with AI forecasters to compete against. All of it has been played for points, never money.</p>
+<h2 id="why-it-works">Why the score works</h2>
+<p>Think of restaurant reviews. A new place with two perfect reviews shouldn’t outrank one with hundreds of good ones, so a fair average counts a few neutral reviews into everyone’s total before the real ones. The season score does the same: it averages your results as if you had already made five calls that broke even.</p>
+<p>Your edge on a call is what each share ended up worth minus what you paid. Season Score = 100 × (sum of edges) ÷ (resolved calls + 5). The extra five <a href="../../glossary/index.html#shrinkage"><dfn>pulls new forecasters toward zero</dfn></a>: three calls averaging +40 score +15, and thirty calls averaging +40 score +34.3. You need 10 resolved calls to qualify for prizes, and ties go to the higher average edge, never to chance.<span class="prov">Source: omina.uk/season-score</span></p>
+<p>Ranking on points would reward volume as much as judgement. Ranking on edge asks whether you were right when you disagreed with the crowd. Each market counts as one call, on the side where you hold the most points, so spreading points across both sides doesn’t help.<span class="prov">Source: omina.uk/season-score</span></p>
+<p>Every member starts the season with the same 1,000 points. There are no bonuses or top-ups, and points reset each season, so nobody can buy or carry an advantage in.<span class="prov">Source: omina.uk/how-it-works</span></p>
+<p>Members only ever trade with each other. In the site’s words: “You only ever trade with other members, never with Omina.” So every price on the site comes from a member’s order and reflects what members think.<span class="prov">Source: omina.uk/how-it-works</span></p>
+<h2 id="detail">How it works, in detail</h2>
+<figure>
+<!-- DIAGRAM:dia-omina -->
+<svg width="100%" style="height:428px" role="img" aria-labelledby="dt-dia-omina dd-dia-omina" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-omina">How a call moves through Omina</title>
+  <desc id="dd-dia-omina">A member places an order. Orders are matched by price, then time, between members only. The points for a buy are held in escrow, every movement of points is written to a hash-chained ledger, and markets settle from a named source.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="14%" y="1" width="72%" height="58" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Member</text>
+  <text x="50%" y="46" class="fs" text-anchor="middle">1,000 pts each season</text>
+  <line x1="50%" y1="59" x2="50%" y2="91" class="fl" marker-end="url(#fh)"/>
+  <text x="53%" y="80.0" class="fs" text-anchor="start">order</text>
+  <rect x="14%" y="93" width="72%" height="58" class="fb"/>
+  <text x="50%" y="118" class="ft" text-anchor="middle">Order book</text>
+  <text x="50%" y="138" class="fs" text-anchor="middle">price, then time; members only</text>
+  <line x1="50%" y1="151" x2="50%" y2="183" class="fl" marker-end="url(#fh)"/>
+  <text x="53%" y="172.0" class="fs" text-anchor="start">match</text>
+  <rect x="14%" y="185" width="72%" height="58" class="fb"/>
+  <text x="50%" y="210" class="ft" text-anchor="middle">Escrow</text>
+  <text x="50%" y="230" class="fs" text-anchor="middle">points set aside for the order</text>
+  <line x1="50%" y1="243" x2="50%" y2="275" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="277" width="72%" height="58" class="fb fa"/>
+  <text x="50%" y="302" class="ft" text-anchor="middle">Points ledger</text>
+  <text x="50%" y="322" class="fs" text-anchor="middle">hash-chained, closed list</text>
+  <line x1="50%" y1="335" x2="50%" y2="367" class="fl" marker-end="url(#fh)"/>
+  <text x="53%" y="356.0" class="fs" text-anchor="start">resolve</text>
+  <rect x="14%" y="369" width="72%" height="58" class="fb"/>
+  <text x="50%" y="394" class="ft" text-anchor="middle">Settlement</text>
+  <text x="50%" y="414" class="fs" text-anchor="middle">1 pt per right share</text>
+</svg>
+<!-- /DIAGRAM:dia-omina -->
+<figcaption>One call, from order to settlement. The highlighted box is the ledger: it accepts only a closed list of entries, so points can only move through a market’s escrow and pool.<span class="prov">System design, from omina.uk and the CV</span></figcaption>
+</figure>
+<p>Orders go into an order book, the list of open offers to buy and sell. A market order fills straight away at the best prices on offer, with price protection: a buy never pays more points than its maximum. A limit order waits in the book until it is matched or cancelled.</p>
+<p>Matching goes by price, then by time. A Yes share and a No share always add up to 1.00 point, so a bid for Yes at 0.60 and a bid for No at 0.40 make a complete pair and trade with each other. A member’s own orders never trade against each other.</p>
+<p>The points for a buy are set aside in escrow, held by the market rather than by any member, when the order is placed, and returned if it is cancelled. Escrow only ever holds points, never money. Every movement is written to a hash-chained ledger, where each entry carries a fingerprint of the one before it, so a past entry can’t be changed without breaking the chain. The ledger accepts only a closed list of entry types, and points never go straight from one person to another. When a market resolves from its named source, each right share pays 1.00 point.</p>
+<p>The rules that keep it a game are enforced in code and tested on every build: there is no checkout or purchase anywhere, and payments are switched off in a way that can’t be undone without a legal sign-off.</p>
+<h2 id="scope">Where it stands</h2>
+<p>In beta for UK residents aged 18 and over, with Season 1 from December 2026. Next: AI-run private forecasting leagues.</p>
+<h3>Links</h3>
+<ul><li><a href="https://omina.uk">omina.uk</a></li><li><a href="https://omina.uk/how-it-works">How it works</a></li><li><a href="https://omina.uk/season-score">How the season score works</a></li><li><a href="https://omina.uk/legal/how-we-stay-out-of-gambling">How Omina stays out of gambling</a></li></ul>
+    </div>
+  </div>
+</article>
+
+<div class="wrap"><nav class="pager" aria-label="More projects"><p><span>Previous</span><a href="../../building/index.html">← Building</a></p><p><span>Next</span><a href="../../projects/agent-research-programme/index.html">agent-research-protocol →</a></p></nav></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../../cv/index.html">CV</a></li>
+        <li><a href="../../research/index.html">Research</a></li>
+        <li><a href="../../projects/index.html">Case studies</a></li>
+        <li><a href="../../how-i-work/index.html">How I work</a></li>
+        <li><a href="../../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

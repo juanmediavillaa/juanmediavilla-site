@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>How I Work — Juan Mediavilla</title>
 <meta name="description" content="Agentic systems stated as artifacts rather than claims: one orchestrator, narrow workers, provenance requirements, and guardrails enforced in code.">
 <link rel="canonical" href="https://juanmediavilla.com/how-i-work/">
@@ -13,78 +14,69 @@
 <meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=2b446d7f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../index.html">Juan Mediavilla</a>
-    <a href="../projects/index.html">Projects</a>
-    <a href="../research/index.html">Research</a>
-    <a href="../notes/index.html">Notes</a>
-    <a href="../how-i-work/index.html" aria-current="page">How I Work</a>
-    <a href="../about/index.html">About</a>
-    <span data-theme-slot></span>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../index.html">Home</a>
+    <a href="../building/index.html">Building</a>
+    <a href="../reading/index.html">Reading</a>
+    <a href="../thinking/index.html">Thinking</a>
+    <a href="../about/index.html" aria-current="true">About</a>
   </div>
 </nav>
 
 <main id="main">
 
-<header class="hero">
+<header class="head">
   <div class="wrap">
     <p class="eyebrow">How I work</p>
     <h1>The machine behind the output</h1>
     <p class="standfirst">
-      I ship more than one person should be able to. This page describes the system that makes
-      that possible, and the checks that stop it producing confident nonsense.
+      I ship more than one person should be able to. This page describes the system behind that, and the checks that keep it from producing confident nonsense.
     </p>
   </div>
 </header>
 
-<section class="section reveal">
+<section class="section">
   <div class="wrap">
     <div class="rail">
       <div class="rail__label"><p class="eyebrow">The argument</p></div>
       <div class="rail__body">
 <h2>Anyone can get an agent to write code</h2>
 <p class="plain">
-      An <dfn>agent</dfn>, here, means an AI tool given a task and allowed to act on its own for a
-      while — reading files, writing code, running commands — rather than answering one question at
-      a time. Getting one to produce code is easy; knowing when to believe the result is not, and
-      that does not come from better prompting. It comes from structure: written contracts,
-      provenance requirements, limits enforced in code, and independent verification.
+      By an <dfn>agent</dfn> I mean an AI tool that is given a task and left to act on its own for a while. It reads files, writes code and runs commands, instead of answering one question at a time. Getting one to write code is easy. Knowing when to believe what it wrote is hard, and better prompting doesn’t fix that. Structure does. I write the contract down, require a source for every claim, enforce limits in code and have the result checked by something that didn’t produce it.
     </p>
     <p class="plain">
-      What follows is the architecture I run, not a description of best practice.
+      What follows is what I actually run.
     </p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section reveal">
+<section class="section">
   <div class="wrap">
     <div class="rail">
       <div class="rail__label"><p class="eyebrow">Architecture</p></div>
       <div class="rail__body">
 <h2>One orchestrator, many narrow workers</h2>
 <p class="plain">
-      A single orchestrator running the strongest model available holds the plan and makes the
-      judgement calls. It does not do the work. It delegates almost everything, and the reason is
-      the single most important design constraint in the whole system.
+      One orchestrator, on the strongest model available, holds the plan and makes the judgement calls. It doesn’t do the work itself. It hands almost everything off, for a reason that shapes the rest of the system.
     </p>
 
     <figure>
 <!-- DIAGRAM:dia-orchestrator -->
-<svg viewBox="0 0 660 300" role="img" aria-labelledby="dt-dia-orchestrator dd-dia-orchestrator" xmlns="http://www.w3.org/2000/svg">
+<div class="scroll" role="region" aria-label="The orchestrator topology" tabindex="0"><svg viewBox="0 0 660 300" role="img" aria-labelledby="dt-dia-orchestrator dd-dia-orchestrator" xmlns="http://www.w3.org/2000/svg">
   <title id="dt-dia-orchestrator">The orchestrator topology</title>
   <desc id="dd-dia-orchestrator">One orchestrator holds the plan. It delegates reading and implementation to subagents that fan out in parallel, each with its own model tier and permission scope, and returns conclusions rather than file contents.</desc>
   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
+  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--sans);fill:var(--ink-2)}.tm{font:12px var(--sans);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}</style>
   <g><rect x="240" y="14" width="180" height="46" rx="6" class="bx bx1"/><title>owns the plan and the judgement calls; deliberately keeps its own context light</title><text x="330" y="32" class="t" text-anchor="middle" dominant-baseline="middle">orchestrator</text><text x="330" y="48" class="ts" text-anchor="middle" dominant-baseline="middle">strongest model</text></g>
   <g><rect x="20" y="14" width="190" height="46" rx="6" class="bx bx3"/><title>per-repo and per-agent context: structure, conventions, what must never be touched</title><text x="115" y="32" class="t" text-anchor="middle" dominant-baseline="middle">context files</text><text x="115" y="48" class="ts" text-anchor="middle" dominant-baseline="middle">conventions · hard rules</text></g>
   <path d="M212 37 L238 37" class="ar ar1"/>
@@ -100,42 +92,34 @@
   <g><rect x="500" y="116" width="140" height="48" rx="6" class="bx bx1"/><title>verify: fast · read-only</title><text x="570" y="135" class="t" text-anchor="middle" dominant-baseline="middle">verify</text><text x="570" y="151" class="ts" text-anchor="middle" dominant-baseline="middle">fast · read-only</text></g>
   <path d="M330 62 L570 112" class="ar ar1"/>
   <path d="M570 166 L330 208" class="ar ar2"/>
-  <g class="pulse"><circle cx="330" cy="62" r="4" fill="var(--c1)"/></g>
   <g><rect x="240" y="210" width="180" height="42" rx="6" class="bx bx2"/><title>a barrier is used only when a stage genuinely needs every prior result at once</title><text x="330" y="226" class="t" text-anchor="middle" dominant-baseline="middle">barrier</text><text x="330" y="242" class="ts" text-anchor="middle" dominant-baseline="middle">only where earned</text></g>
   <path d="M330 254 L330 274" class="ar ar2"/>
   <g><rect x="240" y="274" width="180" height="22" rx="6" class="bx bx2"/><title>anything irreversible or public stops here</title><text x="330" y="285" class="t" text-anchor="middle" dominant-baseline="middle">human gate → merge</text></g>
-  <text x="20" y="196" class="tm" text-anchor="start">results return as conclusions, not file dumps</text>
-</svg>
+  <text x="20" y="228" class="tm" text-anchor="start">results return as conclusions,</text>
+  <text x="20" y="244" class="tm" text-anchor="start">not file dumps</text>
+</svg></div>
 <!-- /DIAGRAM:dia-orchestrator -->
       <figcaption>
-        <b>What you're looking at:</b> the shape of a run. Context files feed the orchestrator
-        what it needs to know about the repository before it starts. Work fans out to subagents in
-        parallel, each with its own model tier and its own permission scope. Results come back as
-        conclusions rather than file contents, and anything irreversible stops at a human gate.
+        A run. Context files tell the orchestrator what it needs to know about the repository before it starts. Work fans out to subagents in parallel, each with its own model tier and permission scope. They send back conclusions, and anything irreversible stops at a human gate.
         <span class="prov">The architecture as run · hover any box for its scope</span>
       </figcaption>
     </figure>
 
-    <h3>Context discipline is the design constraint, not an optimisation</h3>
+    <h3>Context is the constraint</h3>
     <p class="plain">
-      An agent's attention is finite, and as its context fills, quality degrades
-      <em>gradually and invisibly</em>. No error, no warning, just steadily worse judgement — the
-      one failure mode you cannot catch by watching, so it has to be designed against up front.
+      An agent’s attention is finite. As its context fills, its judgement gets worse <em>gradually and invisibly</em>. There is no error and no warning, so watching won’t catch it. It has to be designed against up front.
     </p>
     <p class="plain">
-      So the orchestrator is instructed to keep its own context light. It delegates reading rather
-      than reading into itself, and subagents return conclusions instead of file dumps. An
-      orchestrator that has absorbed forty files is blunt. One that has absorbed forty summaries
-      is still sharp, and can still hold the whole plan.
+      So I tell the orchestrator to keep its own context light. It delegates the reading, and subagents send back conclusions instead of file dumps. An orchestrator that has absorbed forty files is blunt. One that has absorbed forty summaries is still sharp, and can still hold the whole plan.
     </p>
 
     <figure>
 <!-- DIAGRAM:dia-context -->
-<svg viewBox="0 0 660 240" role="img" aria-labelledby="dt-dia-context dd-dia-context" xmlns="http://www.w3.org/2000/svg">
+<div class="scroll" role="region" aria-label="Context budget over a session" tabindex="0"><svg viewBox="0 0 660 252" role="img" aria-labelledby="dt-dia-context dd-dia-context" xmlns="http://www.w3.org/2000/svg">
   <title id="dt-dia-context">Context budget over a session</title>
   <desc id="dd-dia-context">Conceptual, not measured. An orchestrator that reads everything itself fills its context and degrades; one that delegates reading and receives summaries stays sharp for far longer.</desc>
   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
+  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--sans);fill:var(--ink-2)}.tm{font:12px var(--sans);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}</style>
   <line x1="56" y1="180" x2="620" y2="180" class="ar"/>
   <line x1="56" y1="180" x2="56" y2="30" class="ar"/>
   <path d="M56 180 Q260 50 620 36" fill="none" stroke="var(--c2)" stroke-width="2"/>
@@ -145,55 +129,39 @@
   <text x="50" y="36" class="ts" text-anchor="end">full</text>
   <text x="50" y="180" class="ts" text-anchor="end">empty</text>
   <text x="338.0" y="200" class="ts" text-anchor="middle">session length →</text>
-  <text x="8" y="214" class="t" text-anchor="start">CONCEPTUAL — the shape of the problem, not measured data</text>
-  <text x="8" y="230" class="tm" text-anchor="start">the failure mode is gradual and invisible, so it is designed against up front</text>
-</svg>
+  <text x="8" y="228" class="t" text-anchor="start">CONCEPTUAL — the shape of the problem, not measured data</text>
+  <text x="8" y="245" class="tm" text-anchor="start">the failure mode is gradual and invisible, so it is designed against up front</text>
+</svg></div>
 <!-- /DIAGRAM:dia-context -->
       <figcaption>
-        <b>What you're looking at:</b> the shape of the problem, drawn rather than measured. One
-        curve is an orchestrator that reads everything itself and fills up early; the other
-        delegates reading and stays usable for far longer. This is a conceptual diagram and is
-        labelled as such — there is no dataset behind it, and on this site that distinction
-        matters.
+        The shape of the problem. One orchestrator reads everything itself and fills up early; the other delegates the reading and stays usable far longer.
         <span class="prov">Conceptual · not measured data</span>
       </figcaption>
     </figure>
 
-    <h3>Context files as durable infrastructure</h3>
+    <h3>Context files</h3>
     <p class="plain">
-      An agent that rediscovers a codebase every session wastes most of its budget doing it, so
-      each repository and agent role carries a context file: where things live, the conventions,
-      the hard rules, what must never be touched. The repository-structure map is a maintained
-      artifact, not a byproduct.
+      An agent that rediscovers a codebase every session spends most of its budget doing it. So each repository and each agent role has a context file: where things live, the conventions, the hard rules, what must never be touched. I keep the map of the repository up to date like any other code.
     </p>
     <p class="plain">
-      Two of these are real and public in effect. One is the operating contract for my knowledge
-      base, described below. The other is the rules file in the repository for this website, which
-      carries a table of six figures that were retired as wrong — so that a future agent editing
-      this site cannot quietly reintroduce them. The constraint lives where it will be enforced,
-      not where it will be remembered.
+      Two examples. One is the operating contract for my knowledge base, which I describe below. The other is the content-rules file for this website, and the build audit enforces it on every change. A rule belongs where something checks it.
     </p>
 
     <h3>Dispatch by difficulty</h3>
     <p class="plain">
-      Not every task deserves the strongest model. Renames, greps, boilerplate, mechanical
-      refactors and formatting go to fast cheap models at low reasoning effort. Ordinary
-      implementation goes to the middle tier. The strongest model at the highest effort is
-      reserved for architecture, ambiguous debugging and adversarial review. The orchestrator makes
-      that call per task rather than the whole session running at one setting.
+      Not every task deserves the strongest model. Renames, greps, boilerplate, mechanical refactors and formatting go to fast, cheap models at low reasoning effort. Ordinary implementation goes to the middle tier. I keep the strongest model, at the highest effort, for architecture, ambiguous debugging and adversarial review. The orchestrator decides task by task.
     </p>
     <p class="plain">
-      The economics are not subtle: running everything at maximum is slow and expensive, and a
-      rename does not benefit from deeper reasoning.
+      Running everything at maximum is slow and expensive, and a rename gains nothing from deeper reasoning.
     </p>
 
     <figure>
 <!-- DIAGRAM:dia-dispatch -->
-<svg viewBox="0 0 660 250" role="img" aria-labelledby="dt-dia-dispatch dd-dia-dispatch" xmlns="http://www.w3.org/2000/svg">
+<div class="scroll" role="region" aria-label="The dispatch ladder" tabindex="0"><svg viewBox="0 0 660 250" role="img" aria-labelledby="dt-dia-dispatch dd-dia-dispatch" xmlns="http://www.w3.org/2000/svg">
   <title id="dt-dia-dispatch">The dispatch ladder</title>
   <desc id="dd-dia-dispatch">Task difficulty decides the model tier and the reasoning effort. Mechanical work goes to fast cheap models; the strongest model is reserved for architecture, ambiguous debugging and adversarial review.</desc>
   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
+  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--sans);fill:var(--ink-2)}.tm{font:12px var(--sans);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}</style>
   <g><rect x="8" y="30" width="120" height="46" rx="6" class="bx bx3"/><title>mechanical: renames · greps · formatting · boilerplate</title><text x="68" y="53" class="t" text-anchor="middle" dominant-baseline="middle">mechanical</text></g>
   <text x="140" y="50" class="ts" text-anchor="start">renames · greps · formatting · boilerplate</text>
   <text x="140" y="66" class="t" text-anchor="start">fast model, low effort</text>
@@ -207,44 +175,34 @@
   <text x="140" y="198" class="t" text-anchor="start">strongest model, high effort</text>
   <path d="M130 185 L136 185" class="ar "/>
   <text x="8" y="232" class="tm" text-anchor="start">the orchestrator makes this call per task, not once per session</text>
-</svg>
+</svg></div>
 <!-- /DIAGRAM:dia-dispatch -->
       <figcaption>
-        <b>What you're looking at:</b> which kind of work goes to which tier. The examples on each
-        row are real categories from my own runs, not illustrations.
+        Which kind of work goes to which tier. The examples on each row are real categories from my own runs.
         <span class="prov">Dispatch policy as configured</span>
       </figcaption>
     </figure>
 
-    <h3>Parallelism, with barriers only where they are earned</h3>
+    <h3>Parallel work, and when to wait</h3>
     <p class="plain">
-      Independent work fans out concurrently. The instinct is then to wait for all of it before the
-      next stage, and that instinct is usually wrong. A barrier is only justified when a stage
-      genuinely needs every prior result at once: deduplicating across a complete set, or exiting
-      early because there was nothing to find.
+      Independent work runs at the same time. The instinct is then to wait for all of it before the next stage, and it is usually wrong. Waiting only makes sense when a stage needs every earlier result at once, say to deduplicate across a complete set, or to stop early because there was nothing to find.
     </p>
     <p class="plain">
-      Otherwise the work pipelines, so one item can be in its third stage while another is still
-      in its first. The wall-clock cost is then the slowest single chain rather than the sum of the
-      slowest step in each stage. Where agents would edit the same files, each gets an isolated
-      copy of the repository so they cannot collide.
+      Otherwise the work flows through, so one item can be in its third stage while another is still in its first. The total time is then the slowest single chain, which is shorter than adding up the slowest step in each stage. When two agents would edit the same files, each gets its own copy of the repository.
     </p>
 
     <h3>Permissions scoped per agent</h3>
     <p class="plain">
-      Every agent class gets the narrowest scope that still lets it work. Read-only explorers
-      cannot write. Implementers can write but cannot touch version control. Anything irreversible
-      or public — a push, a deploy, a deletion, a published document — stops at an explicit human
-      gate.
+      Every kind of agent gets the narrowest scope it can work with. Read-only explorers can’t write. Implementers can write but can’t touch version control. Anything irreversible or public, such as a push, a deploy, a deletion or a published document, stops at a human gate.
     </p>
 
     <figure>
 <!-- DIAGRAM:dia-permissions -->
-<svg viewBox="0 0 660 240" role="img" aria-labelledby="dt-dia-permissions dd-dia-permissions" xmlns="http://www.w3.org/2000/svg">
+<div class="scroll" role="region" aria-label="Permissions and gates" tabindex="0"><svg viewBox="0 0 660 240" role="img" aria-labelledby="dt-dia-permissions dd-dia-permissions" xmlns="http://www.w3.org/2000/svg">
   <title id="dt-dia-permissions">Permissions and gates</title>
   <desc id="dd-dia-permissions">Each agent class gets the narrowest scope that lets it work. Anything irreversible or public stops at an explicit human gate.</desc>
   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
+  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--sans);fill:var(--ink-2)}.tm{font:12px var(--sans);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}</style>
   <text x="250" y="26" class="ts" text-anchor="middle">read</text>
   <text x="330" y="26" class="ts" text-anchor="middle">write</text>
   <text x="410" y="26" class="ts" text-anchor="middle">git</text>
@@ -270,83 +228,62 @@
   <text x="410" y="163" class="t" text-anchor="middle">yes</text>
   <text x="500" y="163" class="t" text-anchor="middle">yes</text>
   <rect x="470" y="38" width="60" height="140" rx="6" class="bx bx2 dash"/>
-  <text x="8" y="200" class="tm" text-anchor="start">push · deploy · delete · publish → always a human gate</text>
-  <text x="8" y="218" class="tm" text-anchor="start">this site was built across five rounds on a branch never pushed unreviewed</text>
-</svg>
+  <text x="8" y="200" class="tm" text-anchor="start">the rule: push · deploy · delete · publish → a human gate</text>
+  <text x="8" y="218" class="tm" text-anchor="start">for this site: nothing goes live without my review</text>
+</svg></div>
 <!-- /DIAGRAM:dia-permissions -->
       <figcaption>
-        <b>What you're looking at:</b> what each class of agent may touch, and where the gates sit.
-        The dashed column on the right is the set of actions no agent performs unattended.
+        What each kind of agent may touch, and where the gates sit. The dashed column on the right holds the actions no agent may take unattended.
         <span class="prov">Permission model as configured</span>
       </figcaption>
     </figure>
 
     <p class="pull">
-      This website was built across five rounds on a branch never pushed without my review. Not
-      caution theatre — the control that makes the autonomy safe to grant.
+      The rule for this website is that nothing goes live without my review. That review is what makes it safe to give the agents this much autonomy.
     </p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section reveal">
+<section class="section">
   <div class="wrap">
     <div class="rail">
       <div class="rail__label"><p class="eyebrow">Provenance</p></div>
       <div class="rail__body">
-<h2>Every claim carries its source, and "not found" is a legal answer</h2>
+<h2>Every claim has a source, and “not found” is allowed</h2>
 <p class="plain">
-      Anything the agent writes into my knowledge base is tagged with its source: a dated
-      attribution, a version-control log, a file path. Unconfirmed claims are marked as such.
+      Anything the agent writes into my knowledge base carries its source, whether that is a dated attribution, a commit log or a file path. Unconfirmed claims say so.
     </p>
     <p class="plain">
-      The rule doing the real work is that the agent must never invent a fact, a number or a date,
-      and that <span class="mono">NOT FOUND</span> is a valid and preferred answer. Hallucination
-      is not prompted against; it is designed out by making the absence of a fact something the
-      output format can express.
+      The rule that matters most is that the agent never invents a fact, a number or a date. <span class="mono">NOT FOUND</span> is a valid answer, and the preferred one. I don’t prompt against hallucination. The output format can say that a fact is missing, so the agent never needs to make one up.
     </p>
 
-    <h3>The contract the knowledge base runs under</h3>
+    <h3>The knowledge base’s contract</h3>
     <p class="plain">
-      I produce thought; the agent owns structure. It files, links and propagates, and never asks
-      me where something goes. Autonomy is stated up front as <em>file freely, report after</em>:
-      placement is the agent's call and I veto afterwards. Ambiguous items stay queued rather than
-      placed — an unfiled note is recoverable, a misfiled one vanishes — so the agent is told which
-      way to err. Routing keys on what <em>kind</em> of fact something is rather than its topic,
-      which makes it decidable. Questions are batched to the end and capped at five.
+      I do the thinking and the agent owns the structure. It files, links and propagates, and never asks me where something goes. The contract says <em>file freely, report after</em>, so placement is the agent’s call and I veto afterwards. Ambiguous items wait in a queue instead of being placed, because an unfiled note can be recovered and a misfiled one vanishes. Routing depends on what <em>kind</em> of fact something is, which is decidable in a way that topic isn’t. Questions wait until the end, five at most.
     </p>
     <p class="plain">
-      It also names its own anti-patterns. One tracking file is capped at five rows, because I once
-      over-built a nineteen-item registry with a dashboard and retired it; if it wants to grow, that
-      is a signal to raise with me. The tag vocabulary is closed at five: one that grows without
-      resistance stops separating anything. Blast radius is bounded too — two directories frozen,
-      two files append-only, no version-control access.
+      The contract also names the ways it can go wrong. One tracking file is capped at five rows, and if it needs more, the agent raises it with me. The tag vocabulary is closed at five, because tags that grow freely stop separating anything. Two directories are frozen, two files are append-only, and the agent has no version-control access.
     </p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section reveal">
+<section class="section">
   <div class="wrap">
     <div class="rail">
       <div class="rail__label"><p class="eyebrow">Guardrails</p></div>
       <div class="rail__body">
 <h2>Enforce it in code, because a prompt is a hope</h2>
 <p class="plain">
-      The clearest example is the <a href="../projects/index.html#data-portal">market-data
-      portal</a>. Telling a model not to leak internal material is a hope; a build gate that fails
-      the build when it happens is a guarantee. That gate exists because two real leaks got past an
-      earlier exclusion operating at the rendering layer rather than the build layer.
+      The clearest example is the <a href="../projects/data-portal/index.html">market-data
+      portal</a>. I could tell a model not to leak internal material. Instead, a gate fails the build if anything leaks. It reads the built output, so it sees exactly what would be published.
     </p>
     <p class="plain">
-      That is the strongest claim on this page, and it is the one I went and measured. Over four
-      weeks in August 2026 the enforcement described here produced approximately one mechanical
-      refusal across seven projects, while independent reading did the catching — written up, with
-      the numbers and the prediction I got wrong, in
-      <a href="../projects/agent-research-programme/index.html">measuring an agent orchestration
-      pattern</a>.
+      I measured this, across seven runs over four months. Installed checks produced exactly one countable refusal, and agents grading their own work caught nothing. Three of the seven catches that changed a result came from a reader with no stake in the work. The write-up is in
+      <a href="../projects/agent-research-programme/index.html">agent-research-protocol</a>.
     </p>
 
     <p class="code-src">tools/check_no_leaks.mjs — the gate that fails the build</p>
@@ -372,67 +309,42 @@ if (leaks) {
         "Do not guess a partition scheme; confirm it first."
     )</pre>
     <p class="plain">
-      Eight functions in that file raise rather than return. A half-built extractor emitting a
-      plausible sample is worse than one that does not run: the sample is what a buyer checks the
-      dataset against.
+      Eight functions in that file raise an error instead of returning. A buyer checks the dataset against the sample, so a half-built extractor that emits a plausible one is worse than one that doesn’t run.
     </p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section reveal">
+<section class="section">
   <div class="wrap">
     <div class="rail">
       <div class="rail__label"><p class="eyebrow">Acceptance criteria</p></div>
       <div class="rail__body">
 <h2>Decide what counts as success before the run</h2>
 <p class="plain">
-      In the <a href="../research/index.html">research work</a> this is literal
-      <a href="../glossary/index.html#pre-registration"><dfn>pre-registration</dfn></a>: a written
-      specification committed to version control, with a timestamp, before any result exists. It is
-      what let me report that my own model failed its primary test rather than re-cutting the
-      metric until something passed.
+      In my <a href="../research/index.html">research work</a> this means
+      <a href="../glossary/index.html#pre-registration"><dfn>specification freezing</dfn></a>. I commit a written specification to version control, timestamped, before any result exists. That is what lets a null result stand as a finding.
     </p>
     <p class="plain">
-      The same device works on agent output. Decide what done means after seeing the output and you
-      will grade it on whatever it happened to do. This is worth one sentence of context, because
-      it is not obvious from outside: reporting a result that went against you is rare, and the
-      reason is an incentive. When something comes out flat, the quiet option is to adjust the
-      measurement and try again until it looks convincing, and nobody can tell afterwards. Fixing
-      the target in advance removes that option.
+      The same works on agent output. Decide what done means after seeing the output, and you will grade it on whatever it happened to do. In research, when a result comes out flat, the quiet option is to adjust the measurement and try again until it looks convincing, and nobody can tell afterwards. Fixing the target in advance takes that option away.
     </p>
 
     <h3>Fan out, then reconcile</h3>
     <p class="plain">
-      I surveyed 53 project directories across parallel agents, each entry recording the surveying
-      agent, a confidence rating, and a flag for credentials or personal data. What mattered was
-      the reconciliation afterwards: twelve ambiguities resolved by hand — which checkout was
-      current, whether two repositories were one project, three similarly-named directories that
-      proved unrelated. Fan-out is the cheap half; skipping reconciliation is how you get a
-      confident, internally inconsistent answer.
+      I surveyed 53 project directories with parallel agents. Each entry recorded which agent surveyed it, a confidence rating, and a flag for credentials or personal data. The part that mattered came afterwards. I resolved twelve ambiguities by hand: which checkout was current, whether two repositories were one project, and three similarly named directories that turned out to be unrelated. Fanning out is the cheap half. Skip the reconciliation and you get a confident answer that contradicts itself.
     </p>
 
-    <h3>Propagation, not filing</h3>
+    <h3>Checking against the record</h3>
     <p class="plain">
-      The agent's real task is checking new facts against what is already recorded. Two catches,
-      both against me.
+      The agent’s real job is to check each new fact against what is already recorded. When a new claim contradicts an old one, it flags the conflict instead of filing the new claim next to the old.
     </p>
-    <div class="finding">
-      <p class="finding__sign">Overstatement caught, corrected downward</p>
-      <p>
-        A build inventory claimed two founded ventures. Checking found that one was a five-person
-        university course project and the other a solo side product with no revenue. Both CV
-        bullets were rewritten downward, and both now read that way on
-        <a href="../projects/index.html#wound-down">this site</a>.
-      </p>
-    </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section reveal">
+<section class="section">
   <div class="wrap">
     <div class="rail">
       <div class="rail__label">
@@ -442,120 +354,36 @@ if (leaks) {
       <div class="rail__body">
 <h2>Gates that refuse an unproven claim</h2>
 <p class="plain">
-      The contract above is written down and published rather than re-improvised per task. The
-      current version is <span class="mono">agent-research-protocol</span> — criteria files,
-      subagent definition files, git hooks and shell scripts, nothing that imports anything and no
-      supervisor process. Every criterion starts at <span class="mono">fail</span>, and only a
-      citation that <em>resolves</em> moves it: a <span class="mono">file:line</span> I can open,
-      or a command with its real output. The grader is read-only, works from a context that never
-      saw the work being produced, and cannot fix what it finds. Until the hooks are installed none
-      of it is enforced, and the repository says so in those words rather than implying otherwise.
+      I’ve written this contract down and published it as <span class="mono">agent-research-protocol</span>. It is criteria files, subagent definitions, git hooks and shell scripts. Nothing imports anything, and there is no supervisor process. Every criterion starts at <span class="mono">fail</span>. Only a citation that <em>resolves</em> moves it, meaning a <span class="mono">file:line</span> I can open or a command with its real output. The grader is read-only and works from a context that never saw the work being made. It can’t fix what it finds.
     </p>
-    <p class="plain">
-      The part worth reading is not the workflow, though. It is that the instruments get tested
-      too. A claim-checker I had written to catch fabricated numbers returned
-      <span class="mono">ok</span> on the exact fabrication it was built to catch: its mask for
-      version-like tokens was <span class="mono">\d+\.\d+</span>, which also matches
-      <span class="mono">0.66</span> and <span class="mono">0.001</span> — every p-value in the
-      corpus. Masked tokens are stripped before comparison, so it deleted the entire class of
-      number it existed to check, then reported success having examined nothing. It printed
-      <span class="mono">tokens it checked: []</span>, which nobody read.
-    </p>
-    <p class="plain">
-      That one is written up with the rest, including the gates found broken while the proof suite
-      was still green, in <a href="https://github.com/juanmediavillaa/default-fail">default-fail</a>
-      — the superseded predecessor, where those instruments were built and where their write-ups
-      stayed. The successor keeps the practices and carries the measurement instead: run across
-      seven projects, the machinery on this page produced one refusal from one check and nothing at
-      all from work grading itself, and the largest single share of the catches that changed a
-      result came from a reader with no stake in the work. It says first, and at length, that seven
-      runs by one operator cannot settle that. Neither repository's detail is reproduced here.
-    </p>
-    <p><a href="https://github.com/juanmediavillaa/agent-research-protocol"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" fill="currentColor"/></svg>agent-research-protocol on GitHub&nbsp;→</a></p>
+    <p><a href="https://github.com/juanmediavillaa/agent-research-protocol"><svg class="gh" viewBox="0 0 98 96" aria-hidden="true" focusable="false"><path fill="currentColor" d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z"/></svg>agent-research-protocol on GitHub&nbsp;→</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section reveal">
-  <div class="wrap">
-    <div class="rail">
-      <div class="rail__label"><p class="eyebrow">Case study</p></div>
-      <div class="rail__body">
-<h2>This website, and the six errors the pipeline caught</h2>
-<p class="plain">
-      This site was built by the system described above, across five rounds. The point of the list
-      below is not that the agent was right — it is that these were found, by checks that existed
-      before the work started.
-    </p>
-
-    <ul class="plain">
-      <li>
-        <strong>A verification harness that lied.</strong> The mobile-overflow check reported
-        failures that were not real, because headless Chrome on Windows clamps the window size and
-        crops the screenshot instead of reflowing the page. Rebuilt on the browser's debugging
-        protocol so the viewport is genuinely emulated.
-      </li>
-      <li>
-        <strong>Five of eight figures silently broken.</strong> The chart generator emitted
-        unclosed elements — harmless while the markup sat inside a page, fatal once the same file
-        was loaded as an image and parsed strictly. Caught in a dark-mode screenshot showing alt
-        text where a chart should have been. The generator now validates every figure before
-        writing it.
-      </li>
-      <li>
-        <strong>Identifiers leaking on an embargoed page.</strong> Shortened market identifiers are
-        effectively unique within the corpus, so publishing them alongside per-market statistics
-        would have identified specific markets. Pseudonymised, and the page now forbids pasting the
-        raw documents in.
-      </li>
-      <li>
-        <strong>A contrast failure no amount of tuning could fix.</strong> A colour-shaded table
-        could not hold legible text in both light and dark themes at any shade. Replaced with a
-        value-and-bar encoding at 18:1.
-      </li>
-      <li>
-        <strong>Two numbers that disagreed.</strong> Prose said one figure was 27 times another;
-        the published data divided to 28. One had been computed on averages and the other on
-        medians. A reader could have checked it in seconds.
-      </li>
-      <li>
-        <strong>Content hidden behind JavaScript.</strong> A scroll animation hid every below-fold
-        section and handed visibility back via script — what the rules forbid. Caught by the check
-        that loads every page with scripting disabled.
-      </li>
-    </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section reveal">
+<section class="section">
   <div class="wrap">
     <div class="rail">
       <div class="rail__label"><p class="eyebrow">Verification</p></div>
       <div class="rail__body">
 <h2>Check what the agent says it did</h2>
 <p class="plain">
-      Gates run before anything merges: contrast across every colour pair in both themes, layout at
-      two widths, prohibited-content sweeps, and idempotence checks on every generator so a stale
-      figure is detectable rather than silent. The agent proposes; I merge.
+      Before anything merges, gates check contrast on every colour pair, layout at four widths and prohibited content, and an idempotence check on each generator catches a stale figure. The agent proposes; I merge.
     </p>
     <p class="plain">
-      Just as important, the agent reports what it did <em>not</em> verify: no Lighthouse score
-      appears on this site, because Lighthouse was never run.
+      This website is built the same way. One check loads every page with scripting turned off. When a scroll animation hid the sections below the fold until a script revealed them, that check caught it.
+    </p>
+    <p class="plain">
+      The agent also reports what it did <em>not</em> verify, so an unchecked claim shows up as unchecked.
     </p>
 
-    <h3>Where I am taking it next</h3>
+    <h3>What I’m building next</h3>
     <div class="callout">
       <p>
-        <strong>Planned, not built.</strong> The next piece is a knowledge graph agents can navigate
-        instead of searching: entities and relationships across repositories and notes, so an agent
-        asks what depends on a thing and traverses to the answer rather than grepping and hoping.
-      </p>
-      <p>
-        It does not exist yet. I am labelling it that way deliberately — a page arguing for
-        trustworthy process that overstated its own maturity would refute itself.
+        A knowledge graph agents can navigate instead of searching. It holds the entities and
+        relationships across repositories and notes, so an agent can ask what depends on a thing and
+        follow the links to the answer.
       </p>
     </div>
       </div>
@@ -565,11 +393,22 @@ if (leaks) {
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../index.html">Home</a> · <a href="../projects/index.html">Projects</a> · <a href="../research/index.html">Research</a> · <a href="../notes/index.html">Notes</a> · <a href="../how-i-work/index.html">How I Work</a> · <a href="../about/index.html">About</a> · <a href="../cv/index.html">CV</a> · <a href="../glossary/index.html">Glossary</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../cv/index.html">CV</a></li>
+        <li><a href="../research/index.html">Research</a></li>
+        <li><a href="../projects/index.html">Case studies</a></li>
+        <li><a href="../how-i-work/index.html">How I work</a></li>
+        <li><a href="../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
-<script src="../app.js"></script>
 </body>
 </html>

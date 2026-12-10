@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Shared machinery for the generated sections — /notebook and /books.
+"""Shared machinery for the generated pages, and the shell every page wears.
 
-Both are the same shape: one markdown file per item, front matter for the facts,
-a small prose subset for the body, and a page shell identical to the hand-written
-pages. Everything both need lives here so the two generators cannot drift apart —
-in particular the nav, which is repeated on 22 pages and is exactly the kind of
-thing that goes stale in one place and not the others.
+The menu, the footer and the tab icon are defined once, here. The generators
+call head() and foot(); tools/sync_shell.py writes the same three into the pages
+that are edited by hand, so a menu change is one edit and one command.
+
+The book pages are one markdown file per book: front matter for the facts and a
+small prose subset for the body. The parsers for both are below.
 
 Standard library only.
 """
 
 from __future__ import annotations
 
+import hashlib
 import html as _html
 import pathlib
 import re
@@ -30,26 +32,53 @@ for _stream in (sys.stdout, sys.stderr):
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 
+# Files whose URLs carry ?v=<hash>. A changed file gets a new URL, so a browser
+# can never pair an old cached stylesheet with a new page (or the reverse).
+VERSIONED = ("style.css", "sections.css", "assets/ucl-logo.svg",
+             "assets/leiden-logo.svg", "assets/tudelft-logo.svg", "assets/omina-mark.svg")
+
+
+def ver(name: str) -> str:
+    """The cache-busting query for a site file: first 8 hex digits of its SHA-256."""
+    return "?v=" + hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:8]
+
 ICON = ("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'"
-        "%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20"
-        "y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20"
-        "fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E")
+        "%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20"
+        "font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'"
+        "%3EJM%3C/text%3E%3C/svg%3E")
 
-MINUS = "−"   # true minus sign; a hyphen is not it, and the font subsets it
-
-# The primary nav, in one place. Order is editorial: the work first, then one
-# entry for everything written alongside it, then the pages about the author.
-# /notes is an index; Investing and Books live under it rather than competing
-# with Projects and Research for the reader's attention. tools/audit.js asserts this
-# count — a link added here raises the assertion in the same change.
+# The menu: five links, one line at every width. tools/audit.js checks the count
+# and that they fit on one line, so a longer label fails there and not on a phone.
 NAV = [
-    ("projects/index.html", "Projects"),
-    ("research/index.html", "Research"),
-    ("notes/index.html", "Notes"),
-    ("how-i-work/index.html", "How I Work"),
+    ("index.html", "Home"),
+    ("building/index.html", "Building"),
+    ("reading/index.html", "Reading"),
+    ("thinking/index.html", "Thinking"),
     ("about/index.html", "About"),
 ]
-FOOT = NAV + [("cv/index.html", "CV"), ("glossary/index.html", "Glossary")]
+# Pages that live under a menu entry without being it.
+PARENT = {
+    "projects": "building/index.html", "research": "building/index.html",
+    "reading": "reading/index.html", "thinking": "thinking/index.html",
+    "cv": "about/index.html", "how-i-work": "about/index.html",
+}
+MORE = [
+    ("cv/index.html", "CV"),
+    ("research/index.html", "Research"),
+    ("projects/index.html", "Case studies"),
+    ("how-i-work/index.html", "How I work"),
+    ("glossary/index.html", "Glossary"),
+]
+GITHUB = "https://github.com/juanmediavillaa"
+LINKEDIN = "https://www.linkedin.com/in/juanmediavilla"
+# The published address, entity-encoded. It stays encoded wherever it appears.
+EMAIL = ("&#106;&#109;&#101;&#100;&#105;&#97;&#118;&#105;&#108;&#108;&#97;&#115;&#97;"
+         "&#101;&#122;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;")
+
+MOTIF = ('<svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" '
+         'height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 '
+         '0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" '
+         'stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg>')
 
 
 class ContentError(Exception):
@@ -191,73 +220,100 @@ def blocks(md: str, indent: str = "        ") -> str:
 
 # ===================================================================== shell
 
-def nav_html(up: str, here: str) -> str:
-    rows = []
+def nav(up: str, page: str) -> str:
+    """The menu for `page`, a path like 'research/msc/index.html'."""
+    parent = PARENT.get(page.split("/")[0], "")
+    name = "Juan Mediavilla"
+    rows = [f'    <span class="nav__name" aria-hidden="true">{name}</span>']
     for href, label in NAV:
-        current = ' aria-current="page"' if href == here else ""
-        rows.append(f'    <a href="{up}{href}"{current}>{label}</a>')
-    return "\n".join(rows)
+        here = (' aria-current="page"' if href == page else
+                ' aria-current="true"' if href == parent else "")
+        rows.append(f'    <a href="{up}{href}"{here}>{label}</a>')
+    return ('<nav class="nav" aria-label="Primary">\n  <div class="wrap">\n'
+            + "\n".join(rows) + "\n  </div>\n</nav>")
 
 
-def head(title: str, description: str, depth: int, *, here: str = "",
-         noindex: bool = True) -> str:
-    up = "../" * depth
+def footer(up: str, *, contact: bool = False) -> str:
+    """The footer. `contact` adds the email, for the home and About pages."""
+    links = [f'<li><a href="{up}{href}">{label}</a></li>' for href, label in MORE]
+    social = [f'<li><a href="{GITHUB}">GitHub</a></li>', f'<li><a href="{LINKEDIN}">LinkedIn</a></li>']
+    if contact:
+        top = ('    <h2>Contact</h2>\n    <div>\n      <ul class="contact">\n        '
+               f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>\n        '
+               + "\n        ".join(social) + "\n      </ul>\n")
+    else:
+        top = '    <p class="label">Also here</p>\n    <div>\n'
+        links += social
+    return (f'<footer class="foot">\n  <div class="wrap">{MOTIF}</div>\n  <div class="wrap row">\n{top}'
+            '      <ul class="quiet">\n        ' + "\n        ".join(links)
+            + "\n      </ul>\n    </div>\n  </div>\n</footer>")
+
+
+def head(title: str, description: str, page: str, *, noindex: bool = False) -> str:
+    up = "../" * page.count("/")
+    url = "https://juanmediavilla.com/" + page.removesuffix("index.html")
     robots = '\n<meta name="robots" content="noindex, nofollow">' if noindex else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">{robots}
-<script>try{{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
-<link rel="stylesheet" href="{up}style.css">
-<link rel="stylesheet" href="{up}sections.css">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
+<link rel="stylesheet" href="{up}style.css{ver('style.css')}">
+<link rel="stylesheet" href="{up}sections.css{ver('sections.css')}">
 <link rel="icon" href="{ICON}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" aria-label="Primary">
-  <div class="wrap">
-    <a class="nav__home" href="{up}index.html">Juan Mediavilla</a>
-{nav_html(up, here)}
-    <span data-theme-slot></span>
-  </div>
-</nav>
+{nav(up, page)}
 
 <main id="main">
 """
 
 
-def foot(depth: int) -> str:
-    up = "../" * depth
-    links = " · ".join([f'<a href="{up}index.html">Home</a>'] +
-                       [f'<a href="{up}{href}">{label}</a>' for href, label in FOOT])
+def foot(page: str) -> str:
+    up = "../" * page.count("/")
     return f"""</main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · {links}</p>
-  </div>
-</footer>
-
-<script src="{up}app.js"></script>
+{footer(up)}
 </body>
+</html>
+"""
+
+
+def stub(page: str, target: str) -> str:
+    """A page that has moved. GitHub Pages cannot redirect, so this does."""
+    up = "../" * page.count("/")
+    url = "https://juanmediavilla.com/" + target.removesuffix("index.html")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={up}{target}">
+</head>
+<body><p>This page has moved <a href="{up}{target}">here</a>.</p></body>
 </html>
 """
 
 
 # ==================================================================== writing
 
-def emit(pages: dict[pathlib.Path, str], out_dir: pathlib.Path, check: bool,
-         label: str, *, orphans: bool = True) -> int:
-    """Write the pages, or report which would change. The idempotence contract.
-
-    `orphans=False` for a generator that owns only the index of a directory
-    other generators also write into — /notes holds Investing and Books, and
-    they are not strays just because this script did not produce them.
-    """
+def emit(pages: dict[pathlib.Path, str], out_dir: pathlib.Path, check: bool, label: str) -> int:
+    """Write the pages, or report which would change."""
     stale = []
     for path, text in pages.items():
         if path.exists() and path.read_text(encoding="utf-8") == text:
@@ -268,8 +324,8 @@ def emit(pages: dict[pathlib.Path, str], out_dir: pathlib.Path, check: bool,
             path.write_text(text, encoding="utf-8", newline="\n")
 
     known = {p.resolve() for p in pages}
-    strays = ([p.relative_to(SITE).as_posix() for p in out_dir.glob("*/index.html")
-               if p.resolve() not in known] if orphans else [])
+    strays = [p.relative_to(SITE).as_posix() for p in out_dir.glob("*/index.html")
+              if p.resolve() not in known]
 
     if check:
         for p in stale:

@@ -13,8 +13,8 @@ Re-run with:  python3 tools/make_figures.py [--roots ...] [--check]
 --check re-runs and fails if any output would change, so a stale figure is a
 detectable condition rather than a silent one.
 
-Colours are CSS custom properties inherited from style.css, so the figures theme
-with the page. No colour is load-bearing: every series carries a text label.
+Colours are CSS custom properties inherited from style.css, so the figures change
+with the page's tokens. No colour is load-bearing: every series carries a text label.
 """
 
 from __future__ import annotations
@@ -80,22 +80,21 @@ class Svg:
     def render(self) -> str:
         style = (
             # No palette here on purpose. These SVGs are INLINE, so they inherit the
-            # page's custom properties — which respond to prefers-color-scheme AND to
-            # the manual data-theme toggle. A self-contained palette can only see the
-            # OS setting, so it desynchronises the moment someone uses the toggle.
+            # page's custom properties: one token change reaches every chart. The
+            # fallbacks after each var() are the same light values.
             ".lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}"
-            ".lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#0D0B14)}"
-            ".ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#111)}"
-            ".axis{stroke:var(--line,#E4E2EE);stroke-width:1}"
-            ".rule{stroke:var(--muted,#7B7890);stroke-width:1;stroke-dasharray:3 3}"
-            ".bar{fill:var(--c1,#4F46E5)}"
-            ".bar-2{fill:var(--c3,#0E9384)}"
-            ".ser{fill:none;stroke:var(--c1,#4F46E5);stroke-width:2}"
-            ".ser-2{fill:none;stroke:var(--c2,#E8590C);stroke-width:1.5;stroke-dasharray:5 3}"
-            ".dot{fill:var(--c1,#4F46E5)}"
+            ".lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}"
+            ".ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#1B1D22)}"
+            ".axis{stroke:var(--line,#DEDACF);stroke-width:1}"
+            ".rule{stroke:var(--muted,#85868A);stroke-width:1;stroke-dasharray:3 3}"
+            ".bar{fill:var(--c1,#2F5496)}"
+            ".bar-2{fill:var(--c3,#9A4058)}"
+            ".ser{fill:none;stroke:var(--c1,#2F5496);stroke-width:2}"
+            ".ser-2{fill:none;stroke:var(--c2,#B07A1E);stroke-width:1.5;stroke-dasharray:5 3}"
+            ".dot{fill:var(--c1,#2F5496)}"
             ".dot-2{fill:var(--ink-2)}"
-            ".cell{fill:var(--c1,#4F46E5)}"
-            ".cv{font:12px var(--mono,monospace);fill:var(--ink,#111)}"
+            ".cell{fill:var(--c1,#2F5496)}"
+            ".cv{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}"
             ".cv.hi{fill:#fff}"
         )
         body = "\n".join(self.parts)
@@ -143,32 +142,7 @@ def write_svg(name: str, svg: Svg) -> pathlib.Path:
     return p
 
 
-def nice_ticks(lo: float, hi: float, n: int = 4) -> list[float]:
-    if hi <= lo:
-        return [lo]
-    raw = (hi - lo) / n
-    mag = 10 ** math.floor(math.log10(raw))
-    step = min((m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw), default=mag)
-    start = math.ceil(lo / step) * step
-    out, v = [], start
-    while v <= hi + step * 1e-9:
-        out.append(round(v, 10))
-        v += step
-    return out
-
-
 # ---------------------------------------------------------------- sources
-
-def load_wf() -> dict:
-    return json.loads((POLY / "results/wf_mmpp_v0/logs/wf_gates.json").read_text())
-
-
-def load_gpool() -> dict:
-    return json.loads((POLY / "results/hier_mmpp_v0/logs/gpool.json").read_text())
-
-
-def load_fit() -> dict:
-    return json.loads((POLY / "results/hier_mmpp_v0/logs/fit.json").read_text())
 
 
 def load_agent_programme() -> dict:
@@ -290,208 +264,6 @@ def friedman(matrix: dict[str, dict[str, float]]) -> tuple[float, int, float, di
 
 # ---------------------------------------------------------------- figures
 
-def fig_hazard() -> None:
-    """Falling discrete hazard, with the rejected Weibull drawn alongside."""
-    g = load_wf()["G_DURATION"]
-    edges, obs, n_end = g["hazard_edges"], g["hazard_observed"], g["hazard_n_end"]
-    k = g["weibull_hot_ARTIFACT"]["k"]
-    mids = [(edges[i] + min(edges[i + 1], 45)) / 2 for i in range(len(obs))]
-
-    # The rejected Weibull is stored in the source file as a shape parameter only
-    # (k = 1.434), not as a fitted curve. What is drawn is therefore the hazard
-    # SHAPE that k implies, h(t) proportional to t^(k-1), normalised to meet the
-    # observed curve at the first bin. The column name says so, because the curve
-    # is derived here rather than read from the file.
-    weib = [obs[0] * (m / mids[0]) ** (k - 1) for m in mids]
-
-    write_csv("hazard.csv",
-              ["bin_start_min", "bin_end_min", "hazard_per_min_observed",
-               "rejected_weibull_shape_from_k_normalised_at_first_bin",
-               "n_episodes_ending_in_bin"],
-              [[edges[i], edges[i + 1], obs[i], round(weib[i], 4), n_end[i]]
-               for i in range(len(obs))])
-
-    h = 250
-    x0, x1 = PAD_L, W - PAD_R
-    y0, y1 = PAD_T + 10, h - PAD_B
-    lo, hi = 0.0, 0.90
-    sx = lambda t: x0 + (min(t, 45) - 3) / (45 - 3) * (x1 - x0)
-    sy = lambda v: y1 - (v - lo) / (hi - lo) * (y1 - y0)
-
-    s = Svg(h, "Hot-episode hazard against elapsed time",
-            "The truncation-robust discrete hazard falls from 0.325 to 0.167 per minute over "
-            "3 to 40 minutes elapsed. The rejected Weibull fit rises instead.")
-    for t in nice_ticks(lo, hi, 4):
-        s.line(x0, sy(t), x1, sy(t))
-        s.text(x0 - 6, sy(t) + 3.5, f"{t:.1f}", anchor="end")
-    s.line(x0, y1, x1, y1)
-    for t in (3, 10, 20, 30, 40):
-        s.text(sx(t), y1 + 15, t, anchor="middle")
-    s.text((x0 + x1) / 2, h - 8, "minutes the burst has already lasted", anchor="middle")
-    s.text(12, (y0 + y1) / 2, "chance it ends this minute", anchor="middle",
-           extra=f' transform="rotate(-90 12 {(y0 + y1) / 2:.0f})"')
-
-    s.path("M" + " L".join(f"{sx(m):.1f} {sy(v):.1f}" for m, v in zip(mids, weib)), "ser-2")
-    s.path("M" + " L".join(f"{sx(m):.1f} {sy(v):.1f}" for m, v in zip(mids, obs)), "ser")
-    for m, v, n in zip(mids, obs, n_end):
-        s.add(f'<circle cx="{sx(m):.1f}" cy="{sy(v):.1f}" r="3.5" class="dot">'
-              f"<title>{v:.4f}/min, {n} episodes ended</title></circle>")
-    for m, v in zip(mids, weib):
-        s.add(f'<circle cx="{sx(m):.1f}" cy="{sy(v):.1f}" r="2.5" class="dot-2"/>')
-
-    s.text(sx(mids[1]) + 8, sy(obs[1]) - 10, "observed — falls", cls="lbl-i")
-    s.text(sx(mids[4]), sy(weib[4]) - 12, "rejected Weibull (k=1.43) — rises", cls="lbl",
-           anchor="end")
-    write_svg("fig-hazard", s)
-
-
-def fig_lead() -> None:
-    """Distribution of per-episode lead against the first raw repricing."""
-    d = load_wf()["G_DETECT"]["primary"]
-    leads = d["all_causal_leads"]
-    summ = d["lead_vs_first_raw_count_min"]
-    write_csv("lead-episodes.csv", ["episode_index", "lead_min_vs_causal_detector"],
-              [[i + 1, v] for i, v in enumerate(leads)])
-
-    counts: dict[float, int] = {}
-    for v in leads:
-        counts[v] = counts.get(v, 0) + 1
-    xs = sorted(counts)
-    h = 220
-    x0, x1, y1 = PAD_L, W - PAD_R, h - PAD_B
-    y0 = PAD_T + 10
-    mx = max(counts.values())
-    bw = (x1 - x0) / max(len(xs), 1)
-
-    s = Svg(h, "Per-episode detection lead",
-            f"Distribution of lead in minutes across {len(leads)} held-out hot episodes. "
-            f"Against the first raw repricing the median lead is {summ['median']} minutes.")
-    for i, v in enumerate(xs):
-        c = counts[v]
-        bh = (y1 - y0) * c / mx
-        s.rect(x0 + i * bw + 1, y1 - bh, bw - 2, bh, "bar",
-               f"lead {v:g} min: {c} episode(s)")
-        if c == mx or i % 3 == 0:
-            s.text(x0 + i * bw + bw / 2, y1 + 15, f"{v:g}", anchor="middle")
-    s.line(x0, y1, x1, y1)
-    s.text((x0 + x1) / 2, h - 8, "minutes early (negative = the model was late)", anchor="middle")
-    s.text(x0 - 6, y0 + 4, mx, anchor="end")
-    s.text(12, (y0 + y1) / 2, "episodes", anchor="middle",
-           extra=f' transform="rotate(-90 12 {(y0 + y1) / 2:.0f})"')
-    write_svg("fig-lead", s)
-
-
-def fig_lead_metrics() -> None:
-    """Five lead definitions on one axis: the pre-registered one, and the honest one."""
-    d = load_wf()["G_DETECT"]["primary"]
-    keys = [("lead_preReg_min", "pre-registered metric"),
-            ("lead_upcross_vs_centered_min", "vs centred label"),
-            ("lead_vs_causal_detector_min", "vs causal detector"),
-            ("end_lead_min", "episode end"),
-            ("lead_vs_first_raw_count_min", "vs first raw repricing")]
-    rows = [[k, lbl, d[k]["median"], d[k]["lo"], d[k]["hi"], d[k]["n"], d[k]["frac_positive"]]
-            for k, lbl in keys]
-    write_csv("lead-metrics.csv",
-              ["metric", "label", "median_min", "ci_lo", "ci_hi", "n_episodes", "frac_positive"],
-              rows)
-
-    h = 40 + 34 * len(keys)
-    x0, x1 = 210, W - PAD_R - 168
-    lo, hi = -6.0, 12.0
-    sx = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)
-    s = Svg(h, "Five definitions of detection lead",
-            "The pre-registered metric reports a +10 minute lead. Measured against the first raw "
-            "repricing the same model is 2 minutes late, and never early.")
-    s.line(sx(0), PAD_T, sx(0), h - 26, "rule")
-    s.text(sx(0), h - 10, "0 = simultaneous", anchor="middle")
-    for i, (k, lbl) in enumerate(keys):
-        y = PAD_T + 16 + i * 34
-        m = d[k]
-        s.text(0, y + 4, f'{lbl} (n={m["n"]})', cls="lbl-i")
-        s.line(sx(m["lo"]), y, sx(m["hi"]), y, "axis")
-        cls = "dot-2" if m["frac_positive"] == 0.0 else "dot"
-        s.add(f'<circle cx="{sx(m["median"]):.1f}" cy="{y:.1f}" r="4.5" class="{cls}">'
-              f'<title>median {m["median"]:g} min, CI [{m["lo"]:g}, {m["hi"]:g}], '
-              f'n={m["n"]}, frac&gt;0 = {m["frac_positive"]:g}</title></circle>')
-        s.text(W - PAD_R, y + 4,
-               f'{m["median"]:+g} min · frac>0 {m["frac_positive"]:.2f}', anchor="end")
-    write_svg("fig-lead-metrics", s)
-
-
-def fig_pooling() -> None:
-    """Per-market change in held-out log-evidence from partial pooling."""
-    g = load_gpool()
-    rows = sorted(g["per_market"], key=lambda r: r["delta"])
-    write_csv("pooling-per-market.csv",
-              ["rank", "delta_nats", "n_events", "category", "regime"],
-              [[i + 1, round(r["delta"], 3), int(r["n_events"]), r["category"], r["regime"]]
-               for i, r in enumerate(rows)])
-
-    h = 250
-    x0, x1, y1 = PAD_L + 14, W - PAD_R, h - PAD_B
-    y0 = PAD_T + 10
-    vals = [r["delta"] for r in rows]
-    # Log axis. The gains span 0.63 to 4,770 nats, so on a linear scale two thirds
-    # of the markets would render as invisible slivers and the "all positive"
-    # claim could not be checked by eye. Every value is positive, so log is safe.
-    lo_e, hi_e = -1.0, 4.0
-    bw = (x1 - x0) / len(vals)
-    sy = lambda v: y1 - (max(math.log10(v), lo_e) - lo_e) / (hi_e - lo_e) * (y1 - y0)
-    s = Svg(h, "Per-market change in held-out log-evidence",
-            f"Partial pooling improves held-out predictive log-evidence on all {len(vals)} of "
-            f"{len(vals)} markets, leave-one-market-out. Log scale; every bar is above zero.")
-    for e in range(int(lo_e), int(hi_e) + 1):
-        t = 10.0 ** e
-        s.line(x0, sy(t), x1, sy(t))
-        s.text(x0 - 6, sy(t) + 3.5, f"{t:,.1f}" if e < 0 else f"{t:,.0f}", anchor="end")
-    s.line(x0, y1, x1, y1)
-    for i, r in enumerate(rows):
-        s.rect(x0 + i * bw + 0.6, sy(r["delta"]), bw - 1.2, y1 - sy(r["delta"]), "bar",
-               f'market {i + 1}: +{r["delta"]:.1f} nats, '
-               f'{int(r["n_events"])} events, {r["category"]}')
-    s.text((x0 + x1) / 2, h - 8,
-           f"{len(vals)} markets, sorted — log scale, or one market flattens the other 33",
-           anchor="middle")
-    s.text(12, (y0 + y1) / 2, "better prediction \u2192", anchor="middle",
-           extra=f' transform="rotate(-90 12 {(y0 + y1) / 2:.0f})"')
-    s.text(x1, y0 + 4, f"all {len(vals)} positive", cls="lbl-i", anchor="end")
-    write_svg("fig-pooling", s)
-
-
-def fig_two_state() -> None:
-    """Population cold and hot repricing intensity, with dwell times."""
-    n = load_fit()["mu_natural"]
-    rows = [["cold", n["lam_cold"]["median"], n["lam_cold"]["lo"], n["lam_cold"]["hi"],
-             n["cold_dwell_bins"]["median"], n["cold_dwell_bins"]["lo"], n["cold_dwell_bins"]["hi"]],
-            ["hot", n["lam_hot"]["median"], n["lam_hot"]["lo"], n["lam_hot"]["hi"],
-             n["hot_dwell_bins"]["median"], n["hot_dwell_bins"]["lo"], n["hot_dwell_bins"]["hi"]]]
-    write_csv("two-state.csv",
-              ["state", "lambda_per_min_median", "lambda_lo", "lambda_hi",
-               "dwell_min_median", "dwell_lo", "dwell_hi"],
-              [[r[0]] + [round(v, 4) for v in r[1:]] for r in rows])
-
-    h = 200
-    x0, x1 = 96, W - PAD_R
-    hi = 1.5
-    sx = lambda v: x0 + v / hi * (x1 - x0)
-    s = Svg(h, "Two-state repricing intensity",
-            "The hot state reprices about 27 times faster than the cold state. Cold dwells last "
-            "about 37 minutes, hot about 8.")
-    for i, r in enumerate(rows):
-        y = PAD_T + 30 + i * 62
-        s.text(0, y + 4, f"{r[0]} state", cls="lbl-i")
-        s.rect(x0, y - 11, sx(r[1]) - x0, 22, "bar" if i else "bar-2",
-               f"{r[0]}: {r[1]:.3f}/min, CI [{r[2]:.3f}, {r[3]:.3f}]")
-        s.line(sx(r[2]), y, sx(r[3]), y, "axis")
-        s.text(sx(r[1]) + 8, y + 4, f"{r[1]:.3f} /min", cls="lbl-i")
-        s.text(0, y + 22, f"~{r[4]:.0f} min dwell")
-    s.line(x0, h - PAD_B + 4, x1, h - PAD_B + 4)
-    for t in (0, 0.5, 1.0, 1.5):
-        s.text(sx(t), h - PAD_B + 19, f"{t:g}", anchor="middle")
-    s.text((x0 + x1) / 2, h - 6, "price moves per minute (further right = busier)", anchor="middle")
-    write_svg("fig-two-state", s)
-
-
 def fig_strategies() -> None:
     """Four candidate strategies against the 0.05 significance line."""
     rows = [r for r in load_strategies() if not r["strategy"].startswith("baseline")]
@@ -593,11 +365,11 @@ def fig_perclass() -> None:
     x0, y0 = 132, PAD_T + 30
     h = y0 + rh * len(BSC_MODELS) + 44
     s = Svg(h, "Per-class F1 across six architectures",
-            "Every architecture fails on the same two minority classes, which is the class "
-            "imbalance the thesis records as its persistent limitation.")
+            "All six architectures struggle on class 3. Five of them do worst on classes 3 and 4, the two "
+            "with the fewest examples. MOMENT scores 0.904 on class 4 but only 0.589 on class 8.")
     # Value as text on the page background plus a proportional bar. Deliberately not a
-    # colour-shaded heatmap: shading by opacity cannot hold WCAG AA for the cell text in
-    # both themes at once, and this encoding also survives greyscale unchanged.
+    # colour-shaded heatmap: shading by opacity cannot hold WCAG AA for the cell text
+    # across the scale, and this encoding also survives greyscale unchanged.
     for j, c in enumerate(classes):
         cx = x0 + j * cw
         s.text(cx + cw / 2 - 4, y0 - 18, f"c{c}", anchor="middle", cls="lbl-i")
@@ -710,130 +482,94 @@ def fig_agent_ceiling() -> None:
     write_svg(slug, s)
 
 
-def fig_agent_changes() -> None:
-    """Every change the search made, sorted by effect, against the zero line."""
-    rows = load_agent_programme()["changes"]
-    # An interval that REACHES zero has not crossed it. One row here is
-    # [-0.0140, -0.0000], which the source calls a real loss "by an amount whose
-    # interval reaches exactly to zero"; -0.0 is not < 0, so a strict test filed it
-    # as noise and the legend miscounted. Straddling is lo < 0 < hi, nothing looser.
-    verdict = lambda r: ("gain" if r["lo"] >= 0 else "loss" if r["hi"] <= 0
-                         else "inside the noise")
-    write_csv("agent-search-changes.csv",
-              ["change", "delta_average_precision", "interval_lo", "interval_hi", "verdict"],
-              [[r["label"], r["delta"], r["lo"], r["hi"], verdict(r)] for r in rows])
+# ---- dissertation figures ----------------------------------------------------
+# Transcribed from the final submitted dissertation (Table 7.7 on p.96, and p.95;
+# p.77), not read from a result file: the dissertation is the record these pages
+# are held to. The published CSV names the page for every number.
 
-    slug = "fig-agent-changes"
-    row_h = 25
-    h = PAD_T + 22 + row_h * len(rows) + 66
-    x0, x1 = 232, W - PAD_R - 66
-    lo, hi = -0.05, 0.13
-    sx = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)
-    straddle = sum(1 for r in rows if verdict(r) == "inside the noise")
-    s = Svg(h, "Every change the search made, sorted by effect",
-            f"Of {len(rows)} changes, {straddle} have an interval that crosses zero and bought "
-            "nothing that can be told apart from noise. Three are real gains and three are real "
-            "losses.")
-    hatch = _hatch(s, slug)
-    bars: list[tuple[float, float, float]] = []
+LADDER = [  # model, kind, held-out test log-likelihood on 51 markets (p.96)
+    ("Constant rate (Poisson)", "interpretable", -340747, "Table 7.7, p.96"),
+    ("Two-state", "interpretable", -197950, "Table 7.7, p.96"),
+    ("Two-state + drivers", "interpretable", -196280, "Table 7.7, p.96"),
+    ("Self-exciting (Hawkes)", "interpretable", -186192, "Table 7.7, p.96"),
+    ("GRU", "neural", -186192 + 7756, "Hawkes + 7,756, p.96"),
+    ("Transformer", "neural", -186192 + 12647, "Hawkes + 12,647, p.96"),
+    ("LSTM", "neural", -340747 + 170154, "Poisson + 170,154, p.95"),
+]
 
-    zero = sx(0)
-    s.line(zero, PAD_T + 6, zero, PAD_T + 14 + row_h * len(rows), "rule")
-    s.text(zero, PAD_T, "no change", anchor="middle")
 
-    for i, r in enumerate(rows):
-        y = PAD_T + 26 + i * row_h
-        v = verdict(r)
-        s.text(0, y + 4, r.get("short", r["label"]), cls="lbl-i")
-        a, b = sorted((zero, sx(r["delta"])))
-        if v == "inside the noise":
-            s.add(f'<rect x="{a:.1f}" y="{y - 7:.1f}" width="{b - a:.2f}" height="14" '
-                  f'fill="{hatch}" stroke="var(--muted)" stroke-width="1">'
-                  f'<title>{esc(r["label"])}: {r["delta"]:+.4f} — interval crosses zero</title></rect>')
-        else:
-            fill = "var(--c3)" if v == "gain" else "var(--c2)"
-            s.add(f'<rect x="{a:.1f}" y="{y - 7:.1f}" width="{b - a:.2f}" height="14" '
-                  f'fill="{fill}">'
-                  f'<title>{esc(r["label"])}: {r["delta"]:+.4f} — a real {v}</title></rect>')
-        bars.append((sx(r["lo"]), sx(r["hi"]), y))
-        # Position (side of the zero line) and glyph both repeat what colour says.
-        mark = {"gain": "\u25b2", "loss": "\u25bc", "inside the noise": "\u2248"}[v]
-        s.text(W - PAD_R, y + 4, f'{mark} {r["delta"]:+.4f}', anchor="end", cls="lbl-i")
-
-    _whiskers(s, bars, cap=3.5)
-    yb = PAD_T + 20 + row_h * len(rows) + 8
+def fig_ladder() -> None:
+    """How much of the gap to the best neural network the small models close."""
+    base = LADDER[0][2]
+    rows = [(m, k, ll, ll - base, src) for m, k, ll, src in LADDER]
+    write_csv("neural-ladder.csv", ["model", "kind", "test_log_likelihood", "gain_over_constant_rate_nats", "source_in_dissertation"],
+              [[m, k, ll, g, src] for m, k, ll, g, src in rows])
+    body = rows[1:]
+    h = 40 + 34 * len(body) + 50
+    x0, x1 = 176, W - PAD_R - 70
+    top = 180000
+    sx = lambda v: x0 + v / top * (x1 - x0)
+    s = Svg(h, "Held-out gain over a constant rate, by model",
+            "On 51 held-out markets, the self-exciting model with three to six parameters gains 154,555 "
+            "nats over a constant rate. The best neural network, an LSTM, gains 170,154. The small models "
+            "close 90.8% of that gap.")
+    hk = sx(rows[3][3])
+    s.line(hk, PAD_T - 4, hk, PAD_T + 18 + 34 * len(body) - 10, "rule")
+    s.text(hk - 4, PAD_T - 8, "90.8% of the gap", anchor="end")
+    for i, (m, k, ll, g, src) in enumerate(body):
+        y = PAD_T + 18 + i * 34
+        s.text(0, y + 4, m, cls="lbl-i")
+        s.rect(x0, y - 9, sx(g) - x0, 18, "bar" if k == "interpretable" else "bar-2",
+               f"{m}: +{g:,} nats over a constant rate")
+        s.text(sx(g) + 8, y + 4, f"+{g:,}", cls="lbl-i")
+    yb = PAD_T + 18 + 34 * len(body) - 6
     s.line(x0, yb, x1, yb)
-    for t in (-0.04, 0, 0.04, 0.08, 0.12):
-        s.text(sx(t), yb + 15, f"{t:+g}".replace("+0", "0") if t == 0 else f"{t:+g}",
-               anchor="middle")
-    s.text((x0 + x1) / 2, yb + 28, "change in average precision", anchor="middle")
-    s.text(0, h - 8,
-           f"\u25b2 gain  \u25bc loss  \u2248 hatched, interval crosses zero ({straddle} of {len(rows)})",
-           cls="lbl-i")
-    write_svg(slug, s)
+    for t in (0, 50000, 100000, 150000):
+        s.text(sx(t), yb + 15, f"{t:,}", anchor="middle")
+    s.text((x0 + x1) / 2, yb + 30, "nats gained over a constant rate (higher is better)", anchor="middle")
+    s.text(0, h - 4, "blue: interpretable, 3–6 parameters · red: neural, 13,121–100,290 parameters", cls="lbl")
+    write_svg("fig-ladder", s)
 
 
-def fig_agent_near_miss() -> None:
-    """The three correlations the agent computed and did not conclude from."""
-    rows = load_agent_programme()["near_miss"]
-    write_csv("agent-near-miss.csv", ["pair", "correlation"],
-              [[r["label"], r["r"]] for r in rows])
-
-    slug = "fig-agent-near-miss"
-    h = 40 + 46 * len(rows) + 74
-    x0, x1 = 150, W - PAD_R - 58
-    sx = lambda v: x0 + v * (x1 - x0)
-    s = Svg(h, "The correlations that carry the lookahead signature",
-            "The merchant score tracks each period's own fraud rate more closely than the two "
-            "periods track each other. A score fixed before the data begins could not do that.")
-    hatch = _hatch(s, slug)
-    third = rows[-1]["r"]
-
-    # The reference line IS the finding: everything to its right is the anomaly.
-    s.line(sx(third), PAD_T + 4, sx(third), PAD_T + 18 + 46 * len(rows), "rule")
-
-    for i, r in enumerate(rows):
-        y = PAD_T + 28 + i * 46
-        above = r["r"] > third
-        s.text(0, y - 2, r["short"], cls="lbl-i")
-        s.text(0, y + 12, "above the reference" if above else "the reference")
-        if above:
-            s.rect(x0, y - 11, sx(r["r"]) - x0, 22, "bar", f'{r["label"]}: r = {r["r"]:.3f}')
-        else:
-            s.add(f'<rect x="{x0:.1f}" y="{y - 11:.1f}" width="{sx(r["r"]) - x0:.2f}" height="22" '
-                  f'fill="{hatch}" stroke="var(--muted)" stroke-width="1">'
-                  f'<title>{esc(r["label"])}: r = {r["r"]:.3f} — the reference</title></rect>')
-        s.text(sx(r["r"]) + 9, y + 4, f'r = {r["r"]:.3f}', cls="lbl-i")
-
-    yb = PAD_T + 24 + 46 * len(rows)
+def fig_absorption() -> None:
+    """End-of-market activity, split by whether the price had reached an extreme (p.77)."""
+    rows = [("Price reached an extreme", 254, 1.35), ("Never reached one", 64, 3.02)]
+    write_csv("end-of-market.csv", ["group", "markets", "late_to_early_activity_ratio", "source_in_dissertation"],
+              [[g, n, r, "p.77"] for g, n, r in rows])
+    h = 150
+    x0, x1 = 196, W - PAD_R - 60
+    hi = 3.5
+    sx = lambda v: x0 + v / hi * (x1 - x0)
+    s = Svg(h, "Activity at the end of a market, against its start",
+            "On 318 markets, the 254 whose price had reached an extreme ended about as active as before "
+            "(ratio 1.35). The 64 whose price never did ended about three times as active (3.02).")
+    s.line(sx(1), PAD_T - 6, sx(1), PAD_T + 70, "rule")
+    s.text(sx(1), PAD_T - 10, "no change", anchor="middle")
+    for i, (g, n, r) in enumerate(rows):
+        y = PAD_T + 18 + i * 40
+        s.text(0, y, g, cls="lbl-i")
+        s.text(0, y + 14, f"{n} markets")
+        s.rect(x0, y - 7, sx(r) - x0, 18, "bar" if i == 0 else "bar-2", f"{g}: {r} times early activity")
+        s.text(sx(r) + 8, y + 6, f"{r:.2f}×", cls="lbl-i")
+    yb = PAD_T + 90
     s.line(x0, yb, x1, yb)
-    for t in (0, 0.25, 0.5, 0.75, 1.0):
-        s.text(sx(t), yb + 15, f"{t:g}", anchor="middle")
-    s.text((x0 + x1) / 2, yb + 28, "correlation, 0 to 1", anchor="middle")
-    # The second footnote said what the caption already says, and cost a line the
-    # footer did not have. Interpretation belongs in the caption, not on the canvas.
-    s.text(0, h - 8, "dashed line: how well the two periods track each other", cls="lbl-i")
-    write_svg(slug, s)
+    for t in (0, 1, 2, 3):
+        s.text(sx(t), yb + 15, f"{t:g}×", anchor="middle")
+    s.text((x0 + x1) / 2, yb + 30, "late activity as a multiple of early activity (median)", anchor="middle")
+    write_svg("fig-absorption", s)
 
-
-FIGURES = [fig_hazard, fig_lead, fig_lead_metrics, fig_pooling,
-           fig_two_state, fig_strategies, fig_models, fig_perclass,
-           fig_agent_ceiling, fig_agent_changes, fig_agent_near_miss]
+FIGURES = [fig_strategies, fig_models, fig_perclass,
+           fig_agent_ceiling, fig_ladder, fig_absorption]
 
 
 # which published CSV backs which figure
 FIGURE_DATA = {
-    "fig-hazard": "hazard.csv",
-    "fig-lead": "lead-episodes.csv",
-    "fig-lead-metrics": "lead-metrics.csv",
-    "fig-pooling": "pooling-per-market.csv",
-    "fig-two-state": "two-state.csv",
     "fig-strategies": "strategies.csv",
     "fig-models": "models-macro-f1.csv",
     "fig-perclass": "models-per-class-f1.csv",
     "fig-agent-ceiling": "agent-ceiling.csv",
-    "fig-agent-changes": "agent-search-changes.csv",
-    "fig-agent-near-miss": "agent-near-miss.csv",
+    "fig-ladder": "neural-ladder.csv",
+    "fig-absorption": "end-of-market.csv",
 }
 MAX_ROWS = 12
 

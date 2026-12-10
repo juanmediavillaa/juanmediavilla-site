@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Research — Juan Mediavilla</title>
-<meta name="description" content="MSc and BSc theses, and the method: pre-registration, held-out validation, and figures generated from committed result files.">
+<meta name="description" content="My MSc and BSc theses: when prediction-market prices move, and self-supervised models for activity recognition.">
 <link rel="canonical" href="https://juanmediavilla.com/research/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://juanmediavilla.com/research/">
 <meta property="og:title" content="Research — Juan Mediavilla">
-<meta property="og:description" content="MSc and BSc theses, and the method: pre-registration, held-out validation, and figures generated from committed result files.">
+<meta property="og:description" content="My MSc and BSc theses: when prediction-market prices move, and self-supervised models for activity recognition.">
 <meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../index.html">Juan Mediavilla</a>
-    <a href="../projects/index.html">Projects</a>
-    <a href="../research/index.html" aria-current="page">Research</a>
-    <a href="../notes/index.html">Notes</a>
-    <a href="../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../index.html">Home</a>
+    <a href="../building/index.html" aria-current="true">Building</a>
+    <a href="../reading/index.html">Reading</a>
+    <a href="../thinking/index.html">Thinking</a>
     <a href="../about/index.html">About</a>
-    <span data-theme-slot></span>
   </div>
 </nav>
 
@@ -37,202 +37,54 @@
 <header class="head">
   <div class="wrap">
     <p class="eyebrow">Research</p>
-    <h1>Two theses, and the method behind them</h1>
-    <p class="standfirst">
-      Both are written up in plain language first, with the statistics one click below. Every
-      figure is generated from a committed result file by a script in this repository.
-    </p>
+    <h1>Two theses</h1>
+    <p class="standfirst">My MSc dissertation asks when prediction-market prices move. My BSc thesis recognised activity from a wrist sensor. Each page starts plain and puts the technical version underneath.</p>
   </div>
 </header>
 
-<section class="section" id="start-here">
+<article class="section" id="the-two-theses">
   <div class="wrap">
-    <div class="rail">
-      <div class="rail__label"><p class="eyebrow">Start here</p></div>
-      <div class="rail__body">
-        <h2>The whole thing, in five sentences</h2>
-<p class="plain">
-      A <a href="../glossary/index.html#prediction-market"><dfn>prediction market</dfn></a> is a
-      market where you buy a contract that pays $1 if some event happens and nothing if it does
-      not, so a contract trading at 63¢ means the crowd thinks there is roughly a 63% chance — the
-      price <em>is</em> the forecast. I collected these markets moving, second by second, and asked
-      a single question: <strong>does a market have a hidden mood that turns busy shortly before
-      its price starts moving, or is it simply that price moves cause more price moves?</strong>
-      If the first were true you could see activity coming, which would be useful and slightly
-      surprising. I found the second: the model that assumes a hidden mood detects busy spells but
-      never anticipates them, and a model where each price move simply makes the next one more
-      likely predicts better. Along the way the markets did something I did not expect — as a
-      market approaches its deadline it goes <em>quieter</em>, not busier.
-    </p>
-    <p class="plain">
-      Everything below is that story in more detail. Terms are defined where they first appear, and
-      collected in the <a href="../glossary/index.html">glossary</a>.
-    </p>
-      </div>
-    </div>
+<div class="rail">
+  <div class="rail__label"><p class="eyebrow">The two theses</p></div>
+  <div class="rail__body">
+<h2>Both theses</h2>
+<div class="work"><div class="work__row"><span class="work__num">01</span><span class="work__main"><h3><a class="work__link" href="../research/msc/index.html">Machine Learning for the Timing of Prediction-Market Repricing</a></h3><span class="work__sum">MSc, UCL, 2026. Models with three to six parameters closed 90.8% of the gap to the best neural network on a held-out test split.</span></span><span class="work__stat">318 markets</span></div><div class="work__row"><span class="work__num">02</span><span class="work__main"><h3><a class="work__link" href="../research/bsc/index.html">Self-supervised models for human activity recognition</a></h3><span class="work__sum">BSc, Leiden, 2025. Six models scored from 0.880 to 0.843, and a Friedman test could not tell them apart.</span></span><span class="work__stat">6 models</span></div></div>
+<p><a href="../research/thesis/index.html">The dissertation, result by result →</a></p>
   </div>
-</section>
+</div>
+  </div>
+</article>
 
-<section class="section">
+<article class="section" id="method">
   <div class="wrap">
-    <div class="rail">
-      <div class="rail__label">
-        <p class="eyebrow">The two theses</p>
-        <p class="meta">Each has its own page,<br>with the figures.</p>
-      </div>
-      <div class="rail__body">
-        <div class="work">
-          <div class="work__row" id="msc">
-            <span class="work__num">01</span>
-            <span class="work__main">
-              <h3><a class="work__link" href="msc/index.html">Latent Dynamics of Prediction-Market Price Paths</a></h3>
-              <span class="work__sum">MSc, UCL. A hierarchical point-process model of <em>when</em>
-              prediction markets move, fitted with a Metropolis-within-Gibbs sampler written from
-              scratch and benchmarked against self-exciting and neural alternatives.</span>
-            </span>
-            <span class="work__stat">custom MCMC<br>34/34 markets</span>
-          </div>
-          <div class="work__row" id="bsc">
-            <span class="work__num">02</span>
-            <span class="work__main">
-              <h3><a class="work__link" href="bsc/index.html">Self-supervised models for human activity recognition</a></h3>
-              <span class="work__sum">BSc, Leiden. A full self-supervised pipeline benchmarking six
-              architectures on wearable-sensor data, with every model tested on people it had never
-              seen in training.</span>
-            </span>
-            <span class="work__stat">6 architectures<br>leave-one-subject-out</span>
-          </div>
-        </div>
-        <p class="work__go"><a href="thesis/index.html">The MSc thesis process, results and limits&nbsp;→</a></p>
-      </div>
-    </div>
+<div class="rail">
+  <div class="rail__label"><p class="eyebrow">Method</p></div>
+  <div class="rail__body">
+<h2>How the research is run</h2>
+<ul><li><b>Write the test down first.</b> In the MSc, 14 components had their specification committed before their result.</li><li><b>Make the test prove itself.</b> Before a modelling comparison counted, it had to recover a known answer from simulated data.</li><li><b>Allow “no effect” in advance.</b> The primary MSc test returned no detectable effect, and I report that as the result.</li><li><b>Count the right thing.</b> Intervals come from a <a href="../glossary/index.html#bootstrap"><dfn>bootstrap</dfn></a> that resamples whole markets, not single trades.</li><li><b>Never test on what you trained on.</b> Every score is <a href="../glossary/index.html#held-out"><dfn>held out</dfn></a>.</li><li><b>Correct for asking many questions</b> (Benjamini–Hochberg within each family of tests).</li></ul>
   </div>
-</section>
-
-<section class="section" id="why-unusual">
-  <div class="wrap">
-    <div class="rail">
-      <div class="rail__label"><p class="eyebrow">Why this is unusual</p></div>
-      <div class="rail__body">
-        <h2>A result that goes against you is a credential</h2>
-<p class="plain">
-      Three of the four findings above went against what I hoped to show, which is not how most
-      research reads. The reason is an incentive: when a result comes out flat, the easy path is to
-      say nothing, adjust the measurement, and try again until something looks convincing. Nobody
-      sees the versions that failed, so nobody can tell the difference between a real finding and
-      the one attempt out of twenty that happened to look good.
-    </p>
-    <p class="plain">
-      Writing down what counts as success before looking at the answer, and committing it with a
-      timestamp, closes that path. If I move the goalposts afterwards, the history shows it. That is
-      the entire value of the practice, and it is why I would rather show you a null result I
-      pre-registered than a strong result I did not.
-    </p>
-      </div>
-    </div>
+</div>
   </div>
-</section>
+</article>
 
-<section class="section" id="method">
-  <div class="wrap">
-    <div class="rail">
-      <div class="rail__label"><p class="eyebrow">Method</p></div>
-      <div class="rail__body">
-        <h2>How I keep myself honest</h2>
-<p class="plain">
-      The reason to trust any number above is the protocol that produced it, so here is the
-      protocol — including where it falls short.
-    </p>
-
-    <ul class="plain">
-      <li>
-        <strong>Decide what counts as success before looking.</strong> The MSc work carries 14
-        <a href="../glossary/index.html#pre-registration">pre-registered</a> components, each
-        committed to version control before the corresponding result, so the order is provable. One
-        amendment exists and is disclosed: the original scoring rule failed its own simulated
-        false-alarm check, so an already-registered alternative replaced it — before any real number
-        was computed.
-      </li>
-      <li>
-        <strong>Make the test prove itself first.</strong> Several tests had to demonstrate, on
-        simulated data with a known answer, that they could find a real effect <em>and</em> return
-        nothing when there was nothing there — before being pointed at real data.
-      </li>
-      <li>
-        <strong>Allow "no effect" as an outcome in advance.</strong> Writing "no answer" into the
-        specification as an acceptable result is what makes reporting one afterwards meaningful
-        rather than merely disappointing.
-      </li>
-      <li>
-        <strong>Count the right thing.</strong> Uncertainty is estimated by resampling whole
-        markets, not individual trades — see
-        <a href="../glossary/index.html#bootstrap"><dfn>clustered bootstrap</dfn></a> — because
-        trades within one market are not independent, and treating them as though they were would
-        make every result look more certain than it is.
-      </li>
-      <li>
-        <strong>Never test on what you trained on.</strong>
-        <a href="../glossary/index.html#leave-one-out">Leave-one-out</a> as the standard, time-ordered
-        splits where time matters, and any deviation disclosed where it is used.
-      </li>
-      <li>
-        <strong>Correct for asking many questions.</strong> Test twenty things and one will look
-        significant by luck; the correction accounts for that before any result is called.
-      </li>
-    </ul>
-
-    <div class="finding">
-      <p class="finding__sign">How to check this</p>
-      <p>
-        Every figure on this page is generated by
-        <a href="../tools/make_figures.py">a committed script</a> that reads the underlying result
-        files directly, so a figure cannot drift from its data without the script changing. The
-        numbers behind each one are published beside it as a spreadsheet file, linked from its
-        caption, so you can check the chart against the data rather than taking it on trust.
-      </p>
-      <p>
-        The pre-registered specifications and full reports for the MSc studies are
-        <strong><a href="thesis/pre-registration/index.html">published in full</a></strong> — each
-        specification reproduced verbatim beside the report of what that study actually returned and
-        the caveats carried with it. The commit ordering is what makes them evidence, which is why
-        they were held back until the thesis was submitted rather than published early. One thing is
-        still named rather than quietly omitted: the research repository is private, so the commit
-        references quoted here are not reader-verifiable today.
-      </p>
-    </div>
-
-    <details>
-      <summary>The technical version</summary>
-      <div class="inner">
-        <div class="finding">
-          <p class="finding__sign">Where the protocol falls short</p>
-          <p>
-            Pre-registration did not prevent two of my own metrics from turning out to be artifacts
-            of their measurement design — one apparent lead tracked the length of its own lookback
-            window exactly, and one rising hazard was an artifact of a minimum-length floor. Both
-            were diagnosed, dissected, and the verdicts rebuilt on artifact-free re-analyses.
-          </p>
-          <p>
-            Beyond that: the research repository is private, so the commit ordering is not
-            reader-verifiable; no library versions or containers are pinned anywhere; and not every
-            figure comes from a pre-registered component. The cohorts are nested rather than
-            independent, and the corpus is six weeks of one venue's liquid, actively-repriced head.
-          </p>
-        </div>
-      </div>
-    </details>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../index.html">Home</a> · <a href="../projects/index.html">Projects</a> · <a href="../research/index.html">Research</a> · <a href="../notes/index.html">Notes</a> · <a href="../how-i-work/index.html">How I Work</a> · <a href="../about/index.html">About</a> · <a href="../cv/index.html">CV</a> · <a href="../glossary/index.html">Glossary</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../cv/index.html">CV</a></li>
+        <li><a href="../research/index.html">Research</a></li>
+        <li><a href="../projects/index.html">Case studies</a></li>
+        <li><a href="../how-i-work/index.html">How I work</a></li>
+        <li><a href="../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-
-<script src="../app.js"></script>
 </body>
 </html>

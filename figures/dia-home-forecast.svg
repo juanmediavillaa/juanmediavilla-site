@@ -1,0 +1,25 @@
+<svg width="100%" style="height:228px" role="img" aria-labelledby="dt-dia-home-forecast dd-dia-home-forecast" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-home-forecast">AI forecasters kept apart from the market price</title>
+  <desc id="dd-dia-home-forecast">Each question has an AI forecast and a market price. A dashed line keeps them apart: the forecasters never see the price. The two are then scored against each other.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="27%" y="1" width="46%" height="40" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Question</text>
+  <line x1="50%" y1="41" x2="50%" y2="60" class="fl"/>
+  <line x1="21%" y1="60" x2="79%" y2="60" class="fl"/>
+  <line x1="21%" y1="60" x2="21%" y2="83" class="fl" marker-end="url(#fh)"/>
+  <line x1="79%" y1="60" x2="79%" y2="83" class="fl" marker-end="url(#fh)"/>
+  <rect x="0.3%" y="85" width="41.4%" height="58" class="fb"/>
+  <text x="21%" y="110" class="ft" text-anchor="middle">AI forecasters</text>
+  <text x="21%" y="130" class="fs" text-anchor="middle">every night</text>
+  <rect x="58.3%" y="85" width="41.4%" height="58" class="fb"/>
+  <text x="79%" y="110" class="ft" text-anchor="middle">Market price</text>
+  <text x="79%" y="130" class="fs" text-anchor="middle">out of sight</text>
+  <line x1="50%" y1="74" x2="50%" y2="154" class="fa fd"/>
+  <line x1="21%" y1="143" x2="21%" y2="168" class="fl"/>
+  <line x1="79%" y1="143" x2="79%" y2="168" class="fl"/>
+  <line x1="21%" y1="168" x2="79%" y2="168" class="fl"/>
+  <line x1="50%" y1="168" x2="50%" y2="185" class="fl" marker-end="url(#fh)"/>
+  <rect x="27%" y="187" width="46%" height="40" class="fb"/>
+  <text x="50%" y="212" class="ft" text-anchor="middle">Score</text>
+</svg>

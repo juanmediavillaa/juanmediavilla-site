@@ -2,7 +2,7 @@
   <title id="dt-dia-permissions">Permissions and gates</title>
   <desc id="dd-dia-permissions">Each agent class gets the narrowest scope that lets it work. Anything irreversible or public stops at an explicit human gate.</desc>
   <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
+  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--sans);fill:var(--ink-2)}.tm{font:12px var(--sans);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}</style>
   <text x="250" y="26" class="ts" text-anchor="middle">read</text>
   <text x="330" y="26" class="ts" text-anchor="middle">write</text>
   <text x="410" y="26" class="ts" text-anchor="middle">git</text>
@@ -28,6 +28,6 @@
   <text x="410" y="163" class="t" text-anchor="middle">yes</text>
   <text x="500" y="163" class="t" text-anchor="middle">yes</text>
   <rect x="470" y="38" width="60" height="140" rx="6" class="bx bx2 dash"/>
-  <text x="8" y="200" class="tm" text-anchor="start">push · deploy · delete · publish → always a human gate</text>
-  <text x="8" y="218" class="tm" text-anchor="start">this site was built across five rounds on a branch never pushed unreviewed</text>
+  <text x="8" y="200" class="tm" text-anchor="start">the rule: push · deploy · delete · publish → a human gate</text>
+  <text x="8" y="218" class="tm" text-anchor="start">for this site: nothing goes live without my review</text>
 </svg>

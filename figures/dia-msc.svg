@@ -1,0 +1,26 @@
+<svg width="100%" style="height:428px" role="img" aria-labelledby="dt-dia-msc dd-dia-msc" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-msc">From the order-book feed to a held-out score</title>
+  <desc id="dd-dia-msc">Every order-book change for the 250 most active markets is recorded. Gaps are logged and masked, price moves are counted per minute across 318 markets, a ladder of models is fitted, and each is scored on markets it did not see, with specifications committed before results.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="14%" y="1" width="72%" height="58" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Order-book stream</text>
+  <text x="50%" y="46" class="fs" text-anchor="middle">250 markets, ms timestamps</text>
+  <line x1="50%" y1="59" x2="50%" y2="91" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="93" width="72%" height="58" class="fb fa"/>
+  <text x="50%" y="118" class="ft" text-anchor="middle">Gap audit</text>
+  <text x="50%" y="138" class="fs" text-anchor="middle">logged and masked</text>
+  <line x1="50%" y1="151" x2="50%" y2="183" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="185" width="72%" height="58" class="fb"/>
+  <text x="50%" y="210" class="ft" text-anchor="middle">Price moves per minute</text>
+  <text x="50%" y="230" class="fs" text-anchor="middle">318 markets, 4.03M bins</text>
+  <line x1="50%" y1="243" x2="50%" y2="275" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="277" width="72%" height="58" class="fb"/>
+  <text x="50%" y="302" class="ft" text-anchor="middle">Model ladder</text>
+  <text x="50%" y="322" class="fs" text-anchor="middle">constant rate up to neural</text>
+  <line x1="50%" y1="335" x2="50%" y2="367" class="fa fd"/>
+  <text x="53%" y="356.0" class="fs" text-anchor="start">spec committed first</text>
+  <rect x="14%" y="369" width="72%" height="58" class="fb"/>
+  <text x="50%" y="394" class="ft" text-anchor="middle">Held-out score</text>
+  <text x="50%" y="414" class="fs" text-anchor="middle">log score in nats, by market</text>
+</svg>

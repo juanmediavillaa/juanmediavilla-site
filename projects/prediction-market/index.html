@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prediction-market research and trading system — Juan Mediavilla</title>
-<meta name="description" content="A 24/7 prediction-market data platform with live inference, order execution and a walk-forward backtester — and the pre-registered test that found no edge.">
+<meta name="color-scheme" content="light">
+<title>Prediction-market research system — Juan Mediavilla</title>
+<meta name="description" content="A read-only system that recorded every order-book change for the 250 most active Polymarket markets, with every gap logged, and the cost-aware tests built on it.">
 <link rel="canonical" href="https://juanmediavilla.com/projects/prediction-market/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://juanmediavilla.com/projects/prediction-market/">
-<meta property="og:title" content="Prediction-market research and trading system — Juan Mediavilla">
-<meta property="og:description" content="A 24/7 prediction-market data platform with live inference, order execution and a walk-forward backtester — and the pre-registered test that found no edge.">
+<meta property="og:title" content="Prediction-market research system — Juan Mediavilla">
+<meta property="og:description" content="A read-only system that recorded every order-book change for the 250 most active Polymarket markets, with every gap logged, and the cost-aware tests built on it.">
 <meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
-<script>try{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="../../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="nav__home" href="../../index.html">Juan Mediavilla</a>
-    <a href="../../projects/index.html" aria-current="page">Projects</a>
-    <a href="../../research/index.html">Research</a>
-    <a href="../../notes/index.html">Notes</a>
-    <a href="../../how-i-work/index.html">How I Work</a>
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../../index.html">Home</a>
+    <a href="../../building/index.html" aria-current="true">Building</a>
+    <a href="../../reading/index.html">Reading</a>
+    <a href="../../thinking/index.html">Thinking</a>
     <a href="../../about/index.html">About</a>
-    <span data-theme-slot></span>
   </div>
 </nav>
 
@@ -36,145 +36,93 @@
 
 <header class="head">
   <div class="wrap">
-    <p class="eyebrow">Research system</p>
-    <h1>Prediction-market research and trading system</h1>
-    <p class="standfirst">A 24/7 platform that watches <a href="../../glossary/index.html#prediction-market"><dfn>prediction
-      markets</dfn></a> continuously, and the machine-learning and evaluation stack built on top of
-      it.</p>
-    <p class="case__meta">Self-built, end to end · May 2026 – ongoing · 718 commits as of 9 Aug 2026</p>
-    <ul class="keyfacts">
-      <li><b>718</b><span>commits, built solo</span></li>
-      <li><b>~1.05 TB</b><span>archived, as of Aug 2026</span></li>
-      <li><b>400</b><span>resolved markets in the audited panel</span></li>
-      <li><b>188,856</b><span>trades in that panel</span></li>
-    </ul>
+    <p class="eyebrow">Data and research system</p>
+    <h1>Prediction-market research system</h1>
+    <p class="standfirst">A read-only system that recorded every order-book change for the 250 most active Polymarket markets, logged every gap in its own recording, and fed the models and cost-aware tests behind my MSc dissertation.</p>
+    <p class="case__meta">May 2026 – present, being archived · Python, WebSockets, Parquet · private repository</p>
   </div>
 </header>
 
-<article class="section">
+<article class="essay essay--project">
   <div class="wrap">
-<div class="rail">
-  <div class="rail__label"><p class="eyebrow">The build</p></div>
-  <div class="rail__body">
-<h2>What I built</h2>
-    <div class="plain">
-      <p>
-        Six scheduled collectors running every 15 to 60 minutes, plus real-time ingest over
-        WebSockets, feeding an archive of <strong>~1.05 TB as of August 2026</strong> — that is the self-reported total on cloud storage; the server itself holds a 250 GB working set that fills and is periodically offloaded, which is its own small operational discipline. Every gap in the feed is logged and masked
-        rather than interpolated, and continuity is accounted for rather than assumed — which is
-        what makes the absence of activity evidence instead of missing data. Out of that corpus I
-        built a licence-clean, hash-verified panel of <strong>400 resolved markets and 188,856
-        trades</strong>.
-      </p>
-      <p>
-        On top sits the machine learning: gradient-boosted models with
-        <a href="../../glossary/index.html#isotonic-calibration"><dfn>isotonic calibration</dfn></a>
-        running <strong>live inference and order execution</strong>, a
-        <a href="../../glossary/index.html#walk-forward"><dfn>walk-forward</dfn></a> backtester with
-        realistic fill simulation, and a behavioural clustering pipeline — UMAP, HDBSCAN and
-        Gaussian mixtures — over 3,413 wallets.
-      </p>
-    </div>
-
-    <div class="term">
-      <div class="term__bar"><span class="term__dot"></span><span class="term__dot"></span><span class="term__dot"></span> collector status — hostnames and paths removed</div>
-      <pre role="region" tabindex="0" aria-label="Terminal output">$ systemctl --user list-timers 'poly-*'
-UNIT                      ACTIVATES              EVERY
-poly-books.timer          poly-books.service     15min
-poly-trades.timer         poly-trades.service    15min
-poly-markets.timer        poly-markets.service   30min
-poly-resolved.timer       poly-resolved.service  60min
-poly-wallets.timer        poly-wallets.service   60min
-poly-crypto5m.timer       poly-crypto5m.service  15min
-<span class="dim">6 timers listed. 1 dormant unit not shown.</span>
-
-$ poly-status --audit
-<span class="ok">gaps  19 &gt;1s over an 18-day window, 74.6 min total (~4.1 min/day)</span>
-<span class="ok">replay median touch-match 0.9992 across 19 markets</span>
-<span class="dim">structural audit: 219 markets, 0 defects</span></pre>
-    </div>
-
-    <figure>
-<!-- DIAGRAM:dia-pipeline -->
-<svg viewBox="0 0 660 240" role="img" aria-labelledby="dt-dia-pipeline dd-dia-pipeline" xmlns="http://www.w3.org/2000/svg">
-  <title id="dt-dia-pipeline">The collection pipeline</title>
-  <desc id="dd-dia-pipeline">Six scheduled collectors write to storage on a 15 to 60 minute cadence. A gap audit checks continuity, and the audited output is a panel of 400 resolved markets and 188,856 trades.</desc>
-  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--muted)"/></marker></defs>
-  <style>.bx{fill:var(--surface);stroke:var(--line);stroke-width:1}.bx1{stroke:var(--c1);stroke-width:1.5}.bx2{stroke:var(--c2);stroke-width:1.5}.bx3{stroke:var(--c3);stroke-width:1.5}.t{font:13px var(--sans);fill:var(--ink)}.ts{font:12px var(--mono);fill:var(--ink-2)}.tm{font:12px var(--mono);fill:var(--ink-2)}.ar{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#a)}.ar1{stroke:var(--c1)}.ar2{stroke:var(--c2)}.dash{stroke-dasharray:4 3}.pulse{opacity:0}</style>
-  <g><rect x="8" y="18" width="118" height="20" rx="6" class="bx bx1"/><title>scheduled collector 1, dispatched every 15–60 minutes</title><text x="67" y="28" class="t" text-anchor="middle" dominant-baseline="middle">collector 1</text></g>
-  <g><rect x="8" y="42" width="118" height="20" rx="6" class="bx bx1"/><title>scheduled collector 2, dispatched every 15–60 minutes</title><text x="67" y="52" class="t" text-anchor="middle" dominant-baseline="middle">collector 2</text></g>
-  <g><rect x="8" y="66" width="118" height="20" rx="6" class="bx bx1"/><title>scheduled collector 3, dispatched every 15–60 minutes</title><text x="67" y="76" class="t" text-anchor="middle" dominant-baseline="middle">collector 3</text></g>
-  <g><rect x="8" y="90" width="118" height="20" rx="6" class="bx bx1"/><title>scheduled collector 4, dispatched every 15–60 minutes</title><text x="67" y="100" class="t" text-anchor="middle" dominant-baseline="middle">collector 4</text></g>
-  <g><rect x="8" y="114" width="118" height="20" rx="6" class="bx bx1"/><title>scheduled collector 5, dispatched every 15–60 minutes</title><text x="67" y="124" class="t" text-anchor="middle" dominant-baseline="middle">collector 5</text></g>
-  <g><rect x="8" y="138" width="118" height="20" rx="6" class="bx bx1"/><title>scheduled collector 6, dispatched every 15–60 minutes</title><text x="67" y="148" class="t" text-anchor="middle" dominant-baseline="middle">collector 6</text></g>
-  <text x="8" y="172" class="ts" text-anchor="start">6 scheduled + 1 dormant</text>
-  <g><rect x="160" y="60" width="116" height="56" rx="6" class="bx bx1"/><title>each collector runs on a systemd timer</title><text x="218" y="83" class="t" text-anchor="middle" dominant-baseline="middle">systemd timers</text><text x="218" y="99" class="ts" text-anchor="middle" dominant-baseline="middle">15–60 min</text></g>
-  <g><rect x="302" y="60" width="126" height="56" rx="6" class="bx bx3"/><title>server working set; periodically offloaded to a ~1.05 TB archive</title><text x="365" y="83" class="t" text-anchor="middle" dominant-baseline="middle">storage</text><text x="365" y="99" class="ts" text-anchor="middle" dominant-baseline="middle">250 GB working set</text></g>
-  <g><rect x="452" y="20" width="200" height="46" rx="6" class="bx bx2"/><title>every feed gap is logged and masked, never interpolated</title><text x="552" y="38" class="t" text-anchor="middle" dominant-baseline="middle">gap audit</text><text x="552" y="54" class="ts" text-anchor="middle" dominant-baseline="middle">continuity accounting</text></g>
-  <g><rect x="452" y="96" width="200" height="56" rx="6" class="bx bx3"/><title>licence-clean and hash-verified; 382 used in the backtests</title><text x="552" y="119" class="t" text-anchor="middle" dominant-baseline="middle">audited panel</text><text x="552" y="135" class="ts" text-anchor="middle" dominant-baseline="middle">400 markets · 188,856 trades</text></g>
-  <path d="M128 28 L158 88" class="ar ar1"/>
-  <path d="M128 52 L158 88" class="ar ar1"/>
-  <path d="M128 76 L158 88" class="ar ar1"/>
-  <path d="M128 100 L158 88" class="ar ar1"/>
-  <path d="M128 124 L158 88" class="ar ar1"/>
-  <path d="M128 148 L158 88" class="ar ar1"/>
-  <path d="M278 88 L308 88" class="ar "/>
-  <path d="M422 80 L450 52" class="ar ar2"/>
-  <path d="M422 96 L450 118" class="ar "/>
-  <text x="8" y="196" class="tm" text-anchor="start">every gap logged and masked — never interpolated</text>
-  <text x="8" y="212" class="tm" text-anchor="start">offloaded to a ~1.05 TB archive (self-reported, Aug 2026)</text>
+    <div class="essay__body">
+<p>Are <a href="../../glossary/index.html#prediction-market"><dfn>prediction-market</dfn></a> prices any good as forecasts, and can a trader beat them once the costs of trading are paid? Both questions need fine-grained data. Public data on these markets is usually polled every 15 to 60 minutes, too coarse to see when prices move. So I built collectors that record every change to the <a href="../../glossary/index.html#order-book"><dfn>order book</dfn></a>, the live list of offers to buy and sell, as it happens, with the venue’s millisecond timestamp, for the 250 most active markets on Polymarket. They only listen: no orders are placed and no money is used.</p>
+<p>The data became my MSc dissertation, and this system also ran the dissertation’s preliminary study. Two answers came back. The prices are good forecasts: they beat a simple rule at every lead time I tested, and got better as the deadline neared. And the trading patterns are real but thin: of five families of strategy, four found structure that the cost of trading, the spread more often than the fee, absorbed, and the fifth didn’t survive the correction for running many tests.</p>
+<h2 id="why">Why costs decide it</h2>
+<p>Every trade in these tests pays to cross the spread, the gap between the best price to buy and the best price to sell. It works like a currency kiosk at an airport, which buys at one rate and sells at another: a pattern worth less than that gap loses money each time you act on it, however real it is. That is what happened here. The patterns were there in the prices, and smaller than what it costs to trade them.</p>
+<p>To judge the prices themselves I used the <a href="../../glossary/index.html#brier"><dfn>Brier score</dfn></a>: how far a probability was from what happened, squared. Being nearly sure and right costs almost nothing; being nearly sure and wrong costs the most. Lower is better, and a perfect forecaster scores zero.</p>
+<p>The other half of the job is honesty about the recording itself. A quiet market and a broken feed look the same: both show nothing. So every outage is logged with its times and reason, like a guard noting when the camera was off, so that an empty tape is never taken for an empty room.</p>
+<h2 id="detail">How it works, in detail</h2>
+<figure>
+<!-- DIAGRAM:dia-pmrs -->
+<svg width="100%" style="height:704px" role="img" aria-labelledby="dt-dia-pmrs dd-dia-pmrs" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-pmrs">The research system, from venue to test</title>
+  <desc id="dd-dia-pmrs">A selector picks the 250 most active markets every 30 minutes. Streaming collectors in three shards record every book change, logging every gap. Daily Parquet files are mirrored to verified cloud storage, the book is rebuilt with only two-sided quotes kept, and gap-masked panels feed models and cost-aware tests whose specifications were committed first.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="14%" y="1" width="72%" height="58" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Market selector</text>
+  <text x="50%" y="46" class="fs" text-anchor="middle">top 250, every 30 min</text>
+  <line x1="50%" y1="59" x2="50%" y2="91" class="fl" marker-end="url(#fh)"/>
+  <text x="53%" y="80.0" class="fs" text-anchor="start">market list</text>
+  <rect x="14%" y="93" width="72%" height="58" class="fb"/>
+  <text x="50%" y="118" class="ft" text-anchor="middle">Streaming collectors</text>
+  <text x="50%" y="138" class="fs" text-anchor="middle">3 shards: 200 / 200 / 100</text>
+  <line x1="50%" y1="151" x2="50%" y2="183" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="185" width="72%" height="58" class="fb fa"/>
+  <text x="50%" y="210" class="ft" text-anchor="middle">Gap audit</text>
+  <text x="50%" y="230" class="fs" text-anchor="middle">shard, reason, start, end</text>
+  <line x1="50%" y1="243" x2="50%" y2="275" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="277" width="72%" height="58" class="fb"/>
+  <text x="50%" y="302" class="ft" text-anchor="middle">Daily Parquet files</text>
+  <text x="50%" y="322" class="fs" text-anchor="middle">~2.4 GB of changes a day</text>
+  <line x1="50%" y1="335" x2="50%" y2="367" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="369" width="72%" height="58" class="fb"/>
+  <text x="50%" y="394" class="ft" text-anchor="middle">Verified cloud copy</text>
+  <text x="50%" y="414" class="fs" text-anchor="middle">size + MD5 checked first</text>
+  <line x1="50%" y1="427" x2="50%" y2="459" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="461" width="72%" height="58" class="fb"/>
+  <text x="50%" y="486" class="ft" text-anchor="middle">Book replay</text>
+  <text x="50%" y="506" class="fs" text-anchor="middle">two-sided quotes only</text>
+  <line x1="50%" y1="519" x2="50%" y2="551" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="553" width="72%" height="58" class="fb"/>
+  <text x="50%" y="578" class="ft" text-anchor="middle">Masked panels</text>
+  <text x="50%" y="598" class="fs" text-anchor="middle">gaps excluded, never filled</text>
+  <line x1="50%" y1="611" x2="50%" y2="643" class="fa fd"/>
+  <text x="53%" y="632.0" class="fs" text-anchor="start">spec committed first</text>
+  <rect x="14%" y="645" width="72%" height="58" class="fb"/>
+  <text x="50%" y="670" class="ft" text-anchor="middle">Models and tests</text>
+  <text x="50%" y="690" class="fs" text-anchor="middle">costs, bootstrap, BH</text>
 </svg>
-<!-- /DIAGRAM:dia-pipeline -->
-      <figcaption>
-        <b>What you're looking at:</b> how the platform is wired. Six collectors run on their own
-        timers, write to storage, and everything passes a gap audit before it becomes the panel the
-        models are evaluated on. The audit is the part that matters: it is what lets a quiet market
-        count as evidence rather than as missing data.
-        <span class="prov">Cadences and audit figures as of the 18-day server window ·
-        infrastructure detail deliberately omitted</span>
-      </figcaption>
-    </figure>
-
-    <h2>What was hard</h2>
-    <div class="plain">
-      <p>
-        Reliability turned out to be an auditing problem rather than an uptime problem. A collector
-        that misses an hour is not a disaster; a collector that misses an hour <em>silently</em>
-        destroys the analysis, because in this work the absence of a price move is itself the
-        signal. So the pipeline records what it failed to see and masks those windows, and one lost
-        collection day is carried as a declared 45-hour gap rather than quietly interpolated away.
-      </p>
-      <p>
-        The second hard choice was in the backtester. One strategy needed the queue of resting buy
-        and sell offers, which the historical data does not contain. Substituting a rough stand-in
-        would have produced a number — and that number would have been fiction. It declines to run
-        instead, and reports why.
-      </p>
-    </div>
-
-    <h2>What I found</h2>
-    <div class="plain">
-      <p>
-        <strong>Trader behaviour predicts profit.</strong> The behavioural clustering produced types
-        that hold up against held-out profit and loss, which mattered beyond the result itself: it
-        broke a circular definition — "informed traders are the ones who make money" — that had
-        blocked two earlier research directions.
-      </p>
-      <p>
-        <strong>None of the four candidate strategies beat a random baseline.</strong> That is the
-        answer the platform was built to produce, and it is worth as much as a positive would have
-        been: it is a measurement, not a disappointment. The fourth strategy is the one I would
-        point at in an interview — it abstained on every market rather than trade on a signal the
-        data could not supply.
-      </p>
-    </div>
-    <figure>
+<!-- /DIAGRAM:dia-pmrs -->
+<figcaption>The path from the venue to a test. The highlighted box is the gap audit: every outage is logged with its shard, reason and times, so a quiet market can be told apart from a broken feed. The dashed arrow is the rule that each test’s specification was committed before its result.<span class="prov">System design · numbers from the dissertation</span></figcaption>
+</figure>
+<p><em>Selection.</em> Every 30 minutes, markets that are open, have an order book and resolve within 30 days are ranked by volume and cut at 250. The streaming side re-reads the list every 60 seconds.</p>
+<p><em>Streams.</em> 250 markets mean 500 token subscriptions, one for each outcome (Yes and No) of each market, split across three shards (separate live connections) of 200, 200 and 100, so a dropped connection costs at most one shard. Each collector runs in its own process and writes a heartbeat, a small file that says it is still alive, which a supervisor reads. Collection runs on two hosts.</p>
+<p><em>Records.</em> Book changes, full-depth snapshots of the whole book every two to three minutes, the trade tape and resolutions, written as daily Parquet files: about 2.4 GB a day of book changes, 0.3 GB of snapshots and 0.1 GB of trades. Each finished day is mirrored to cloud storage and checked by size and MD5 checksum, a fingerprint of the file, before anything local is deleted.</p>
+<p><em>Rebuilding the book.</em> Start from a full snapshot and apply each change in the venue’s time order. A record gives a usable midpoint, the price halfway between the best bid (the highest offer to buy) and the best ask (the lowest offer to sell), only if the best bid is above 0, the best ask is below 1 and the bid is below the ask. Anything else is dropped, never repaired.</p>
+<p><em>Tests.</em> Each test committed its entry and exit rules, its costs and its pass criteria before any outcome was computed. Costs: the taker fee as documented by the venue, rate × p × (1 − p) per share, and a 1¢ half-spread fixed in advance. Intervals come from a <a href="../../glossary/index.html#bootstrap"><dfn>market-clustered bootstrap</dfn></a>, which resamples whole markets to see how much a result could vary, with Benjamini–Hochberg correction for running many tests in each family.</p>
+<p class="entry__stack">Python; <code>websockets</code> for the live streams, <code>requests</code>, <code>pyarrow</code> for Parquet (ZSTD); numpy, pandas, scipy, scikit-learn, statsmodels, hmmlearn, PyTorch and PyMC for the models; flat files only, no database; systemd on Linux (Windows Task Scheduler at first); rclone with size and MD5 checks; pytest.</p>
+<h2 id="findings">What each test found</h2>
+<h3>Prices beat a simple rule at every lead time tested</h3>
+<p>The market’s own prices were better forecasts than a simple base-rate rule, and they got better as the deadline neared: a Brier score of 0.045 a day before resolution, 0.040 at six hours and 0.034 at one hour. The rule gives each market the share of its category that resolved Yes. It is worked out afterwards on the same markets, so it is a benchmark looking back. The margins were −0.145, −0.152 and −0.119, and every interval excluded zero (254, 256 and 125 markets).<span class="prov">Source: Dissertation p.115, p.118, p.119, Table A.1 p.120</span></p>
+<h3>Real patterns, none of them tradable</h3>
+<p>None of the five trading ideas survived. I froze a specification for each family before testing it. Longshot decay passed in none of 30 price buckets after costs. Across 19,038 jumps, every surviving jump-reversion cell lost money after costs. Momentum passed in 8 of 15 cells before costs and failed after. Between markets, 0 of 192 out-of-sample lead–lag tests survived correction. Relative value made +0.386¢ a trade before costs against about 1.96¢ of cost, netting −1.577¢.<span class="prov">Source: Dissertation p.120–121 (the spread, more often than the fee, as the binding cost, p.121)</span></p>
+<h3>An arbitrage that lasted 36 milliseconds</h3>
+<p>Risk-free profit appeared exactly once, for about a thirtieth of a second. I scanned 814 markets and about 730 million book events for sets of outcomes priced to add up to less than certainty. Of twelve real gross opportunities, up to 3¢ each, one survived fees, for 36 milliseconds.<span class="prov">Source: Dissertation p.121</span></p>
+<h3>One record in nine on this feed is not a price</h3>
+<p>The feed reports an empty side of the book as a price of exactly 0 or 1, and a midpoint averaged against that isn’t a price. That covers 11.2% of 401 million records. I drop them and never repair them. A market with no valid two-sided book at a given horizon drops out there; at one hour that is 189 of 314 markets.<span class="prov">Source: Dissertation p.36, p.127</span></p>
+<h3>Every gap is counted</h3>
+<p>When the recorder dropped out, I logged and measured the gap. Over the 18-day server window there were 19 gaps longer than a second, 74.6 minutes in total, the longest 18.3 minutes, mostly reconnects. One day was lost to a full disk and is masked as a single 45.3-hour gap. A structural audit of 219 markets found no crossed quotes and no negative sizes.<span class="prov">Source: Dissertation p.34, p.35–36, p.135</span></p>
+<h3>What the data ruled out</h3>
+<ul><li><b>Trade history alone can’t answer timing questions.</b> In the trades-only history, 0 markets had data at 24 hours before resolution, 3 at six hours and 19 at one hour, which is why the live collection exists.</li><li><b>Four early strategies showed no edge over random trading.</b> In May 2026, on a separate download of 382 resolved markets: <a href="../../glossary/index.html#p-value"><dfn>p</dfn></a> = 0.498, 0.601 and 0.613, where a p-value is how easily chance alone explains the result; the fourth abstained because that data had no order-book depth.</li></ul>
+<figure>
 <!-- FIGURE:fig-strategies -->
 <div class="scroll" role="region" tabindex="0" aria-label="Four strategies against a random baseline — scrollable chart">
 <svg viewBox="0 0 640 212" role="img" aria-labelledby="t-fig-strategies d-fig-strategies" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <title id="t-fig-strategies">Four strategies against a random baseline</title>
   <desc id="d-fig-strategies">Three strategies score no edge with p-values far above 0.05. The fourth is not plotted: it abstained on every market because the data lacks the signal it needs.</desc>
-  <style>.lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}.lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#0D0B14)}.ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#111)}.axis{stroke:var(--line,#E4E2EE);stroke-width:1}.rule{stroke:var(--muted,#7B7890);stroke-width:1;stroke-dasharray:3 3}.bar{fill:var(--c1,#4F46E5)}.bar-2{fill:var(--c3,#0E9384)}.ser{fill:none;stroke:var(--c1,#4F46E5);stroke-width:2}.ser-2{fill:none;stroke:var(--c2,#E8590C);stroke-width:1.5;stroke-dasharray:5 3}.dot{fill:var(--c1,#4F46E5)}.dot-2{fill:var(--ink-2)}.cell{fill:var(--c1,#4F46E5)}.cv{font:12px var(--mono,monospace);fill:var(--ink,#111)}.cv.hi{fill:#fff}</style>
+  <style>.lbl{font:12px var(--mono,monospace);fill:var(--ink-2)}.lbl-i{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.ttl{font:13px var(--sans,sans-serif);fill:var(--ink,#1B1D22)}.axis{stroke:var(--line,#DEDACF);stroke-width:1}.rule{stroke:var(--muted,#85868A);stroke-width:1;stroke-dasharray:3 3}.bar{fill:var(--c1,#2F5496)}.bar-2{fill:var(--c3,#9A4058)}.ser{fill:none;stroke:var(--c1,#2F5496);stroke-width:2}.ser-2{fill:none;stroke:var(--c2,#B07A1E);stroke-width:1.5;stroke-dasharray:5 3}.dot{fill:var(--c1,#2F5496)}.dot-2{fill:var(--ink-2)}.cell{fill:var(--c1,#2F5496)}.cv{font:12px var(--mono,monospace);fill:var(--ink,#1B1D22)}.cv.hi{fill:#fff}</style>
   <line x1="186" y1="22" x2="186" y2="186" class="rule"/>
   <text x="186" y="16" class="lbl" text-anchor="middle">p = 0.05</text>
   <text x="0" y="48" class="lbl-i" text-anchor="start">mean_reversion_v1</text>
@@ -204,99 +152,36 @@ $ poly-status --audit
 <p class="scroll-hint">Chart scrolls sideways on a narrow screen — or open “Show the numbers” below.</p>
 <details class="figdata"><summary>Show the numbers</summary><div class="scroll" role="region" tabindex="0" aria-label="Data table"><table><thead><tr><th scope="col">strategy</th><th scope="col">n markets</th><th scope="col">trades taken</th><th scope="col">p value vs random</th><th scope="col">verdict</th></tr></thead><tbody><tr><td>mean_reversion_v1</td><td>382</td><td>67</td><td>0.4978</td><td>NO_EDGE</td></tr><tr><td>longshot_fade_v1</td><td>382</td><td>157</td><td>0.6007</td><td>NO_EDGE</td></tr><tr><td>depth_imbalance_v1</td><td>382</td><td>0</td><td>NOT_APPLICABLE</td><td>NOT_APPLICABLE</td></tr><tr><td>regime_conditioned_v1</td><td>382</td><td>4</td><td>0.6127</td><td>NO_EDGE</td></tr></tbody></table></div></details>
 <!-- /FIGURE:fig-strategies -->
-      <figcaption>
-        <b>What you're looking at:</b> four strategies, one row each. The bar length is the <a href="../../glossary/index.html#p-value"><dfn>p-value</dfn></a> — how easily random chance alone could have produced a result this good — so a <em>short</em> bar would
-        be a real signal, and all three of these are long. The dashed line is the usual threshold
-        for taking a result seriously; nothing comes close to it. The fourth row has no bar at all,
-        because that strategy refused to run on data that lacked the information it needed.
-        <span class="prov">n = 382 resolved markets · 2,000 clustered resamples, seed 17 · data
-        2026-05-31 · <b>pre-registered</b> · out-of-sample ·
-        <a href="../../data/strategies.csv">strategies.csv</a></span>
-      </figcaption>
-    </figure>
-
-    <p class="code-src">strategies/depth_imbalance.py — the abstention path</p>
-    <pre class="code" role="region" tabindex="0" aria-label="Code excerpt">    snap = market_state.get("latest_snapshot")
-    if snap is None:
-        return _abstain("latest_snapshot missing from state")
-    dimb = getattr(snap, "depth_imbalance", None)
-    if dimb is None:
-        return _abstain("L2 depth_imbalance not available (L1-only snapshot)")
-    mid = float(getattr(snap, "mid", 0.0))
-    if not (self.extreme_lo &lt; mid &lt; self.extreme_hi):
-        return _abstain(
-            f"mid {mid:.3f} is at extreme; depth imbalance there is "
-            f"artifactual not informational")</pre>
-    <p>
-      Here <code>L2</code> means the full list of resting buy and sell offers, and <code>L1</code> only the single best price on each side. Three separate reasons to decline, and no branch that guesses. <code>_abstain</code> returns
-      "no trade" with the reason attached, so the refusal is recorded rather than silent.
-    </p>
-
-    <details>
-      <summary>The technical version</summary>
-      <div class="inner">
-        <p>
-          A complete research stack for a prediction-market venue: continuous collection, a
-          modelling layer, and a fee-aware backtester. Six scheduled collectors feed an audited
-          panel of <span class="num">400</span> resolved markets and
-          <span class="num">188,856</span> trades, licence-clean and hash-verified. A predecessor
-          execution line on BTC used gradient boosting with
-          <a href="../../glossary/index.html#isotonic-calibration"><dfn>isotonic calibration</dfn></a>
-          across 35 tested hypotheses; its recorded limitation is that win rate is flat across edge
-          magnitude, so the model captures direction but not conviction.
-        </p>
-        <div class="finding">
-          <p class="finding__sign">Headline result — negative</p>
-          <p>
-            All four candidate strategies scored <span class="num">NO_EDGE</span> against a random
-            baseline under a market-clustered
-            <a href="../../glossary/index.html#bootstrap">bootstrap</a>:
-            <code>mean_reversion_v1</code> <a href="../../glossary/index.html#p-value"><dfn>p</dfn></a><span class="num">=0.498</span>,
-            <code>longshot_fade_v1</code> <span class="num">p=0.601</span>,
-            <code>regime_conditioned_v1</code> <span class="num">p=0.613</span>. Verdict bands were
-            fixed in advance: below 0.05 beats random, 0.05–0.20 weak, at or above 0.20 no edge.
-          </p>
-          <p>
-            <code>depth_imbalance_v1</code> returned <span class="num">NOT_APPLICABLE</span>: the
-            historical dataset carries no
-            <a href="../../glossary/index.html#order-book"><dfn>L2 depth</dfn></a> — bid and ask are
-            null on every snapshot per the data audit — so its only signal is missing everywhere and
-            it abstains universally. Reported as not applicable rather than faked with a
-            tape-derived proxy.
-          </p>
-        </div>
-        <div class="finding">
-          <p class="finding__sign">One positive, with its caveat</p>
-          <p>
-            A behavioural trader typology reached <span class="num">BEHAVIOR_PREDICTS_PNL</span> on
-            held-out profit and loss — Kruskal–Wallis <span class="num">p=7.7e-07</span>, with 6 of
-            45 pairs surviving Bonferroni correction. Cluster stability was only
-            <span class="num">MIXED</span>: mean bootstrap adjusted Rand index
-            <span class="num">0.41</span>. Reported with that caveat attached rather than on the
-            strength of the p-value alone.
-          </p>
-        </div>
-        <p class="entry__stack">
-          Real-time WebSocket pipelines, XGBoost with isotonic calibration, live inference and order
-          execution, <a href="../../glossary/index.html#walk-forward"><dfn>walk-forward</dfn></a>
-          backtesting with realistic fill simulation, Linux, systemd.
-        </p>
-      </div>
-    </details>
-  </div>
-</div>
+<figcaption>The May 2026 exploratory harness. Each bar is how easily chance alone explains a strategy’s result against random trading; all three are far past the 0.05 line. Exploratory, on a separate download.<span class="prov">n = 382 markets · <a href="../../data/strategies.csv">strategies.csv</a></span></figcaption>
+</figure>
+<h2 id="scope">Scope and next steps</h2>
+<p>The study covers the liquid head of one venue over six weeks, with fees taken from the venue’s documented fee schedule.</p>
+<p>Next, from the dissertation: capture two venues at once, such as Polymarket against Kalshi, and refit the models on the guarded panels.</p>
+<h3>Links</h3>
+<ul><li><a href="../../research/msc/index.html">The MSc dissertation</a> built on this data.</li><li><a href="../../projects/data-portal/index.html">The market-data portal</a>: documenting the archive.</li><li><a href="../../data/strategies.csv">strategies.csv</a>: the exploratory harness results.</li><li>The repository is private. The dissertation says the panels and collection software are available on reasonable request.</li></ul>
+    </div>
   </div>
 </article>
 
-<div class="wrap"><nav class="pager" aria-label="More work"><p></p><p><span>Next</span><a href="../../projects/wallet-intelligence/index.html">Wallet-intelligence engine →</a></p></nav></div>
+<div class="wrap"><nav class="pager" aria-label="More projects"><p><span>Previous</span><a href="../../research/thesis/index.html">← The dissertation, result by result</a></p><p><span>Next</span><a href="../../projects/wallet-intelligence/index.html">Wallet-intelligence engine →</a></p></nav></div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../../index.html">Home</a> · <a href="../../projects/index.html">Projects</a> · <a href="../../research/index.html">Research</a> · <a href="../../notes/index.html">Notes</a> · <a href="../../how-i-work/index.html">How I Work</a> · <a href="../../about/index.html">About</a> · <a href="../../cv/index.html">CV</a> · <a href="../../glossary/index.html">Glossary</a></p>
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../../cv/index.html">CV</a></li>
+        <li><a href="../../research/index.html">Research</a></li>
+        <li><a href="../../projects/index.html">Case studies</a></li>
+        <li><a href="../../how-i-work/index.html">How I work</a></li>
+        <li><a href="../../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-
-<script src="../../app.js"></script>
 </body>
 </html>

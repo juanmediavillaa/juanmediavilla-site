@@ -1,0 +1,17 @@
+<svg width="100%" style="height:160px" role="img" aria-labelledby="dt-dia-catches dd-dia-catches" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-catches">Who caught the seven errors</title>
+  <desc id="dd-dia-catches">Of seven catches that changed a result, three came from a reader with no stake in the work, two from me, one from the worker running its own scan again, and one from someone holding the answer key.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <circle cx="8" cy="20" r="6" class="ff"/>
+  <circle cx="28" cy="20" r="6" class="ff"/>
+  <circle cx="48" cy="20" r="6" class="ff"/>
+  <text x="74" y="25" class="ft" text-anchor="start">A reader with no stake</text>
+  <circle cx="8" cy="60" r="6" class="fg"/>
+  <circle cx="28" cy="60" r="6" class="fg"/>
+  <text x="74" y="65" class="ft" text-anchor="start">Me, reading the output</text>
+  <circle cx="8" cy="100" r="6" class="fg"/>
+  <text x="74" y="105" class="ft" text-anchor="start">The worker, checking again</text>
+  <circle cx="8" cy="140" r="6" class="fg"/>
+  <text x="74" y="145" class="ft" text-anchor="start">Someone with the answer key</text>
+</svg>

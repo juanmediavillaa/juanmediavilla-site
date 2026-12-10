@@ -18,14 +18,10 @@ import re
 import sys
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SITE / "tools"))
+from sitegen import ICON, footer, nav as shell_nav, ver  # noqa: E402
 OUT = SITE / "glossary" / "index.html"
 
-# The favicon is an inline data: URI, so it costs no request and matches the
-# hand-written pages exactly. Keep it identical to the one in those pages.
-ICON = ("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'"
-        "%3E%3Crect%20width='64'%20height='64'%20rx='13'%20fill='%234F46E5'/%3E%3Ctext%20x='32'%20"
-        "y='45'%20font-family='Helvetica,Arial,sans-serif'%20font-size='33'%20font-weight='700'%20"
-        "fill='%23ffffff'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E")
 
 # (slug, term, plain definition, worked example from my own results or None)
 TERMS: list[tuple[str, str, str, str | None]] = [
@@ -37,11 +33,12 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      "certain than it is.",
      "The strategy results use 2,000 clustered resamples with the market as the unit."),
 
-    ("credible-interval", "Credible interval",
+    ("credible-interval", "Interval (confidence or credible)",
      "The range a true value plausibly sits in. It is an honesty device: it says how precise the "
-     "estimate is <em>not</em>. Read one out loud rather than skipping it — “[3,256, 23,292]” "
+     "estimate is <em>not</em>. Read one out loud instead of skipping it. “[3,256, 23,292]” "
      "means somewhere between about three thousand and twenty-three thousand, and no more precise "
-     "than that.",
+     "than that. A confidence interval comes from resampling; a credible interval from a Bayesian "
+     "posterior. The dissertation’s intervals are mostly the first kind.",
      None),
 
     ("dwell-time", "Dwell time",
@@ -52,15 +49,9 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      "A way of comparing several methods across many test cases at once, while allowing for the "
      "fact that some test cases are simply harder than others. It answers “is any of these "
      "genuinely better?” rather than “which scored highest?”.",
-     "Across 22 people, six activity-recognition models gave p = 0.296 — the ranking between them "
+     "Across 22 people, six activity-recognition models gave p = 0.296. The ranking between them "
      "is indistinguishable from noise."),
 
-    ("hazard-rate", "Hazard rate",
-     "The chance that something ends in the next minute, given that it has not ended yet. A rising "
-     "hazard means the longer it has run, the sooner it will stop. A falling hazard means the "
-     "opposite.",
-     "Mine falls, from 0.325 to 0.167 per minute. The longer a burst of activity has already "
-     "lasted, the more likely it is to keep going. Young bursts die young."),
 
     ("held-out", "Held out (out-of-sample)",
      "Tested on data the model never saw while it was being built. A model checked against the "
@@ -68,28 +59,24 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      None),
 
     ("hawkes", "Hawkes process (self-exciting)",
-     "A model where every event makes the next one more likely for a while — earthquakes and "
+     "A model where every event makes the next one more likely for a while, like earthquakes and "
      "aftershocks. Nothing hidden is driving it. The activity is its own cause.",
-     "The central question of my thesis was whether the market has a hidden mood that turns busy "
-     "before the prices move, or whether price moves simply cause more price moves. The answer "
-     "was the second."),
+     "In my dissertation it predicted held-out activity better than the two-state model I had "
+     "specified in advance, by 48,970 nats. A three-state model tried afterwards beat it by 37,868, "
+     "so the dissertation draws no general verdict between the two accounts."),
 
-    ("isotonic-calibration", "Isotonic calibration",
-     "Adjusting a model so its confidence means what it says: when it claims 70% confidence it is "
-     "right about 70% of the time. A model can rank things well and still be badly calibrated.",
-     None),
 
     ("lambda", "λ (lambda) — the rate",
      "How often something happens, in events per minute. Always readable as a waiting time: a rate "
      "of 1 per minute is one event every 60 seconds.",
-     "The quiet mode runs at 0.041 moves per minute — one price move about every 25 minutes. The "
-     "busy mode runs at 1.141 — one about every 53 seconds."),
+     "In my dissertation the quiet state runs at about 0.04 moves per minute, or one price move every "
+     "25 minutes or so. The busy state is 27 times faster: roughly one a minute."),
 
     ("leave-one-out", "Leave-one-out",
      "Train on everything except one case, test on the case you left out, then repeat for every "
      "case in turn. Nothing is ever tested on itself.",
      "For the wearable-sensor work the unit left out is a person, which makes the question “does "
-     "this work on someone it has never seen?” — the only question that matters for a product. "
+     "this work on someone it has never seen?”, which is the only question that matters for a product. "
      "For the market work the unit is a market."),
 
     ("macro-f1", "Macro-F1",
@@ -99,19 +86,21 @@ TERMS: list[tuple[str, str, str, str | None]] = [
 
     ("mmpp", "MMPP (Markov-modulated Poisson process)",
      "A model in which the market flips between a quiet mode and a busy mode, and you cannot see "
-     "which mode it is in. You only see the price moves, and have to infer the mode from them — "
-     "like working out whether a room is in a meeting or on a coffee break by listening through "
+     "which mode it is in. You only see the price moves, and have to infer the mode from them. "
+     "It is like working out whether a room is in a meeting or on a coffee break by listening through "
      "the door.",
-     "Mine recovered a real quiet/busy split. It just could not use it to predict anything."),
+     "In my dissertation the busy state reprices about 27 times faster than the quiet one. The "
+     "state is inferred from the moves, so it detects busy spells as they happen, not before."),
 
     ("nats", "Nats (log-evidence)",
      "A unit of how unsurprised a model was by data it had never seen. Higher is better. The "
      "absolute number means little; the comparison between two models on the same data is the "
      "point.",
-     "Partial pooling improved this on all 34 of 34 markets, by a total of 11,400 nats."),
+     "My totals are large because they are summed over millions of one-minute bins: per bin they "
+     "are about 0.012 to 0.020 nats."),
 
     ("nav", "NAV and unitization",
-     "A fund’s total value, divided into units — like shares in a fund. Put money in and you are "
+     "A fund’s total value, divided into units, much like shares. Put money in and you are "
      "issued units at today’s price; take money out and units are redeemed at today’s price. "
      "Everything else in a fund-accounting system exists to keep that arithmetic exactly right.",
      None),
@@ -120,8 +109,8 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      "The list of buy and sell offers resting at each price, waiting to be filled. <b>L2 depth</b> "
      "is how much is stacked up at each level. It says where the pressure is, which a single "
      "quoted price does not.",
-     "My historical data does not contain it. One strategy needed it, so it refused to run rather "
-     "than substitute a rough stand-in — which is why its result is “not applicable” instead of a "
+     "My historical data does not contain it. One strategy needed it, so it refused to run instead "
+     "of substituting a rough stand-in. That is why its result is “not applicable” instead of a "
      "number."),
 
     ("p-value", "p-value",
@@ -135,7 +124,8 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      "Letting each market learn from all the other markets instead of being estimated alone. A "
      "market with barely any data borrows the shape of the typical market, so its estimate is "
      "sensible rather than wild. See also <a href=\"#shrinkage\">shrinkage</a>.",
-     "It improved held-out prediction on every one of 34 markets."),
+     "On 34 markets it gained 11,400 held-out nats (interval 3,256 to 23,292) over fitting each "
+     "market alone."),
 
     ("point-process", "Point process",
      "The branch of maths for “when do things happen in time” — earthquakes, buses, price moves. "
@@ -147,13 +137,14 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      "is independent of the last. It is the baseline that more interesting models have to beat.",
      None),
 
-    ("pre-registration", "Pre-registration",
+    ("pre-registration", "Specification freezing (and pre-registration)",
      "Writing down exactly what you are going to test, and what would count as success, "
-     "<em>before</em> you look at the answer — and committing it to version control so the "
-     "timestamp proves the order. It is what stops you moving the goalposts after seeing the "
-     "result, because moving them afterwards would be visible in the history.",
-     "My thesis carries 14 pre-registered components. It is the reason I can report that my own "
-     "primary test failed rather than quietly re-cutting the measurement until something passed."),
+     "<em>before</em> you look at the answer, so you cannot move the goalposts afterwards. "
+     "<b>Pre-registration</b> deposits that plan with an independent registry before the phenomenon "
+     "has been seen. <b>Specification freezing</b> commits it to your own version history before "
+     "the result, so the timestamps show the order.",
+     "My dissertation froze 14 components this way, each specification committed before its result. "
+     "It is what lets a null result stand as a finding."),
 
     ("prediction-market", "Prediction market",
      "A market where you buy a contract that pays $1 if some event happens and nothing if it does "
@@ -175,17 +166,9 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      "How hard a <a href=\"#partial-pooling\">pooled model</a> pulls a noisy estimate toward the "
      "group average. Estimates built on very little data should be pulled hard; estimates built on "
      "a lot should barely move.",
-     "Mine pulls the data-poor markets 40.5 times harder than the data-rich ones, which is exactly "
-     "the behaviour you want."),
+     "In my dissertation the sparsest markets are pulled up to 40 times harder than the richest, "
+     "which is the behaviour you want."),
 
-    ("truncation", "Truncation artifact",
-     "A measurement error caused by which cases you were able to see in the first place. If you "
-     "only survey people who have already been at a party for twenty minutes, you will conclude "
-     "that nobody ever leaves early — not because it is true, but because the early leavers were "
-     "never in your sample.",
-     "This is exactly what happened to me. A model said bursts of activity get more likely to end "
-     "as they age. It was an artifact of only counting bursts above a minimum length, so I "
-     "rejected it and rebuilt the result without that floor."),
 
     ("walk-forward", "Walk-forward testing",
      "Only ever train on the past and test on the future, stepping forward through time. It is the "
@@ -193,11 +176,24 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      "would not have existed yet.",
      None),
 
-    ("weibull", "Weibull",
-     "A standard mathematical shape for how the risk of something ending changes as it gets older. "
-     "Its shape parameter says whether that risk rises or falls with age.",
-     "Mine came out saying the risk rises. That was a "
-     "<a href=\"#truncation\">truncation artifact</a>, and the corrected result says the opposite."),
+
+    ("logit", "Logit (log-odds)",
+     "A way of rescaling a probability p to log(p / (1 − p)). It stretches the ends: a move from "
+     "0.50 to 0.51 is small, a move from 0.98 to 0.99 is large, which matches how much each one "
+     "actually means.",
+     None),
+
+    ("platt", "Platt scaling",
+     "Passing a forecast through an S-shaped curve to push it away from 50%, because averaged "
+     "forecasts tend to be too timid. Fitted, it learns the curve from data; with a fixed constant, "
+     "as in my AI-forecaster project, nothing is learned from outcomes.",
+     None),
+
+    ("brier", "Brier score",
+     "The squared error of a probability forecast: forecast 0.8 and the event happens, you score "
+     "(1 − 0.8)² = 0.04. Zero is perfect, lower is better. Comparing two forecasters on the same "
+     "events is what makes it mean something.",
+     None),
 
     ("xgboost", "XGBoost",
      "A pile of simple decision rules, each one built to correct the mistakes of the ones before "
@@ -213,15 +209,15 @@ TERMS: list[tuple[str, str, str, str | None]] = [
      "against. It is blind to the probabilities: a model that is right about the order but wrong "
      "about every number scores identically to a perfectly calibrated one.",
      "On the second synthetic bed the best admissible model scored 0.3971 against a base rate of "
-     "0.0206 — ranking fraud about nineteen times better than chance."),
+     "0.0206, so it ranked fraud about nineteen times better than chance."),
 
     ("target-leakage", "Target leakage",
      "Information about the answer smuggled into the inputs. A column counts as leakage when its "
-     "value did not exist yet at the moment the prediction is for — it is a fact about what "
+     "value did not exist yet at the moment the prediction is for. It is a fact about what "
      "happened next. A model using one scores brilliantly and is worth nothing, because at the "
      "moment a real decision has to be made the column is blank.",
      "A settlement column planted in a synthetic bed was worth +0.2231 average precision on its "
-     "own — more than every improvement that project's whole search found, added together."),
+     "own. That is more than every improvement that project's whole search found, added together."),
 ]
 
 
@@ -238,34 +234,24 @@ def render() -> str:
             f"      <p>{plain}</p>{mine_html}\n"
             f"    </div>"
         )
-    nav = "".join(f'<li><a href="#{s}">{html.escape(t)}</a></li>'
+    index = "".join(f'<li><a href="#{s}">{html.escape(t)}</a></li>'
                   for s, t, _p, _m in sorted(TERMS, key=lambda t: t[1].lower()))
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Glossary — Juan Mediavilla</title>
 <meta name="description" content="Every technical term used on this site, defined in plain words, with the number from my own work as the example.">
 <link rel="canonical" href="https://juanmediavilla.com/glossary/">
-<script>try{{var t=localStorage.getItem('theme');if(t&&t!=='system')document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css{ver('style.css')}">
 <link rel="icon" href="{ICON}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" aria-label="Primary">
-  <div class="wrap">
-    <a class="nav__home" href="../index.html">Juan Mediavilla</a>
-    <a href="../projects/index.html">Projects</a>
-    <a href="../research/index.html">Research</a>
-    <a href="../notes/index.html">Notes</a>
-    <a href="../how-i-work/index.html">How I Work</a>
-    <a href="../about/index.html">About</a>
-    <span data-theme-slot></span>
-  </div>
-</nav>
+{shell_nav("../", "glossary/index.html")}
 
 <main id="main">
   <header class="head">
@@ -275,7 +261,7 @@ def render() -> str:
         Every technical term this site uses, in plain words. Where a term has a number attached to
         it in my own work, that number is the example.
       </p>
-      <ul class="gloss-nav">{nav}</ul>
+      <ul class="gloss-nav">{index}</ul>
     </div>
   </header>
 
@@ -284,13 +270,8 @@ def render() -> str:
   </div>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p>Juan Mediavilla · London · <a href="../index.html">Home</a> · <a href="../projects/index.html">Projects</a> · <a href="../research/index.html">Research</a> · <a href="../notes/index.html">Notes</a> · <a href="../how-i-work/index.html">How I Work</a> · <a href="../about/index.html">About</a> · <a href="../cv/index.html">CV</a></p>
-  </div>
-</footer>
+{footer("../")}
 
-<script src="../app.js"></script>
 </body>
 </html>
 """

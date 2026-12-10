@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI forecasters that can’t see the price — Juan Mediavilla</title>
+<meta name="description" content="Every night, ten AI forecasters research open Polymarket questions with every betting site blocked, and their forecast is saved before the outcome exists. No scores yet.">
+<link rel="canonical" href="https://juanmediavilla.com/projects/ai-forecasters/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juanmediavilla.com/projects/ai-forecasters/">
+<meta property="og:title" content="AI forecasters that can’t see the price — Juan Mediavilla">
+<meta property="og:description" content="Every night, ten AI forecasters research open Polymarket questions with every betting site blocked, and their forecast is saved before the outcome exists. No scores yet.">
+<meta property="og:image" content="https://juanmediavilla.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://juanmediavilla.com/assets/og.png">
+<link rel="stylesheet" href="../../style.css?v=2b446d7f">
+<link rel="stylesheet" href="../../sections.css?v=e2416d9f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2334558B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='31'%20fill='%23F8F6F1'%20text-anchor='middle'%3EJM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <span class="nav__name" aria-hidden="true">Juan Mediavilla</span>
+    <a href="../../index.html">Home</a>
+    <a href="../../building/index.html" aria-current="true">Building</a>
+    <a href="../../reading/index.html">Reading</a>
+    <a href="../../thinking/index.html">Thinking</a>
+    <a href="../../about/index.html">About</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="head">
+  <div class="wrap">
+    <p class="eyebrow">Research · running</p>
+    <h1>AI forecasters that can’t see the price</h1>
+    <p class="standfirst">Can AI forecasters that never see a market’s price beat it? Every night I save what they think next to the price, before anyone knows the outcome. No scores yet.</p>
+    <p class="case__meta">Running nightly since 19 November 2026 · Python, Claude Sonnet 5.5 with web search · private repository</p>
+  </div>
+</header>
+
+<article class="essay essay--project">
+  <div class="wrap">
+    <div class="essay__body">
+<p>A <a href="../../glossary/index.html#prediction-market"><dfn>prediction market</dfn></a> price is the crowd’s probability. I want to know whether AI forecasters that never see that price can beat it. Every night, ten independent AI forecasters research open Polymarket questions on the web, with betting and prediction-market sites blocked, and their combined forecast is saved next to the market price before anyone knows the outcome. As I put it: “The alpha lives outside the market; the market is where it is extracted.”</p>
+<p>A study from Bridgewater tried this with its own AI forecaster and found the market more accurate on average (<a href="../../glossary/index.html#brier"><dfn>Brier score</dfn></a> 0.1106 against 0.1258, p = 0.0567). It reported one average. I’m testing a slice that average hides: markets 32 to 60 days from closing, priced between 0.10 and 0.90. The project trades nothing.</p>
+<p>No forecast has been scored yet, on purpose: the analysis plan is fixed before any outcome is read. What the method has already shown is useful in itself. Telling an AI not to look at the price doesn’t keep the price out, so the blocking happens at the search. And the AI comes with its own view, one that leans steadily below the market’s.</p>
+<h2 id="why">Why the price has to stay hidden</h2>
+<p>Think of an exam where the answer is written on the next desk. A student who glances at it scores well, and you learn nothing about what they know. A forecaster that can see the market price is in the same seat: when my AI could find Polymarket’s price on other sites, its forecast moved towards it. So the price is blocked before the search runs, and every search trail is checked afterwards.</p>
+<p>Accuracy is scored with the Brier score: how far a probability was from what happened, squared. Being nearly sure and right costs almost nothing; being nearly sure and wrong costs the most. Lower is better. Bridgewater’s AI scored worse than the market on that measure.</p>
+<p>Beating the price is a high bar, and it isn’t the only one that matters. Blend the two as price + w × (forecast − price), where w is how much weight the AI gets. Beating the price needs w above 0.5, but trading profitably needs only w above about 0.1. Bridgewater’s own fitted w was 0.33. In principle, an AI that loses to the price can still be worth trading on.</p>
+<h2 id="detail">How it works, in detail</h2>
+<figure>
+<!-- DIAGRAM:dia-aifc -->
+<svg width="100%" style="height:612px" role="img" aria-labelledby="dt-dia-aifc dd-dia-aifc" xmlns="http://www.w3.org/2000/svg">
+  <title id="dt-dia-aifc">How the AI forecasters run each night</title>
+  <desc id="dd-dia-aifc">Open Polymarket markets are screened into a cohort 32 to 60 days from closing. A search guard blocks 39 betting and prediction-market sites. Ten independent AI passes search the web without the price, are averaged and calibrated, and the forecast is saved with the price before the outcome exists. Scoring waits for the frozen analysis plan.</desc>
+  <defs><marker id="fh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--fig-line)"/></marker></defs>
+  <style>.fb{fill:none;stroke:var(--fig-line);stroke-width:1}.fl{stroke:var(--fig-line);stroke-width:1}.fa{stroke:var(--accent);stroke-width:1.5}.fd{stroke-dasharray:3 4}.ff{fill:var(--accent)}.fg{fill:var(--fig-line)}.ft{font:15px var(--sans);fill:var(--ink)}.fh{paint-order:stroke;stroke:var(--plane);stroke-width:6px}.fs{font:12px var(--mono);fill:var(--ink-3)}</style>
+  <rect x="14%" y="1" width="72%" height="58" class="fb"/>
+  <text x="50%" y="26" class="ft" text-anchor="middle">Open markets</text>
+  <text x="50%" y="46" class="fs" text-anchor="middle">Polymarket, read daily</text>
+  <line x1="50%" y1="59" x2="50%" y2="91" class="fl" marker-end="url(#fh)"/>
+  <text x="53%" y="80.0" class="fs" text-anchor="start">enrol</text>
+  <rect x="14%" y="93" width="72%" height="58" class="fb"/>
+  <text x="50%" y="118" class="ft" text-anchor="middle">Cohort</text>
+  <text x="50%" y="138" class="fs" text-anchor="middle">32–60 days to close, sampled</text>
+  <line x1="50%" y1="151" x2="50%" y2="183" class="fl" marker-end="url(#fh)"/>
+  <text x="53%" y="172.0" class="fs" text-anchor="start">nightly</text>
+  <rect x="14%" y="185" width="72%" height="58" class="fb fa"/>
+  <text x="50%" y="210" class="ft" text-anchor="middle">Search guard</text>
+  <text x="50%" y="230" class="fs" text-anchor="middle">39 betting sites blocked</text>
+  <line x1="50%" y1="243" x2="50%" y2="275" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="277" width="72%" height="58" class="fb"/>
+  <text x="50%" y="302" class="ft" text-anchor="middle">10 AI passes</text>
+  <text x="50%" y="322" class="fs" text-anchor="middle">web search, never the price</text>
+  <line x1="50%" y1="335" x2="50%" y2="367" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="369" width="72%" height="58" class="fb"/>
+  <text x="50%" y="394" class="ft" text-anchor="middle">Average, then calibrate</text>
+  <text x="50%" y="414" class="fs" text-anchor="middle">mean, fixed Platt</text>
+  <line x1="50%" y1="427" x2="50%" y2="459" class="fl" marker-end="url(#fh)"/>
+  <rect x="14%" y="461" width="72%" height="58" class="fb"/>
+  <text x="50%" y="486" class="ft" text-anchor="middle">Saved record</text>
+  <text x="50%" y="506" class="fs" text-anchor="middle">before the outcome exists</text>
+  <line x1="50%" y1="519" x2="50%" y2="551" class="fa fd"/>
+  <text x="53%" y="540.0" class="fs" text-anchor="start">plan frozen first</text>
+  <rect x="14%" y="553" width="72%" height="58" class="fb"/>
+  <text x="50%" y="578" class="ft" text-anchor="middle">Score against the price</text>
+  <text x="50%" y="598" class="fs" text-anchor="middle">Brier, net of costs</text>
+</svg>
+<!-- /DIAGRAM:dia-aifc -->
+<figcaption>One night. The highlighted box is the search guard, which keeps the price out. The dashed arrow is the rule that nothing is scored until the analysis plan is frozen.<span class="prov">System design, from the project files</span></figcaption>
+</figure>
+<p><em>Who gets asked.</em> Markets are enrolled daily if the order book holds at least $500 and the price is between 0.03 and 0.97. Then they are sampled at random within cells of liquidity and price, with the random seed recorded. Picking the top markets by any measure would select on the very things the study wants to analyse, so I don’t. The same markets are asked again as they near their close, and a market joins the main test 32 to 60 days before it closes.</p>
+<p><em>The forecaster.</em> Claude Sonnet 5.5, run as 10 independent passes with web search only, using ForecastBench’s published prompts. Each pass starts from a different angle: official sources, wire news, precedent, the sceptic’s view, the resolution source and others. Every question carries the market’s creation and end dates.</p>
+<p><em>Combining.</em> The ten answers are averaged, then put through <a href="../../glossary/index.html#platt"><dfn>Platt scaling</dfn></a>, a fixed formula that pushes a probability further from even odds. Its constant is √3 and is never fitted to data, and the result is clipped to between 0.02 and 0.98. There is no extra supervisor pass to review the others: the study this one builds on measured that step at 0.0015.</p>
+<p><em>Keeping the price out.</em> A hook rewrites every web search before it runs, and the list of 39 blocked domains is enforced by the search API itself, so the model can’t opt out. Every search trail is saved and scanned afterwards for quoted prices.</p>
+<p><em>Saving.</em> Everything goes into append-only files, which can be added to but never edited: the market snapshot, all ten pass probabilities, the forecast, both order books and the version of every setting. The outcome is filled in later by a separate step.</p>
+<p><em>The plan.</em> It is written down and will be frozen before 31 December 2026, when the first scored markets close. The main test is whether the forecast’s average score per contract stays above zero after a cost of 0.020, against the market price. Markets that close in the same week don’t count as independent tries, so the unit of evidence is the deadline week: 967 markets closing within four weeks are four pieces of evidence, not 967. There is no confirmatory verdict before 12 independent weeks, and if that isn’t reached by 31 December 2027 the study is reported as not testable. No code reads an outcome today.</p>
+<p class="entry__stack">Python 3.12; the claude command-line tool with built-in web search; Polymarket’s public market and order-book APIs, no account; append-only JSONL tracked in git; Windows Task Scheduler, nightly, up to 20 markets a night; a Markdown board regenerated each night.</p>
+<h2 id="findings">What the method has found so far</h2>
+<p>These come from records that hold no outcomes, so they are findings about the method, not scores.</p>
+<h3>Telling the AI not to look didn’t keep the price out</h3>
+<p>Before the guard, all three search passes on one market found Polymarket’s own price (63%) through other sites, and the forecast moved towards it. An instruction isn’t a control, so the block sits in the search itself. Even with 39 domains blocked, 101 of 820 passes (12%) read a news page quoting a price, which is why I audit every trail.<span class="prov">Source: poly-trader-calibration: trade/search_guard.py L6–10; docs/FINDINGS.md L1138–1140, L1261</span></p>
+<h3>The AI has its own view, with a lean</h3>
+<p>The AI forms its own view, and it keeps saying things are less likely than the market thinks. Across 82 forecasts its raw view correlates with the price at 0.60 and sits below it on 63 of them. The gap grows with the price: −0.01 for markets at 0.10–0.25, −0.14 at 0.25–0.50, −0.21 at 0.50–0.75 and −0.19 at 0.75–0.90. I wrote this down as a prediction before any outcome was known.<span class="prov">Source: poly-trader-calibration: docs/FINDINGS.md L1258, L1266–1268; docs/PREREG_BAND.md L485–495</span></p>
+<h3>The lean comes from the model itself</h3>
+<p>The ten passes read mostly different pages (a page overlap of 0.29), yet they lean against the price together even more consistently: 0.88, up from 0.75 with a shallower brief. So the lean belongs to the model, and only a different model, not a different search, could spread it out.<span class="prov">Source: poly-trader-calibration: docs/FINDINGS.md L1270–1273</span></p>
+<h3>A missing date mattered more than research depth</h3>
+<p>One forecast was confidently wrong because the AI didn’t know when the market opened, and more research only made it surer. The market asked about Bitcoin and $75,000, counting only price moves after it opened on 10 November. No pass could find that date. Each assumed early November, when Bitcoin traded at $77,000–81,000, and gave 0.70 to 0.94; the market said 0.04. With the creation date in the prompt, three passes answered 0.04, 0.03 and 0.03, and the forecast was 0.003. Research can’t recover a fact the question leaves out, and the date was in my market data but not in the prompt. Every nightly forecast now gets the market’s creation time. It is one market, so the result is directional only.<span class="prov">Source: poly-trader-calibration: docs/FINDINGS.md L1186–1192, L1196–1199; pilot</span></p>
+<h3>Beliefs read from traders’ trades are mostly the price again</h3>
+<p>Infer what traders believe from what they buy and sell, and you mostly get the market price back. That is why this project looks outside the market. In an earlier pilot on Polymarket, the price alone explained those inferred beliefs with an R² of 0.548 at 7 days and 0.595 at 14 days (313,196 and 242,674 trader-beliefs). R² is the share of the variation that the price accounts for, where 1 would be all of it.<span class="prov">Source: poly-trader-calibration: docs/FINDINGS.md L19, L34–35; pilot on 479 markets</span></p>
+<h3>What the pilot showed</h3>
+<ul><li><b>Trader track records don’t beat the price.</b> I tested four ways of turning them into a better probability than the price, and none worked.</li><li><b>The calibration step made a confident crowd more confident, right or wrong.</b> A raw 0.85 became 0.95, and its floor manufactures confident No calls: 18 of 36 early forecasts sat exactly at 0.020.</li><li><b>The AI ignores how much a price swings.</b> On crypto price-threshold markets, a simple formula did better than the AI.</li><li><b>Lean calls.</b> A default call loaded about 46,000 tokens of tools and settings for a one-line reply; trimmed, each call carries 1,980.</li><li><b>Clean test data.</b> I had seen the outcomes of the 479 pilot markets, so they stay out of any formal test.</li></ul>
+<h2 id="scope">Scope and next steps</h2>
+<p>The study covers markets 32 to 60 days from closing, priced between 0.10 and 0.90. Because the unit of evidence is the deadline week, the verdict waits for at least 12 independent weeks.</p>
+<p>Next: freeze the plan before 31 December 2026; a first descriptive read in early January 2027; at least 12 independent deadline weeks through 2027; then a deliberately diverse crowd of different models as a second, separately registered forecaster.</p>
+<h3>Links</h3>
+<ul><li>The repository is private and local; there is no public code.</li><li><a href="https://arxiv.org/abs/2511.07678">The Bridgewater AIA Forecaster paper</a> (arXiv:2511.07678), the study this one starts from.</li><li><a href="https://github.com/forecastingresearch/forecastbench">ForecastBench</a>, whose published prompts the forecaster uses (MIT licence).</li></ul>
+    </div>
+  </div>
+</article>
+
+<div class="wrap"><nav class="pager" aria-label="More projects"><p><span>Previous</span><a href="../../projects/agent-research-programme/index.html">← agent-research-protocol</a></p><p><span>Next</span><a href="../../research/msc/index.html">MSc dissertation →</a></p></nav></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><svg class="motif" aria-hidden="true" focusable="false"><defs><pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 .5h24M12 0a12 12 0 0 0 12 12 12 12 0 0 0-12 12A12 12 0 0 0 0 12 12 12 0 0 0 12 0z" fill="none" stroke="currentColor" stroke-width=".8"/></pattern></defs><rect width="100%" height="24" fill="url(#tile)"/></svg></div>
+  <div class="wrap row">
+    <p class="label">Also here</p>
+    <div>
+      <ul class="quiet">
+        <li><a href="../../cv/index.html">CV</a></li>
+        <li><a href="../../research/index.html">Research</a></li>
+        <li><a href="../../projects/index.html">Case studies</a></li>
+        <li><a href="../../how-i-work/index.html">How I work</a></li>
+        <li><a href="../../glossary/index.html">Glossary</a></li>
+        <li><a href="https://github.com/juanmediavillaa">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmediavilla">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
