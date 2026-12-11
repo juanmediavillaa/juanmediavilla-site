@@ -2,69 +2,69 @@
   "source": "Yahoo Finance",
   "quotes": {
     "GOOGL": {
-      "price": 282.54,
-      "asOf": "2026-12-09",
-      "previousClose": 291.63
+      "price": 271.98,
+      "asOf": "2026-12-10",
+      "previousClose": 291.71
     },
     "AMZN": {
-      "price": 257.55,
-      "asOf": "2026-12-09",
-      "previousClose": 262.47
+      "price": 249.89,
+      "asOf": "2026-12-10",
+      "previousClose": 258.78
     },
     "DUOL": {
-      "price": 167.4,
-      "asOf": "2026-12-09",
-      "previousClose": 151.66
+      "price": 157.59,
+      "asOf": "2026-12-10",
+      "previousClose": 155.98
     },
     "FICO": {
-      "price": 643.17,
-      "asOf": "2026-12-09",
-      "previousClose": 684.55
+      "price": 624.11,
+      "asOf": "2026-12-10",
+      "previousClose": 663.2
     },
     "HIMS": {
-      "price": 14.2,
-      "asOf": "2026-12-09",
-      "previousClose": 15.16
+      "price": 13.32,
+      "asOf": "2026-12-10",
+      "previousClose": 15.39
     },
     "HNGE": {
-      "price": 120.35,
-      "asOf": "2026-12-09",
-      "previousClose": 118.38
+      "price": 118.52,
+      "asOf": "2026-12-10",
+      "previousClose": 117.14
     },
     "META": {
-      "price": 651.17,
-      "asOf": "2026-12-09",
-      "previousClose": 646.3
+      "price": 649.34,
+      "asOf": "2026-12-10",
+      "previousClose": 627.51
     },
     "MU": {
-      "price": 739.08,
-      "asOf": "2026-12-09",
-      "previousClose": 719.51
+      "price": 709.77,
+      "asOf": "2026-12-10",
+      "previousClose": 761.1
     },
     "NFLX": {
-      "price": 59.94,
-      "asOf": "2026-12-09",
-      "previousClose": 60.2
+      "price": 59.99,
+      "asOf": "2026-12-10",
+      "previousClose": 59.78
     },
     "NU": {
-      "price": 13.03,
-      "asOf": "2026-12-09",
-      "previousClose": 12.5
+      "price": 12.23,
+      "asOf": "2026-12-10",
+      "previousClose": 12.16
     },
     "RDDT": {
-      "price": 96.29,
-      "asOf": "2026-12-09",
-      "previousClose": 97.18
+      "price": 93.52,
+      "asOf": "2026-12-10",
+      "previousClose": 97.57
     },
     "HOOD": {
-      "price": 74.35,
-      "asOf": "2026-12-09",
-      "previousClose": 75.42
+      "price": 69.2,
+      "asOf": "2026-12-10",
+      "previousClose": 73.2
     },
     "SNDK": {
-      "price": 93.42,
-      "asOf": "2026-12-09",
-      "previousClose": 90.07
+      "price": 85.43,
+      "asOf": "2026-12-10",
+      "previousClose": 101.12
     }
   }
 }
